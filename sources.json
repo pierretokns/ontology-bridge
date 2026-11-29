@@ -103,6 +103,36 @@
       "url": "https://developer.apple.com/documentation/LocalAuthentication/LAPolicy/deviceOwnerAuthenticationWithBiometrics",
       "revision": "reviewed 2026-11-29",
       "supports": "Device owner authentication policy; no household person identification claim"
+    },
+    {
+      "title": "Official current OKF specification",
+      "url": "https://github.com/open-knowledge-format/open-knowledge-format/blob/527e81aff55992be21507e97004286789126f88c/SPEC.md",
+      "revision": "527e81aff55992be21507e97004286789126f88c",
+      "supports": "Portable v0.3 bundle structure, provenance and draft trust"
+    },
+    {
+      "title": "GitHub repository discovery",
+      "url": "https://docs.github.com/en/rest/repos/repos#list-repositories-for-the-authenticated-user",
+      "revision": "reviewed 2026-11-29",
+      "supports": "Read-only account repository discovery"
+    },
+    {
+      "title": "GitLab project discovery",
+      "url": "https://docs.gitlab.com/api/projects/",
+      "revision": "reviewed 2026-11-29",
+      "supports": "Project metadata API"
+    },
+    {
+      "title": "HF public catalog API",
+      "url": "https://huggingface.co/docs/hub/api",
+      "revision": "reviewed 2026-11-29",
+      "supports": "Public model/dataset/Space metadata"
+    },
+    {
+      "title": "PostgreSQL psql",
+      "url": "https://www.postgresql.org/docs/current/app-psql.html",
+      "revision": "reviewed 2026-11-29",
+      "supports": "Named connection service and CLI query options"
     }
   ]
 }

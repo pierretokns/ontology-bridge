@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ontology-bridge"
+version = "0.2.0"
+description = "Harvest sessions, repositories, model catalogs and SQL schemas into a local evidence graph and visual OKF wiki."
+requires-python = ">=3.10"
+license = "MIT"
+dependencies = []
+
+[project.scripts]
+ontology-bridge = "ontology_bridge.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["ontology_bridge*"]
+
+[tool.setuptools.data-files]
+"share/ontology-bridge/skills/unify-ontologies" = ["skills/unify-ontologies/SKILL.md"]
+"share/ontology-bridge/skills/unify-ontologies/references" = ["skills/unify-ontologies/references/integration.md", "skills/unify-ontologies/references/harvesting.md"]

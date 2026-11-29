@@ -28,5 +28,12 @@ def show_me():
     return '<h2>Turn abstractions into something a person can inspect</h2>'+steps([('Question','Start with the human question','“Why did the child request fail on the same tablet?” is clearer than “explain an ontology layer.”'),('View','Choose the smallest useful visual','Use an entity graph for identity, a timeline for expiry, or a capability map for tool roles.'),('Boundary','Make uncertainty visible','Label proposed vendor handoffs, unknown attribution and the independent enforcement boundary.'),('Example','Walk through a concrete counterexample','Keep the device constant; change the session. Show why the adult permission no longer applies.')])
 
 
+def harvesting():
+    c=node(10,20,165,'Session history','Codex / Claude / Gemini')+node(10,120,165,'Code + SQL','Git / docs / schema')+node(10,220,165,'Model presence','HF public metadata')
+    c+=node(270,120,210,'Evidence graph','Hash + URI + locator','review')+node(560,20,185,'Visual OKF wiki','Search + relationship map')+node(560,220,185,'Unified skill','Meaning + review')
+    c+=arrow('M175 52 H220 V152 H268')+arrow('M175 152 H268')+arrow('M175 252 H220 V152 H268')+arrow('M480 152 H520 V52 H558')+arrow('M480 152 H520 V252 H558')
+    return '<h2>Your evidence becomes navigable knowledge</h2>'+svg('Session history, code and SQL metadata, and HF catalogs feed a source-backed graph, visual OKF wiki and reviewed synthesis skill.',c,310)+steps([('Discover','Choose the source scope','Find installed history roots and explicitly selected local/remote repositories, schemas and public model owners.'),('Harvest','Read without running source code','Extract text and metadata, retain provenance, exclude system/tool messages and report skipped or bounded inputs.'),('Explore','Follow a claim back to its source','Search the offline wiki, inspect relationship maps and evidence receipts. The graph keeps identities separate.'),('Synthesize','Agree on meaning with the unified skill','Resolve ambiguity, counterexamples and proposed mappings. Keep human decisions separate from generated drafts.')])
+
+
 def render_applied(slug):
-    return {'index':capability_map,'comparison':benefits,'citrusglaze':household,'best-of-breed':benefits,'show-me':show_me}[slug]()
+    return {'index':capability_map,'tool':harvesting,'comparison':benefits,'citrusglaze':household,'best-of-breed':benefits,'show-me':show_me}[slug]()

@@ -7,7 +7,7 @@ from visuals import visual, CSS as VISUAL_CSS, JS as VISUAL_JS
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = [('index','Overview'),('citrusglaze','CitrusGlaze example'),('best-of-breed','Capabilities & evidence'),('show-me','Visual method'),('comparison','Tool comparison'),('workflow','Unified workflow'),('model','Canonical model'),('validation','Validation'),('skill','Agent skill'),('sources','Sources')]
+PAGES = [('index','Overview'),('tool','Harvesting tool'),('citrusglaze','CitrusGlaze example'),('best-of-breed','Capabilities & evidence'),('show-me','Visual method'),('comparison','Tool comparison'),('workflow','Unified workflow'),('model','Canonical model'),('validation','Validation'),('skill','Agent skill'),('sources','Sources')]
 
 def inline(text):
     escaped = html.escape(text)
@@ -56,6 +56,14 @@ CSS='''*{box-sizing:border-box}body{margin:0;background:#10161d;color:#dde6ef;fo
 
 def main():
     target=ROOT/'site';target.mkdir(exist_ok=True)
+    # Only a clean-room synthetic generator can supply this public demo.
+    import sys, tempfile
+    sys.path.insert(0,str(ROOT))
+    from ontology_bridge.demo import build_demo
+    with tempfile.TemporaryDirectory(prefix='ontology-public-demo-') as temporary:
+        demo=Path(temporary)/'bundle'
+        build_demo(demo)
+        (target/'harvest-demo.html').write_text((demo/'wiki.html').read_text())
     nav=''.join(f'<a href="{slug}.html" data-title="{label.lower()}" {{current_{slug}}}>{label}</a>' for slug,label in PAGES)
     for slug,label in PAGES:
         navigation=nav
@@ -63,7 +71,7 @@ def main():
         source=(ROOT/'docs'/f'{slug}.md').read_text()
         heading, _, body = render(source).partition('</h1>')
         article = heading + '</h1>' + visual(slug) + body
-        page=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="A reviewed bridge between domain modeling, semantic layers and formal ontologies."><title>{label} · Ontology Bridge</title><style>{CSS}{VISUAL_CSS}</style></head><body><header><strong>Ontology Bridge</strong><span>Meaning → mappings → evidence</span><a href="https://github.com/pierretokns/ontology-bridge">GitHub ↗</a></header><div class="layout"><nav aria-label="Wiki"><input aria-label="Filter navigation" placeholder="Find a topic…" oninput="document.querySelectorAll('nav a').forEach(a=>a.hidden=!a.dataset.title.includes(this.value.toLowerCase()))">{navigation}</nav><main><span class="badge">Independent synthesis · v0.1</span>{article}<footer>Reviewed 29 November 2026 · <a href="sources.html">Primary sources</a> · <a href="https://github.com/pierretokns/ontology-bridge/blob/main/docs/{slug}.md">Edit this page</a><br>Local contract and exporter tested. Live vendor interoperability remains proposed.</footer></main></div><script>{VISUAL_JS}</script></body></html>'''
+        page=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="A reviewed bridge between domain modeling, semantic layers and formal ontologies."><title>{label} · Ontology Bridge</title><style>{CSS}{VISUAL_CSS}</style></head><body><header><strong>Ontology Bridge</strong><span>Meaning → mappings → evidence</span><a href="https://github.com/pierretokns/ontology-bridge">GitHub ↗</a></header><div class="layout"><nav aria-label="Wiki"><input aria-label="Filter navigation" placeholder="Find a topic…" oninput="document.querySelectorAll('nav a').forEach(a=>a.hidden=!a.dataset.title.includes(this.value.toLowerCase()))">{navigation}</nav><main><span class="badge">Ontology Bridge · v0.2.0</span>{article}<footer>Reviewed 29 November 2026 · <a href="sources.html">Primary sources</a> · <a href="https://github.com/pierretokns/ontology-bridge/blob/main/docs/{slug}.md">Edit this page</a><br>Source extraction and local artifacts tested. Live vendor inference remains unintegrated.</footer></main></div><script>{VISUAL_JS}</script></body></html>'''
         (target/f'{slug}.html').write_text(page)
     (target/'.nojekyll').touch()
     print(f'Built {len(PAGES)} pages into {target}')

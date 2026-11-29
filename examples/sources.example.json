@@ -1,0 +1,35 @@
+{
+  "sessions": [
+    {
+      "provider": "codex",
+      "path": "~/.codex/sessions"
+    },
+    {
+      "provider": "claude",
+      "path": "~/.claude/projects"
+    },
+    {
+      "provider": "gemini",
+      "path": "~/.gemini/tmp"
+    }
+  ],
+  "repositories": [
+    {
+      "path": "/path/to/project"
+    },
+    {
+      "url": "https://github.com/pierretokns/ontology-bridge"
+    }
+  ],
+  "hf_owners": [],
+  "sqlite": [],
+  "postgres_services": [],
+  "allowed_git_hosts": [
+    "github.com",
+    "gitlab.com"
+  ],
+  "limits": {
+    "files_per_source": 250,
+    "max_file_bytes": 2000000
+  }
+}

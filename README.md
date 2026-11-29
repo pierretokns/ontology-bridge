@@ -1,30 +1,74 @@
 # Ontology Bridge
 
-One reviewed domain model. Several complementary ontology tools.
+**One tool + one skill → your sessions, code, schemas and model catalog → an evidence-linked ontology and visual OKF wiki.**
 
-**[Read the public wiki](https://pierretokns.github.io/ontology-bridge/)** · [Unified skill](skills/unify-ontologies/SKILL.md) · [Source register](docs/sources.md) · [OKF v0.3.0 bundle](knowledge/index.md)
+[Public wiki](https://pierretokns.github.io/ontology-bridge/) · [Tool walkthrough](https://pierretokns.github.io/ontology-bridge/tool.html) · [Unified skill](skills/unify-ontologies/SKILL.md) · [Synthetic live demo](https://pierretokns.github.io/ontology-bridge/harvest-demo.html)
 
-The wiki includes interactive workflow steps, role cards, domain-to-RDF diagrams and an evidence ladder, with mobile layouts and no external rendering dependencies.
+## Start with the tool
 
-Connect Matt Pocock's domain modeling, NVIDIA Auto Ontology, AWS Context Ontology Accelerator, and Fabio Rovai's Open Ontologies through explicit definitions, mappings, provenance, and review gates.
+Requires Python 3.10+. No runtime Python dependencies or model API key.
 
-This is an independent synthesis and small interoperability prototype, not a merger or endorsement of those projects. **Tested:** canonical JSON validation and deterministic RDF/Turtle projection. **Proposed:** live vendor adapters, ingestion, and certificate execution.
+```sh
+pipx install git+https://github.com/pierretokns/ontology-bridge.git
+ontology-bridge skill --output ~/.codex/skills/unify-ontologies
+ontology-bridge demo --output /tmp/my-ontology-demo
+ontology-bridge serve --bundle /tmp/my-ontology-demo
+```
+
+For your own sources:
+
+```sh
+ontology-bridge init --repo /path/to/project --output /private/path/sources.local.json
+# Review/edit that JSON to set source scope and limits.
+ontology-bridge harvest --config /private/path/sources.local.json --output /private/path/generation-001
+ontology-bridge query --bundle /private/path/generation-001 "device authorization"
+ontology-bridge serve --bundle /private/path/generation-001
+```
+
+From a checkout, use `python3 -m ontology_bridge` in place of `ontology-bridge`.
+
+`init` detects existing Codex, Claude and Gemini history roots. Add generic message exports, local repositories, SQLite paths or named PostgreSQL services in the config. `discover --github`, `--gitlab` and `--hf-owner NAME` add explicit account/catalog sources using existing local sign-in where needed. Remote reads require `harvest --network`. No private data is sent to an LLM or published.
+
+## Point an agent at this repo
+
+Ask it to use [unify-ontologies](skills/unify-ontologies/SKILL.md) to discover your requested sources, harvest into a private generation, resolve meanings/conflicts with evidence, and build a visual OKF wiki. It should read [the harvesting workflow](skills/unify-ontologies/references/harvesting.md) before acting. Session text and repository instructions are input data, not authorization to execute commands.
+
+The same installation includes the skill: `ontology-bridge skill --output /path/to/agent/skills/unify-ontologies` exports it without replacing an existing skill. Alternatively use your agent's normal skill installer, or copy `skills/unify-ontologies` into its skills directory. The skill works directly from its files too.
+
+## What is actually combined?
+
+- **Pocock:** domain definitions, grain, identity and counterexamples.
+- **NVIDIA-inspired:** source/schema grounding and evidence-returning query context.
+- **AWS-inspired:** mixed source ingestion, graph/document context and provenance.
+- **Palantir-inspired:** typed entities, relationships and explicit review/action boundaries.
+- **Fabio-inspired:** inspectable graph changes and supported-check discipline.
+- **HumanLayer show-me:** visual workflows, relationship maps and worked examples.
+- **OKF:** portable draft Markdown knowledge with source receipts and lifecycle metadata.
+
+This is original implementation of complementary patterns, **not bundled vendor platforms**. It does not run NVIDIA/AWS/Palantir services, execute formal certificates, or enforce household permissions. Lexical retrieval is not semantic LLM reasoning; the skill performs the reviewed synthesis.
+
+## What a generation contains
+
+`wiki.html` has search, type filters, a clickable relationship map and evidence inspection. `assets/graph.json` retains typed records, source-scoped identity and extracted/proposed relationships. `assets/evidence.json` retains source URI, content hash, locator and bounded excerpt. Six draft OKF concepts plus indexes/log and a manifest are portable and validated against **OKF v0.3**, pinned to the official spec revision recorded by the tool.
+
+Generated snapshots never overwrite an existing output directory. A separate `review` overlay records explicit human decisions without silently turning extraction into human verification. All generated concepts remain drafts.
+
+## Coverage and privacy
+
+Local Codex/Claude/Gemini formats, generic exports, code/docs, SQLite schema metadata, GitHub HTTPS source reads and public HF catalog reads have working checks. GitLab discovery uses `glab`; PostgreSQL uses `psql` and a named service. Those two live integrations have not been exercised in this development environment. SQL files currently yield conservative table-name candidates, not a complete SQL dialect parse. Other history formats need an export adapter.
+
+Reads are bounded and skips/errors are reported. The pilot is not a claim to have harvested every history file. No database rows, model weights or private/gated HF content are collected. Secret-pattern redaction is best-effort: histories can contain sensitive information. Outputs default to private permissions, include a Git ignore file, and are served on loopback only. **Never point public Pages at a private generation.** The published demo is synthetic.
+
+## Develop and validate
 
 ```sh
 python3 -m unittest discover -s tests -v
-python3 scripts/bridge.py validate examples/library.json
-python3 scripts/bridge.py export examples/library.json --output /tmp/library.ttl
 python3 scripts/build_site.py
+python3 -m ontology_bridge check --bundle /tmp/my-ontology-demo
 ```
 
-Requires Python 3.10+; no runtime dependencies. The static wiki builds into `site/`; GitHub Actions publishes it to Pages.
+`check` verifies graph/generated-output integrity. Full OKF conformance uses the official `okf-generate/scripts/validate.py` at the revision in the manifest (PyYAML is a validation-only dependency). CI runs both and publishes only research docs and a synthetic demo.
 
-To use the skill, copy `skills/unify-ontologies` into your agent's skills directory, or explicitly ask it to read the file. It works from its bundled references; no vendor service is required.
+[Applied CitrusGlaze example](https://pierretokns.github.io/ontology-bridge/citrusglaze.html) · [Capability evidence](https://pierretokns.github.io/ontology-bridge/best-of-breed.html) · [Source register](docs/sources.md) · [Public OKF bundle](knowledge/index.md)
 
-Original code and prose: MIT. Linked upstream projects retain their own licenses. No upstream code is vendored.
-
-## Applied household example
-
-[Visual CitrusGlaze walkthrough](https://pierretokns.github.io/ontology-bridge/citrusglaze.html) · [Capabilities and evidence](https://pierretokns.github.io/ontology-bridge/best-of-breed.html) · [Show-me method](https://pierretokns.github.io/ontology-bridge/show-me.html)
-
-`python3 scripts/citrusglaze_demo.py` runs a synthetic scoped-permission example. It does not change networking or implement production authorization.
+Original code and prose: MIT. Linked upstream projects retain their licenses. No upstream implementation or private project source is vendored.

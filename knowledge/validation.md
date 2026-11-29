@@ -5,7 +5,7 @@ description: Explain validation in the unified ontology workflow.
 status: draft
 generated:
   by: codex/ontology-bridge
-  at: '2026-11-29T18:47:04.674637+00:00'
+  at: '2026-11-29T19:57:03.854312+00:00'
 sources:
 - id: source-1
   resource: https://github.com/mattpocock/skills/blob/255351f0a1d3a3a1b6fcf87200c1110f5e8c5777/skills/engineering/domain-modeling/SKILL.md
@@ -58,6 +58,21 @@ sources:
 - id: source-17
   resource: https://developer.apple.com/documentation/LocalAuthentication/LAPolicy/deviceOwnerAuthenticationWithBiometrics
   title: Apple biometric boundary
+- id: source-18
+  resource: https://github.com/open-knowledge-format/open-knowledge-format/blob/527e81aff55992be21507e97004286789126f88c/SPEC.md
+  title: Official current OKF specification
+- id: source-19
+  resource: https://docs.github.com/en/rest/repos/repos#list-repositories-for-the-authenticated-user
+  title: GitHub repository discovery
+- id: source-20
+  resource: https://docs.gitlab.com/api/projects/
+  title: GitLab project discovery
+- id: source-21
+  resource: https://huggingface.co/docs/hub/api
+  title: HF public catalog API
+- id: source-22
+  resource: https://www.postgresql.org/docs/current/app-psql.html
+  title: PostgreSQL psql
 ---
 
 # Run it and know what passed
@@ -90,4 +105,8 @@ Never label a documentation review, CI success or generated glossary as a live i
 
 ## Applied CitrusGlaze checks
 
-The suite now has 16 passing tests: 8 contract/exporter tests and 8 synthetic household-model tests. The latter cover scope, person/session isolation, expiry, revocation and unknown attribution. RDFLib 7.6.0 independently parsed the household schema as 196 triples. None of these checks establishes live vendor interoperability or production authorization.
+The household/contract subset has 16 passing tests: 8 contract/exporter tests and 8 synthetic household-model tests. The latter cover scope, person/session isolation, expiry, revocation and unknown attribution. RDFLib 7.6.0 independently parsed the household schema as 196 triples. None of these checks establishes live vendor interoperability or production authorization.
+
+## Harvesting tool v0.2.0
+
+The full suite now has 33 passing tests, including source bounds, role exclusion, schema-only reads, private output, evidence integrity, conflict preservation and immutable review overlays. The generated synthetic and bounded real-local bundles each pass the official OKF v0.3 validator with zero warnings. GitHub source reading and public HF model/dataset/Space metadata were exercised. Live GitLab discovery and PostgreSQL access remain untested here. See the [validation receipt](https://github.com/pierretokns/ontology-bridge/blob/main/examples/harvest-validation.json) and [tool walkthrough](tool.md).

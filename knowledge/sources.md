@@ -5,7 +5,7 @@ description: Explain sources in the unified ontology workflow.
 status: draft
 generated:
   by: codex/ontology-bridge
-  at: '2026-11-29T18:47:04.671083+00:00'
+  at: '2026-11-29T19:54:33.738165+00:00'
 sources:
 - id: source-1
   resource: https://github.com/mattpocock/skills/blob/255351f0a1d3a3a1b6fcf87200c1110f5e8c5777/skills/engineering/domain-modeling/SKILL.md
@@ -58,6 +58,21 @@ sources:
 - id: source-17
   resource: https://developer.apple.com/documentation/LocalAuthentication/LAPolicy/deviceOwnerAuthenticationWithBiometrics
   title: Apple biometric boundary
+- id: source-18
+  resource: https://github.com/open-knowledge-format/open-knowledge-format/blob/527e81aff55992be21507e97004286789126f88c/SPEC.md
+  title: Official current OKF specification
+- id: source-19
+  resource: https://docs.github.com/en/rest/repos/repos#list-repositories-for-the-authenticated-user
+  title: GitHub repository discovery
+- id: source-20
+  resource: https://docs.gitlab.com/api/projects/
+  title: GitLab project discovery
+- id: source-21
+  resource: https://huggingface.co/docs/hub/api
+  title: HF public catalog API
+- id: source-22
+  resource: https://www.postgresql.org/docs/current/app-psql.html
+  title: PostgreSQL psql
 ---
 
 # Sources and evidence
@@ -171,3 +186,15 @@ Revision: `4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329`. Supports: Visual communica
 [Apple biometric boundary](https://developer.apple.com/documentation/LocalAuthentication/LAPolicy/deviceOwnerAuthenticationWithBiometrics)
 
 Revision: `reviewed 2026-11-29`. Supports: Device owner authentication policy; no household person identification claim.
+
+## Harvesting interfaces and OKF
+
+[Official current OKF specification](https://github.com/open-knowledge-format/open-knowledge-format/blob/527e81aff55992be21507e97004286789126f88c/SPEC.md) — Portable v0.3 bundle structure, provenance and draft trust.
+
+[GitHub repository discovery](https://docs.github.com/en/rest/repos/repos#list-repositories-for-the-authenticated-user) — Read-only account repository discovery.
+
+[GitLab project discovery](https://docs.gitlab.com/api/projects/) — Project metadata API.
+
+[HF public catalog API](https://huggingface.co/docs/hub/api) — Public model/dataset/Space metadata.
+
+[PostgreSQL psql](https://www.postgresql.org/docs/current/app-psql.html) — Named connection service and CLI query options.

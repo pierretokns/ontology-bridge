@@ -5,7 +5,7 @@ description: Explain index in the unified ontology workflow.
 status: draft
 generated:
   by: codex/ontology-bridge
-  at: '2026-11-29T18:47:04.684325+00:00'
+  at: '2026-11-29T19:57:03.823191+00:00'
 sources:
 - id: source-1
   resource: https://github.com/mattpocock/skills/blob/255351f0a1d3a3a1b6fcf87200c1110f5e8c5777/skills/engineering/domain-modeling/SKILL.md
@@ -58,6 +58,21 @@ sources:
 - id: source-17
   resource: https://developer.apple.com/documentation/LocalAuthentication/LAPolicy/deviceOwnerAuthenticationWithBiometrics
   title: Apple biometric boundary
+- id: source-18
+  resource: https://github.com/open-knowledge-format/open-knowledge-format/blob/527e81aff55992be21507e97004286789126f88c/SPEC.md
+  title: Official current OKF specification
+- id: source-19
+  resource: https://docs.github.com/en/rest/repos/repos#list-repositories-for-the-authenticated-user
+  title: GitHub repository discovery
+- id: source-20
+  resource: https://docs.gitlab.com/api/projects/
+  title: GitLab project discovery
+- id: source-21
+  resource: https://huggingface.co/docs/hub/api
+  title: HF public catalog API
+- id: source-22
+  resource: https://www.postgresql.org/docs/current/app-psql.html
+  title: PostgreSQL psql
 ---
 
 # A shared language, from meaning to evidence
@@ -86,3 +101,7 @@ Read [the comparison](comparison.md), follow [the unified workflow](workflow.md)
 ## Apply it
 
 Explore the [CitrusGlaze worked example](citrusglaze.md), [best-of-breed capabilities and evidence](best-of-breed.md), and [show-me visual method](show-me.md).
+
+## Run the combined tool
+
+[Harvest sessions, code, schemas and model presence](tool.md) into a local evidence graph, then use the unified skill to resolve meanings and generate a visual OKF wiki. Try the [synthetic interactive demo](https://pierretokns.github.io/ontology-bridge/harvest-demo.html).

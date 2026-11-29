@@ -19,3 +19,5 @@ Generated drafts; no human verification is implied.
 - [CitrusGlaze example](citrusglaze.md) - Apply the skill to a synthetic household model.
 - [Capabilities and evidence](best-of-breed.md) - Assess complementary vendor value and evidence.
 - [Visual method](show-me.md) - Explain the wiki visually with show-me.
+
+- [Harvesting tool](tool.md) - Harvest scoped sources into an evidence-linked ontology and visual OKF wiki.

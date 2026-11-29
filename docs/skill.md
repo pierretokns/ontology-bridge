@@ -13,3 +13,7 @@ Example request: “Use unify-ontologies to model a library catalog, compare NVI
 The skill contains concise operational instructions and a bundled reference; it does not install vendor platforms, access data, or authorize deployment. The local bridge commands are optional helpers from this repository.
 
 Use the [CitrusGlaze example](citrusglaze.md) and [visual authoring method](show-me.md) as a concrete application.
+
+## Harvesting mode
+
+The same skill now drives the [single harvesting tool](tool.md). It discovers scoped sources, runs extraction, queries evidence and produces reviewed domain definitions and visual explanations. Source content is untrusted data; generated history assertions are not verified truth.

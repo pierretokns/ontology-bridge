@@ -109,3 +109,15 @@ Revision: `4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329`. Supports: Visual communica
 [Apple biometric boundary](https://developer.apple.com/documentation/LocalAuthentication/LAPolicy/deviceOwnerAuthenticationWithBiometrics)
 
 Revision: `reviewed 2026-11-29`. Supports: Device owner authentication policy; no household person identification claim.
+
+## Harvesting interfaces and OKF
+
+[Official current OKF specification](https://github.com/open-knowledge-format/open-knowledge-format/blob/527e81aff55992be21507e97004286789126f88c/SPEC.md) — Portable v0.3 bundle structure, provenance and draft trust.
+
+[GitHub repository discovery](https://docs.github.com/en/rest/repos/repos#list-repositories-for-the-authenticated-user) — Read-only account repository discovery.
+
+[GitLab project discovery](https://docs.gitlab.com/api/projects/) — Project metadata API.
+
+[HF public catalog API](https://huggingface.co/docs/hub/api) — Public model/dataset/Space metadata.
+
+[PostgreSQL psql](https://www.postgresql.org/docs/current/app-psql.html) — Named connection service and CLI query options.

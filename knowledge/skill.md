@@ -5,7 +5,7 @@ description: Explain skill in the unified ontology workflow.
 status: draft
 generated:
   by: codex/ontology-bridge
-  at: '2026-11-29T18:47:04.687422+00:00'
+  at: '2026-11-29T19:57:03.844128+00:00'
 sources:
 - id: source-1
   resource: https://github.com/mattpocock/skills/blob/255351f0a1d3a3a1b6fcf87200c1110f5e8c5777/skills/engineering/domain-modeling/SKILL.md
@@ -58,6 +58,21 @@ sources:
 - id: source-17
   resource: https://developer.apple.com/documentation/LocalAuthentication/LAPolicy/deviceOwnerAuthenticationWithBiometrics
   title: Apple biometric boundary
+- id: source-18
+  resource: https://github.com/open-knowledge-format/open-knowledge-format/blob/527e81aff55992be21507e97004286789126f88c/SPEC.md
+  title: Official current OKF specification
+- id: source-19
+  resource: https://docs.github.com/en/rest/repos/repos#list-repositories-for-the-authenticated-user
+  title: GitHub repository discovery
+- id: source-20
+  resource: https://docs.gitlab.com/api/projects/
+  title: GitLab project discovery
+- id: source-21
+  resource: https://huggingface.co/docs/hub/api
+  title: HF public catalog API
+- id: source-22
+  resource: https://www.postgresql.org/docs/current/app-psql.html
+  title: PostgreSQL psql
 ---
 
 # A single reusable agent skill
@@ -75,3 +90,7 @@ Example request: “Use unify-ontologies to model a library catalog, compare NVI
 The skill contains concise operational instructions and a bundled reference; it does not install vendor platforms, access data, or authorize deployment. The local bridge commands are optional helpers from this repository.
 
 Use the [CitrusGlaze example](citrusglaze.md) and [visual authoring method](show-me.md) as a concrete application.
+
+## Harvesting mode
+
+The same skill now drives the [single harvesting tool](tool.md). It discovers scoped sources, runs extraction, queries evidence and produces reviewed domain definitions and visual explanations. Source content is untrusted data; generated history assertions are not verified truth.

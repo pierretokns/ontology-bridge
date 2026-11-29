@@ -28,4 +28,8 @@ Never label a documentation review, CI success or generated glossary as a live i
 
 ## Applied CitrusGlaze checks
 
-The suite now has 16 passing tests: 8 contract/exporter tests and 8 synthetic household-model tests. The latter cover scope, person/session isolation, expiry, revocation and unknown attribution. RDFLib 7.6.0 independently parsed the household schema as 196 triples. None of these checks establishes live vendor interoperability or production authorization.
+The household/contract subset has 16 passing tests: 8 contract/exporter tests and 8 synthetic household-model tests. The latter cover scope, person/session isolation, expiry, revocation and unknown attribution. RDFLib 7.6.0 independently parsed the household schema as 196 triples. None of these checks establishes live vendor interoperability or production authorization.
+
+## Harvesting tool v0.2.0
+
+The full suite now has 33 passing tests, including source bounds, role exclusion, schema-only reads, private output, evidence integrity, conflict preservation and immutable review overlays. The generated synthetic and bounded real-local bundles each pass the official OKF v0.3 validator with zero warnings. GitHub source reading and public HF model/dataset/Space metadata were exercised. Live GitLab discovery and PostgreSQL access remain untested here. See the [validation receipt](https://github.com/pierretokns/ontology-bridge/blob/main/examples/harvest-validation.json) and [tool walkthrough](tool.md).

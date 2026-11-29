@@ -18,10 +18,20 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - run: python3 -m pip install -e . pyyaml
       - run: python3 -m unittest discover -s tests -v
       - run: python3 scripts/bridge.py export examples/library.json --output /tmp/library.ttl
       - run: python3 scripts/bridge.py export examples/citrusglaze.json --output /tmp/citrusglaze.ttl
       - run: python3 scripts/citrusglaze_demo.py
+      - run: ontology-bridge demo --output /tmp/ontology-ci-demo
+      - run: ontology-bridge check --bundle /tmp/ontology-ci-demo
+      - name: Validate official OKF conformance
+        run: |
+          git init /tmp/okf-spec
+          git -C /tmp/okf-spec fetch --depth 1 https://github.com/open-knowledge-format/open-knowledge-format.git 527e81aff55992be21507e97004286789126f88c
+          git -C /tmp/okf-spec checkout FETCH_HEAD
+          python3 /tmp/okf-spec/skills/okf-generate/scripts/validate.py knowledge --strict
+          python3 /tmp/okf-spec/skills/okf-generate/scripts/validate.py /tmp/ontology-ci-demo --strict
       - run: python3 scripts/build_site.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
