@@ -1,0 +1,43 @@
+# Worked example: one shared tablet, two people
+
+This applies the unified skill to CitrusGlaze’s household-security design. Every identifier, domain and event here is synthetic. It publishes an original domain model and local simulator, not private implementation, live traffic, or an installed security change.
+
+## Question and domain boundaries
+
+“Why was this request blocked, who was authorized at that moment, and what evidence supports the attribution?” A Person is a household principal. A Device is enrolled hardware. An AuthSession is one authenticated application/browser context. An AuthorizationGrant is a scoped permission with a validity interval. A TrafficObservation is one sensor report; a Decision is one policy evaluation result. A Destination is the target service, and Evidence records the origin of an assertion.
+
+Device ownership does not establish the current person. An OS biometric success does not name a household member. A trusted account/session binding and grant are separate evidence; a later undetected handover remains uncertain. Network metadata does not prove payload contents. [Apple authentication policy](https://developer.apple.com/documentation/LocalAuthentication/LAPolicy/deviceOwnerAuthenticationWithBiometrics)
+
+## The concrete scenario
+
+- Person `adult-demo` has browser session `adult-session` on `tablet-demo`.
+- A grant permits `connect` to category `restricted-demo` only for that person, device and session, from minute 10 up to minute 15, under policy `demo-v1`.
+- At minute 12 the matching adult request is allowed by the local reference simulator.
+- A child session on the same tablet is denied. A matching adult request at minute 15 is denied because the grant has expired.
+- An observation with no trusted session remains unattributed and denied for this sensitive category. We do not infer the person from the device owner.
+
+The model defines many-to-one observation→device and observation→destination links. Session attribution is conditional on verified evidence; it is not filled automatically for every flow. A grant binds one principal, device and session, while each may have many grants over time. Its time interval is half-open: start ≤ event time < expiry. Event time, ingestion time and current policy evaluation time must remain distinct in a real system.
+
+## How the same concepts appear in each approach
+
+- **Pocock:** definitions, invariants and counterexamples: child ≠ tablet owner; traffic ≠ permission.
+- **NVIDIA:** candidate concepts and SQL bindings for Person, Device, AuthSession, Grant and Observation tables; reviewed joins answer audit questions. Proposed adapter; no vendor query executed.
+- **AWS:** proposed OWL classes and source bindings; document assertions about destinations remain linked to source evidence. Namespace role policies govern context access, not the child’s internet grant.
+- **Fabio:** proposed RDF projection and graph-change checks. Our exporter emits classes/properties, but has not imported them into Fabio or proved the grant protocol.
+- **Palantir:** proposed object types, links and typed actions such as RevokeGrant and QuarantineDevice. Action preconditions and authorized writeback need an actual enforcement adapter.
+- **CitrusGlaze runtime:** evaluates a concrete principal/action/resource/context request and records its decision. Household signed grants, continuous presence and complete traffic attribution remain design work, not established runtime capabilities.
+
+## Run the applied artifacts
+
+```sh
+python3 scripts/bridge.py validate examples/citrusglaze.json
+python3 scripts/bridge.py export examples/citrusglaze.json --output /tmp/citrusglaze-schema.ttl
+python3 scripts/citrusglaze_demo.py
+python3 -m unittest discover -s tests -v
+```
+
+The canonical v0.1 artifact exports schema definitions and annotations only. The separate synthetic trace contains session/time/scope examples because v0.1 cannot encode instance data or temporal grant constraints. The simulator checks those examples locally; it does not verify signatures, biometrics, Cedar policies, live packets or vendor adapters.
+
+## Evidence and adoption decision
+
+The public example has no dependency on any vendor stack. It demonstrates where semantic context can help explain a decision, while keeping the enforcement decision independent. Next, benchmark audit questions and destination-document retrieval against the existing implementation. The [best-of-breed comparison](best-of-breed.md) explains what each component would need to improve; the [visual authoring guide](show-me.md) makes this readable to people.

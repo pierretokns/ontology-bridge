@@ -7,7 +7,7 @@ from visuals import visual, CSS as VISUAL_CSS, JS as VISUAL_JS
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = [('index','Overview'),('comparison','Tool comparison'),('workflow','Unified workflow'),('model','Canonical model'),('validation','Validation'),('skill','Agent skill'),('sources','Sources')]
+PAGES = [('index','Overview'),('citrusglaze','CitrusGlaze example'),('best-of-breed','Capabilities & evidence'),('show-me','Visual method'),('comparison','Tool comparison'),('workflow','Unified workflow'),('model','Canonical model'),('validation','Validation'),('skill','Agent skill'),('sources','Sources')]
 
 def inline(text):
     escaped = html.escape(text)

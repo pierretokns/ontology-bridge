@@ -7,6 +7,9 @@ CSS = '''
 JS = '''document.querySelectorAll('[data-explainer]').forEach(group=>{group.querySelectorAll('button[data-step]').forEach(button=>button.addEventListener('click',()=>{group.querySelectorAll('button[data-step]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));group.querySelectorAll('[data-panel]').forEach(p=>p.hidden=p.dataset.panel!==button.dataset.step)}))});'''
 
 
+JS += """document.querySelectorAll('[data-household]').forEach(view=>{const states=[['adult-demo','adult-session','request at minute 12','ALLOW: matching grant'],['child-demo','child-session','request at minute 12','DENY: scope mismatch'],['adult-demo','adult-session','request at minute 15','DENY: expired grant'],['unknown person','unknown session','request at minute 12','DENY: no attribution']];view.querySelectorAll('button[data-step]').forEach(button=>button.addEventListener('click',()=>{['person','session','time','decision'].forEach((field,i)=>view.querySelector('[data-scenario-'+field+']').textContent=states[Number(button.dataset.step)][i])}))});"""
+
+
 def svg(title, content, height=340):
     return f'''<p class="swipe-hint">Swipe the diagram sideways to follow the whole flow →</p><div class="diagram-scroll" tabindex="0" role="region" aria-label="Scrollable diagram"><svg viewBox="0 0 760 {height}" role="img" aria-label="{escape(title)}"><title>{escape(title)}</title><defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8" fill="none" stroke="#83daca"/></marker></defs>{content}</svg></div>'''
 
@@ -25,18 +28,6 @@ def steps(items):
     return f'<div data-explainer><div class="steps" aria-label="Explore the stages">{buttons}</div><div class="step-detail" aria-live="polite">{panels}</div><noscript>Enable JavaScript for step details; all stages are also explained below.</noscript></div>'
 
 
-def overview():
-    content=node(12,118,155,'Pocock','Agree on meaning')+node(218,30,170,'NVIDIA','Semantic mapping','proposed')+node(218,206,170,'AWS','Semantic mapping','proposed')+node(440,118,145,'Review gate','Identity + evidence','review')+node(626,118,122,'Fabio','Formal checks','proposed')
-    content+=arrow('M167 150 H192 V62 H216',True)+arrow('M167 150 H192 V238 H216',True)+arrow('M388 62 H416 V150 H438',True)+arrow('M388 238 H416 V150 H438',True)+arrow('M585 150 H624',True)
-    content+='<text class="sub" x="303" y="145" text-anchor="middle">Choose one if needed</text><text class="sub" x="513" y="214" text-anchor="middle">Canonical contract</text><text class="sub" x="513" y="234" text-anchor="middle">JSON → Turtle: tested</text>'
-    return '<h2>One model, different jobs</h2><p class="intro">Read left to right. NVIDIA and AWS fill an overlapping role; they are alternatives here.</p>'+svg('Pocock defines meaning; NVIDIA or AWS proposes mappings; a review gate precedes Fabio formal checks. Vendor handoffs are proposed.',content,290)+'<div class="legend"><span><i class="dashed"></i>Proposed vendor handoff</span><span>Green box = human review boundary</span></div>'+steps([('Meaning','What does “book” mean?','A work, a published edition and a physical copy have different identities. Resolve that before connecting data.'),('Mappings','Connect definitions to source data','Use NVIDIA or AWS when their semantic platform is needed. A small local model can use neither.'),('Review','Accept only an explicit contract','Check identity, grain, cardinality and evidence. Our local JSON validator and Turtle exporter work at this boundary.'),('Formal checks','Check supported consequences','Open Ontologies can evaluate supported graph changes. A certificate does not establish that the input assertions are true.')])
-
-
-def comparison():
-    cards=[('Pocock','Meaning workshop','“Which edition does this record describe?”','Reviewed vocabulary'),('NVIDIA','Database semantic layer','“Which columns and joins answer this question?”','Candidate bindings + query context'),('AWS','Governed context platform','“How do we model and serve context in AWS?”','Ontology + source mappings'),('Fabio','Formal graph runtime','“What follows if we accept this graph change?”','Plan + scoped validation evidence')]
-    return '<h2>Four tools, four different questions</h2><div class="role-grid">'+''.join(f'<div class="role-card"><b>{a}</b><span>{b}</span><p>{c}</p><span class="output">Output → {d}</span></div>' for a,b,c,d in cards)+'</div><p class="caption">NVIDIA and AWS overlap most. Pocock precedes encoding; Fabio governs formal changes. This arrangement is our synthesis of the cited sources below.</p>'
-
-
 def workflow():
     return '<h2>Follow one assertion through the handoffs</h2>'+steps([('Ask','Question: how many lendable copies exist?','Counting catalog rows is not enough. Define a physical copy and what makes it lendable.'),('Define','Separate Edition from Copy','One edition can have many physical copies. Keep the source record ID and inventory ID distinct.'),('Bind','Propose the source relationship','Map the copy’s edition reference to the edition catalog key. Test missing and duplicate references.'),('Review','Promote a proposal deliberately','Record who accepted the definition and which evidence supports it. No silent title-based merges.'),('Project','Export the reviewed definitions','Our exporter emits classes, properties and annotations. Cardinality is an annotation, not an enforced OWL restriction.'),('Check','Run useful questions and change checks','Test behavior in the target system separately. Formal checks do not replace source-data or authorization tests.')])+'<p class="caption">Click a stage. The reviewed schema export is implemented; live vendor execution remains future adapter work.</p>'
 
@@ -48,7 +39,7 @@ def model():
 
 
 def validation():
-    items=[('Contract tests','8 automated tests pass','Malformed IDs, references, review metadata and projection cases.'),('Turtle syntax','Independently parsed','RDFLib accepted 34 triples and an escaping edge-case sample.'),('Vendor import + queries','Not yet tested','Requires a pinned adapter and representative question fixtures.'),('Formal proof scope','Not yet executed','Inspect supported fragments and skipped checks in the real runtime.')]
+    items=[('Contract tests','16 automated tests pass','Schema validation plus synthetic session, scope, expiry and revocation cases.'),('Turtle syntax','Independently parsed','RDFLib accepted 34 triples and an escaping edge-case sample.'),('Vendor import + queries','Not yet tested','Requires a pinned adapter and representative question fixtures.'),('Formal proof scope','Not yet executed','Inspect supported fragments and skipped checks in the real runtime.')]
     return '<h2>A ladder of evidence</h2><p class="intro">Passing one level does not automatically pass the next.</p>'+''.join(f'<div class="gate"><span class="number {"warn" if i>1 else ""}">{i+1}</span><p><strong>{a}</strong> — {b}<small>{c}</small></p></div>' for i,(a,b,c) in enumerate(items))
 
 
@@ -61,5 +52,9 @@ def sources():
 
 
 def visual(slug):
-    body={'index':overview,'comparison':comparison,'workflow':workflow,'model':model,'validation':validation,'skill':skill,'sources':sources}[slug]()
+    if slug in ('index','comparison','citrusglaze','best-of-breed','show-me'):
+        from applied_visuals import render_applied
+        body=render_applied(slug)
+    else:
+        body={'workflow':workflow,'model':model,'validation':validation,'skill':skill,'sources':sources}[slug]()
     return f'<section class="visual" aria-label="Visual explanation">{body}</section>'

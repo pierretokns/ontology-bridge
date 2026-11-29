@@ -49,6 +49,60 @@
       "url": "https://www.w3.org/TR/turtle/",
       "revision": "W3C Recommendation 2014-02-25",
       "supports": "serialization standard"
+    },
+    {
+      "title": "NVIDIA eval",
+      "url": "https://github.com/NVIDIA/auto-ontology-eval/blob/871bb9244ae8efc57a950721e4496dbb4c3adbb5/README.md",
+      "revision": "871bb9244ae8efc57a950721e4496dbb4c3adbb5",
+      "supports": "SQL evaluation arms, datasets and limits"
+    },
+    {
+      "title": "NVIDIA project scope",
+      "url": "https://github.com/NVIDIA/auto-ontology/blob/25318762ed36b717b4d87a6826e09ea42fccef3f/README.md",
+      "revision": "25318762ed36b717b4d87a6826e09ea42fccef3f",
+      "supports": "Semantic compilation, metrics, SQL lineage and review"
+    },
+    {
+      "title": "AWS industrial sample",
+      "url": "https://github.com/aws-samples/sample-groundwork/blob/21578d8f8cbc624a8ffb4b1785ef91a57b804243/README.md",
+      "revision": "21578d8f8cbc624a8ffb4b1785ef91a57b804243",
+      "supports": "Synthetic OT security, energy, manufacturing and quality demos"
+    },
+    {
+      "title": "Palantir Ontology",
+      "url": "https://www.palantir.com/docs/foundry/ontology/overview",
+      "revision": "reviewed 2026-11-29",
+      "supports": "Operational objects, links, logic and applications"
+    },
+    {
+      "title": "Palantir Actions",
+      "url": "https://www.palantir.com/docs/foundry/action-types/overview",
+      "revision": "reviewed 2026-11-29",
+      "supports": "Action types and operational changes"
+    },
+    {
+      "title": "Airbus deployment",
+      "url": "https://www.airbus.com/en/newsroom/press-releases/2019-06-airbus-partners-with-united-airlines-to-manage-aircraft-data-and",
+      "revision": "2019-06-11",
+      "supports": "Customer evidence of aviation maintenance deployment connected to Foundry"
+    },
+    {
+      "title": "NHS deployment",
+      "url": "https://www.england.nhs.uk/digitaltechnology/nhs-federated-data-platform/fdp-faqs/",
+      "revision": "reviewed 2026-11-29",
+      "supports": "Customer evidence of Foundry use for hospital operations"
+    },
+    {
+      "title": "HumanLayer show-me",
+      "url": "https://github.com/humanlayer/skills/blob/4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329/plugins/show-me/skills/show-me/SKILL.md",
+      "revision": "4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329",
+      "supports": "Visual communication method; no upstream code vendored"
+    },
+    {
+      "title": "Apple biometric boundary",
+      "url": "https://developer.apple.com/documentation/LocalAuthentication/LAPolicy/deviceOwnerAuthenticationWithBiometrics",
+      "revision": "reviewed 2026-11-29",
+      "supports": "Device owner authentication policy; no household person identification claim"
     }
   ]
 }

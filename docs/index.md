@@ -1,6 +1,6 @@
 # A shared language, from meaning to evidence
 
-Ontology Bridge makes four approaches understandable together. They address different parts of the work: discovering meaning, binding it to data, managing formal knowledge, and checking changes.
+Ontology Bridge makes complementary approaches understandable together. They address different parts of the work: discovering meaning, binding it to data, managing formal knowledge, and checking changes.
 
 ## Our singular view
 
@@ -8,7 +8,7 @@ Agree on a domain vocabulary → propose source mappings → review identities a
 
 The canonical model is the reviewed handoff, not another all-purpose database. Choose one source of truth for each artifact and name its owner.
 
-## Four roles
+## Complementary roles
 
 - **Matt Pocock:** sharpen the language before encoding it. [Domain modeling](https://github.com/mattpocock/skills/blob/255351f0a1d3a3a1b6fcf87200c1110f5e8c5777/skills/engineering/domain-modeling/SKILL.md)
 - **NVIDIA Auto Ontology:** derive a semantic layer over databases and use it when answering questions. [Architecture](https://github.com/NVIDIA/auto-ontology/blob/25318762ed36b717b4d87a6826e09ea42fccef3f/docs/architecture.md)
@@ -20,3 +20,7 @@ The canonical model is the reviewed handoff, not another all-purpose database. C
 Read [the comparison](comparison.md), follow [the unified workflow](workflow.md), inspect [the canonical contract](model.md), and run [the validation recipe](validation.md). The [agent skill](skill.md) applies the same decisions to your own project.
 
 **Available now:** a tested JSON contract, RDF/Turtle exporter, synthetic example and reusable skill. Live vendor adapters are proposed; using RDF does not by itself establish semantic compatibility.
+
+## Apply it
+
+Explore the [CitrusGlaze worked example](citrusglaze.md), [best-of-breed capabilities and evidence](best-of-breed.md), and [show-me visual method](show-me.md).

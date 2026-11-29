@@ -12,7 +12,7 @@ Auto Ontology extracts schemas and enriches terms, attributes and joins through 
 
 ## AWS: govern and serve context
 
-Context Ontology Accelerator organizes work into Scan, Model, Metrics and Serve, inside an AWS account. Its ontology model includes classes, properties, relationships and constraints, and supports natural-language querying and graph traversal. Choose it when its deployment and governance model suit the system; it overlaps NVIDIA's semantic-layer role. Running both does not automatically improve correctness. [Architecture](https://github.com/aws/context-ontology-accelerator/blob/5dd33d7eb21d9af3de8fe4f03558eca992a4104a/external-docs/content/architecture.md), [Ontology model](https://github.com/aws/context-ontology-accelerator/blob/5dd33d7eb21d9af3de8fe4f03558eca992a4104a/external-docs/content/ontologies.md)
+Context Ontology Accelerator organizes work into Scan, Model, Metrics and Serve, inside an AWS account. Its ontology model includes classes, properties, relationships and constraints, and supports natural-language querying and graph traversal. Its document/federation capabilities can complement NVIDIA’s SQL semantic layer through reviewed mappings. Measure each contribution and the composition. [Architecture](https://github.com/aws/context-ontology-accelerator/blob/5dd33d7eb21d9af3de8fe4f03558eca992a4104a/external-docs/content/architecture.md), [Ontology model](https://github.com/aws/context-ontology-accelerator/blob/5dd33d7eb21d9af3de8fe4f03558eca992a4104a/external-docs/content/ontologies.md)
 
 ## Open Ontologies: govern formal changes
 
@@ -23,3 +23,7 @@ The project provides an RDF/OWL-oriented runtime with plan/apply workflows. Its 
 Glossary terms become proposed classes and relationships. Database mappings attach evidence to those definitions. A reviewed projection can feed a formal runtime. Question tests check useful behavior; proof checking checks a narrower logical claim. Runtime authorization remains a separate policy decision.
 
 No live Ossie YAML, AWS ontology or Open Ontologies import adapter has been tested in this repository. Our neutral Turtle export is the first small handoff artifact.
+
+## Palantir and best-of-breed composition
+
+Palantir’s Ontology adds operational objects, links and actions. See [capability value and real-world evidence](best-of-breed.md), [CitrusGlaze worked example](citrusglaze.md), and [show-me authoring](show-me.md).

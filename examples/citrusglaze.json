@@ -1,0 +1,272 @@
+{
+  "version": "0.1",
+  "namespace": "https://example.org/citrusglaze/",
+  "entities": [
+    {
+      "id": "Person",
+      "label": "Person",
+      "definition": "A household principal.",
+      "identity": "household-scoped principal ID",
+      "grain": "One principal",
+      "status": "reviewed",
+      "reviewed_by": "Synthetic example design review",
+      "evidence": [
+        {
+          "source": "https://example.org/citrusglaze/design",
+          "note": "Synthetic worked example, not a deployed household protocol."
+        }
+      ]
+    },
+    {
+      "id": "Device",
+      "label": "Device",
+      "definition": "An enrolled physical device.",
+      "identity": "enrollment-scoped device key ID",
+      "grain": "One device",
+      "status": "reviewed",
+      "reviewed_by": "Synthetic example design review",
+      "evidence": [
+        {
+          "source": "https://example.org/citrusglaze/design",
+          "note": "Synthetic worked example, not a deployed household protocol."
+        }
+      ]
+    },
+    {
+      "id": "AuthSession",
+      "label": "AuthSession",
+      "definition": "A bound authenticated application context.",
+      "identity": "issuer-scoped session ID",
+      "grain": "One application session",
+      "status": "reviewed",
+      "reviewed_by": "Synthetic example design review",
+      "evidence": [
+        {
+          "source": "https://example.org/citrusglaze/design",
+          "note": "Synthetic worked example, not a deployed household protocol."
+        }
+      ]
+    },
+    {
+      "id": "AuthorizationGrant",
+      "label": "AuthorizationGrant",
+      "definition": "A scoped time-limited permission.",
+      "identity": "issuer-scoped grant ID",
+      "grain": "One grant version",
+      "status": "reviewed",
+      "reviewed_by": "Synthetic example design review",
+      "evidence": [
+        {
+          "source": "https://example.org/citrusglaze/design",
+          "note": "Synthetic worked example, not a deployed household protocol."
+        }
+      ]
+    },
+    {
+      "id": "TrafficObservation",
+      "label": "TrafficObservation",
+      "definition": "One sensor observation of a request.",
+      "identity": "sensor-scoped event ID",
+      "grain": "One observation",
+      "status": "reviewed",
+      "reviewed_by": "Synthetic example design review",
+      "evidence": [
+        {
+          "source": "https://example.org/citrusglaze/design",
+          "note": "Synthetic worked example, not a deployed household protocol."
+        }
+      ]
+    },
+    {
+      "id": "Decision",
+      "label": "Decision",
+      "definition": "A policy evaluation result.",
+      "identity": "evaluator-scoped decision ID",
+      "grain": "One evaluated request",
+      "status": "reviewed",
+      "reviewed_by": "Synthetic example design review",
+      "evidence": [
+        {
+          "source": "https://example.org/citrusglaze/design",
+          "note": "Synthetic worked example, not a deployed household protocol."
+        }
+      ]
+    },
+    {
+      "id": "Destination",
+      "label": "Destination",
+      "definition": "An identified target service.",
+      "identity": "reviewed service ID",
+      "grain": "One service identity",
+      "status": "reviewed",
+      "reviewed_by": "Synthetic example design review",
+      "evidence": [
+        {
+          "source": "https://example.org/citrusglaze/design",
+          "note": "Synthetic worked example, not a deployed household protocol."
+        }
+      ]
+    },
+    {
+      "id": "Evidence",
+      "label": "Evidence",
+      "definition": "A source receipt for an assertion.",
+      "identity": "source-scoped receipt ID",
+      "grain": "One evidence receipt",
+      "status": "reviewed",
+      "reviewed_by": "Synthetic example design review",
+      "evidence": [
+        {
+          "source": "https://example.org/citrusglaze/design",
+          "note": "Synthetic worked example, not a deployed household protocol."
+        }
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "id": "sessionPrincipal",
+      "label": "sessionPrincipal",
+      "definition": "The principal bound by session evidence.",
+      "from": "AuthSession",
+      "to": "Person",
+      "cardinality": "many-to-one",
+      "status": "reviewed",
+      "reviewed_by": "Synthetic example design review",
+      "evidence": [
+        {
+          "source": "https://example.org/citrusglaze/design",
+          "note": "Synthetic worked example, not a deployed household protocol."
+        }
+      ]
+    },
+    {
+      "id": "sessionDevice",
+      "label": "sessionDevice",
+      "definition": "The device bound by this session.",
+      "from": "AuthSession",
+      "to": "Device",
+      "cardinality": "many-to-one",
+      "status": "reviewed",
+      "reviewed_by": "Synthetic example design review",
+      "evidence": [
+        {
+          "source": "https://example.org/citrusglaze/design",
+          "note": "Synthetic worked example, not a deployed household protocol."
+        }
+      ]
+    },
+    {
+      "id": "grantPrincipal",
+      "label": "grantPrincipal",
+      "definition": "The principal named by the grant.",
+      "from": "AuthorizationGrant",
+      "to": "Person",
+      "cardinality": "many-to-one",
+      "status": "reviewed",
+      "reviewed_by": "Synthetic example design review",
+      "evidence": [
+        {
+          "source": "https://example.org/citrusglaze/design",
+          "note": "Synthetic worked example, not a deployed household protocol."
+        }
+      ]
+    },
+    {
+      "id": "grantDevice",
+      "label": "grantDevice",
+      "definition": "The device named by the grant.",
+      "from": "AuthorizationGrant",
+      "to": "Device",
+      "cardinality": "many-to-one",
+      "status": "reviewed",
+      "reviewed_by": "Synthetic example design review",
+      "evidence": [
+        {
+          "source": "https://example.org/citrusglaze/design",
+          "note": "Synthetic worked example, not a deployed household protocol."
+        }
+      ]
+    },
+    {
+      "id": "grantSession",
+      "label": "grantSession",
+      "definition": "The session named by the grant.",
+      "from": "AuthorizationGrant",
+      "to": "AuthSession",
+      "cardinality": "many-to-one",
+      "status": "reviewed",
+      "reviewed_by": "Synthetic example design review",
+      "evidence": [
+        {
+          "source": "https://example.org/citrusglaze/design",
+          "note": "Synthetic worked example, not a deployed household protocol."
+        }
+      ]
+    },
+    {
+      "id": "observedDevice",
+      "label": "observedDevice",
+      "definition": "The device attributed by sensor evidence.",
+      "from": "TrafficObservation",
+      "to": "Device",
+      "cardinality": "many-to-one",
+      "status": "reviewed",
+      "reviewed_by": "Synthetic example design review",
+      "evidence": [
+        {
+          "source": "https://example.org/citrusglaze/design",
+          "note": "Synthetic worked example, not a deployed household protocol."
+        }
+      ]
+    },
+    {
+      "id": "observedDestination",
+      "label": "observedDestination",
+      "definition": "The target attributed by sensor evidence.",
+      "from": "TrafficObservation",
+      "to": "Destination",
+      "cardinality": "many-to-one",
+      "status": "reviewed",
+      "reviewed_by": "Synthetic example design review",
+      "evidence": [
+        {
+          "source": "https://example.org/citrusglaze/design",
+          "note": "Synthetic worked example, not a deployed household protocol."
+        }
+      ]
+    },
+    {
+      "id": "evaluates",
+      "label": "evaluates",
+      "definition": "The observation evaluated; reevaluations create new decisions.",
+      "from": "Decision",
+      "to": "TrafficObservation",
+      "cardinality": "many-to-one",
+      "status": "reviewed",
+      "reviewed_by": "Synthetic example design review",
+      "evidence": [
+        {
+          "source": "https://example.org/citrusglaze/design",
+          "note": "Synthetic worked example, not a deployed household protocol."
+        }
+      ]
+    },
+    {
+      "id": "supportedBy",
+      "label": "supportedBy",
+      "definition": "The evidence receipt supporting this decision.",
+      "from": "Decision",
+      "to": "Evidence",
+      "cardinality": "many-to-many",
+      "status": "reviewed",
+      "reviewed_by": "Synthetic example design review",
+      "evidence": [
+        {
+          "source": "https://example.org/citrusglaze/design",
+          "note": "Synthetic worked example, not a deployed household protocol."
+        }
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # A single reusable agent skill
 
-The `unify-ontologies` skill guides the same workflow: clarify domain terms, select the semantic platform, review canonical handoffs, project with loss accounting and validate behavior.
+The `unify-ontologies` skill guides the same workflow: clarify domain terms, assign the useful capabilities, review canonical handoffs, project with loss accounting and validate behavior.
 
 [Read SKILL.md on GitHub](https://github.com/pierretokns/ontology-bridge/blob/main/skills/unify-ontologies/SKILL.md).
 
@@ -11,3 +11,5 @@ Copy `skills/unify-ontologies` into the skills directory supported by your agent
 Example request: “Use unify-ontologies to model a library catalog, compare NVIDIA and AWS for our database, and propose a reviewed handoff to Open Ontologies. Identify what is tested and what remains a proposal.”
 
 The skill contains concise operational instructions and a bundled reference; it does not install vendor platforms, access data, or authorize deployment. The local bridge commands are optional helpers from this repository.
+
+Use the [CitrusGlaze example](citrusglaze.md) and [visual authoring method](show-me.md) as a concrete application.

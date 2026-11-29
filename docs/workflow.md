@@ -6,7 +6,7 @@ Start with the decisions and questions the system must support. Define nouns wit
 
 ## 2. Propose bindings
 
-If a semantic platform is needed, use it to propose classes and source mappings. Local reconciliation can stop at reviewed definitions. NVIDIA or AWS can fill this role; select one first. A generated join is a hypothesis until representative data and edge cases support it.
+If a semantic platform is needed, use it to propose classes and source mappings. Local reconciliation can stop at reviewed definitions. Assign distinct capabilities: NVIDIA for SQL semantics, AWS for document/federation context, and Palantir-style actions for operational workflows. Compose them where measured benefit warrants the handoff. A generated join is a hypothesis until representative data and edge cases support it.
 
 ## 3. Review the canonical contract
 

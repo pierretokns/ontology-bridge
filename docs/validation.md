@@ -25,3 +25,7 @@ Local tests establish that the contract validator rejects the tested malformed i
 - Production authorization and change review.
 
 Never label a documentation review, CI success or generated glossary as a live integration certification.
+
+## Applied CitrusGlaze checks
+
+The suite now has 16 passing tests: 8 contract/exporter tests and 8 synthetic household-model tests. The latter cover scope, person/session isolation, expiry, revocation and unknown attribution. RDFLib 7.6.0 independently parsed the household schema as 196 triples. None of these checks establishes live vendor interoperability or production authorization.

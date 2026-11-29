@@ -20,6 +20,8 @@ jobs:
           python-version: '3.12'
       - run: python3 -m unittest discover -s tests -v
       - run: python3 scripts/bridge.py export examples/library.json --output /tmp/library.ttl
+      - run: python3 scripts/bridge.py export examples/citrusglaze.json --output /tmp/citrusglaze.ttl
+      - run: python3 scripts/citrusglaze_demo.py
       - run: python3 scripts/build_site.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

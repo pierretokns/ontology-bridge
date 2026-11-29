@@ -1,6 +1,6 @@
 ---
 name: unify-ontologies
-description: Reconcile domain language, semantic data mappings and formal ontology workflows across Pocock domain modeling, NVIDIA Auto Ontology, AWS Context Ontology Accelerator and Open Ontologies. Use when designing or reviewing their handoffs and validation.
+description: Reconcile domain language, semantic data mappings and formal ontology workflows across Pocock domain modeling, NVIDIA Auto Ontology, AWS Context Ontology Accelerator Palantir and Open Ontologies. Use when designing or reviewing their handoffs and validation.
 ---
 
 # Unify Ontologies
@@ -9,7 +9,7 @@ Produce one reviewed meaning model and explicit tool handoffs. Read [the integra
 
 Start with the user's questions and existing glossary. Resolve ambiguous nouns with concrete counterexamples; separate identities, physical objects, accounts, sessions and observations. Keep implementation details out of domain definitions. Record unresolved claims as proposed rather than inventing agreement.
 
-If a semantic mapping platform is needed, choose NVIDIA or AWS according to existing data and deployment constraints. Local glossary reconciliation need not deploy either. They overlap; do not introduce two canonical stores by default. Use Open Ontologies where formal graph change control or supported reasoning evidence is useful. These tools are not interchangeable serialization formats.
+Allocate capabilities by question and evidence, not an exclusive vendor choice. Evaluate NVIDIA for SQL semantic compilation/answer grounding; AWS for mixed document/structured federation and governed context; Palantir for operational objects, typed actions and writeback patterns; Open Ontologies for supported formal graph checks. Compose useful capabilities through explicit reviewed contracts. A full platform is justified only by measured benefit over the existing baseline on a concrete question class. Multiple tools may cooperate; keep one owner per definition/mapping/policy artifact and test semantic compatibility. Consult [the capability and evidence guide](references/integration.md) rather than treating vendor reputation, sample domains or RDF syntax as production proof.
 
 For each handoff, specify identity, grain, direction/cardinality, temporal scope, provenance, review status and ownership. Preserve source identifiers. Record unsupported semantics and projection losses. A shared RDF vocabulary does not establish semantic compatibility; do not invent vendor fields or import commands. Consult the pinned target documentation and test the actual adapter.
 

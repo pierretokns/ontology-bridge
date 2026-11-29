@@ -55,3 +55,57 @@ Revision: `W3C Recommendation 2014-02-25`. Supports: serialization standard.
 This project contains original synthesis and code, not copies of the upstream implementations. NVIDIA and AWS projects publish under Apache-2.0; Open Ontologies publishes under MIT. Check upstream license files before redistributing their artifacts. Pocock's skills are referenced rather than bundled.
 
 No upstream benchmark, security certification, live cross-vendor round trip, or Lean rebuild was performed here. Tests establish only the local canonical contract and exporter behavior described on the validation page.
+
+## NVIDIA eval
+
+[NVIDIA eval](https://github.com/NVIDIA/auto-ontology-eval/blob/871bb9244ae8efc57a950721e4496dbb4c3adbb5/README.md)
+
+Revision: `871bb9244ae8efc57a950721e4496dbb4c3adbb5`. Supports: SQL evaluation arms, datasets and limits.
+
+## NVIDIA project scope
+
+[NVIDIA project scope](https://github.com/NVIDIA/auto-ontology/blob/25318762ed36b717b4d87a6826e09ea42fccef3f/README.md)
+
+Revision: `25318762ed36b717b4d87a6826e09ea42fccef3f`. Supports: Semantic compilation, metrics, SQL lineage and review.
+
+## AWS industrial sample
+
+[AWS industrial sample](https://github.com/aws-samples/sample-groundwork/blob/21578d8f8cbc624a8ffb4b1785ef91a57b804243/README.md)
+
+Revision: `21578d8f8cbc624a8ffb4b1785ef91a57b804243`. Supports: Synthetic OT security, energy, manufacturing and quality demos.
+
+## Palantir Ontology
+
+[Palantir Ontology](https://www.palantir.com/docs/foundry/ontology/overview)
+
+Revision: `reviewed 2026-11-29`. Supports: Operational objects, links, logic and applications.
+
+## Palantir Actions
+
+[Palantir Actions](https://www.palantir.com/docs/foundry/action-types/overview)
+
+Revision: `reviewed 2026-11-29`. Supports: Action types and operational changes.
+
+## Airbus deployment
+
+[Airbus deployment](https://www.airbus.com/en/newsroom/press-releases/2019-06-airbus-partners-with-united-airlines-to-manage-aircraft-data-and)
+
+Revision: `2019-06-11`. Supports: Customer evidence of aviation maintenance deployment connected to Foundry.
+
+## NHS deployment
+
+[NHS deployment](https://www.england.nhs.uk/digitaltechnology/nhs-federated-data-platform/fdp-faqs/)
+
+Revision: `reviewed 2026-11-29`. Supports: Customer evidence of Foundry use for hospital operations.
+
+## HumanLayer show-me
+
+[HumanLayer show-me](https://github.com/humanlayer/skills/blob/4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329/plugins/show-me/skills/show-me/SKILL.md)
+
+Revision: `4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329`. Supports: Visual communication method; no upstream code vendored.
+
+## Apple biometric boundary
+
+[Apple biometric boundary](https://developer.apple.com/documentation/LocalAuthentication/LAPolicy/deviceOwnerAuthenticationWithBiometrics)
+
+Revision: `reviewed 2026-11-29`. Supports: Device owner authentication policy; no household person identification claim.

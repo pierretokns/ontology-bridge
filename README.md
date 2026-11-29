@@ -22,3 +22,9 @@ Requires Python 3.10+; no runtime dependencies. The static wiki builds into `sit
 To use the skill, copy `skills/unify-ontologies` into your agent's skills directory, or explicitly ask it to read the file. It works from its bundled references; no vendor service is required.
 
 Original code and prose: MIT. Linked upstream projects retain their own licenses. No upstream code is vendored.
+
+## Applied household example
+
+[Visual CitrusGlaze walkthrough](https://pierretokns.github.io/ontology-bridge/citrusglaze.html) · [Capabilities and evidence](https://pierretokns.github.io/ontology-bridge/best-of-breed.html) · [Show-me method](https://pierretokns.github.io/ontology-bridge/show-me.html)
+
+`python3 scripts/citrusglaze_demo.py` runs a synthetic scoped-permission example. It does not change networking or implement production authorization.
