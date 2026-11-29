@@ -1,0 +1,57 @@
+---
+type: Reference
+title: Overview
+description: Review overview for the unified ontology workflow.
+status: draft
+generated:
+  by: codex/ontology-bridge
+  at: '2026-11-29T19:30:00Z'
+sources:
+  - id: source-1
+    resource: https://github.com/mattpocock/skills/blob/255351f0a1d3a3a1b6fcf87200c1110f5e8c5777/skills/engineering/domain-modeling/SKILL.md
+    title: Pocock domain modeling
+  - id: source-2
+    resource: https://github.com/mattpocock/skills/blob/255351f0a1d3a3a1b6fcf87200c1110f5e8c5777/skills/engineering/grill-with-docs/SKILL.md
+    title: Pocock grill with docs
+  - id: source-3
+    resource: https://github.com/NVIDIA/auto-ontology/blob/25318762ed36b717b4d87a6826e09ea42fccef3f/docs/architecture.md
+    title: NVIDIA architecture
+  - id: source-4
+    resource: https://github.com/aws/context-ontology-accelerator/blob/5dd33d7eb21d9af3de8fe4f03558eca992a4104a/external-docs/content/architecture.md
+    title: AWS architecture
+  - id: source-5
+    resource: https://github.com/aws/context-ontology-accelerator/blob/5dd33d7eb21d9af3de8fe4f03558eca992a4104a/external-docs/content/ontologies.md
+    title: AWS ontologies
+  - id: source-6
+    resource: https://github.com/fabio-rovai/open-ontologies/blob/ef6e781c71aaccaa35c2a1cd06169f0c862d5769/docs/architecture.md
+    title: Open Ontologies architecture
+  - id: source-7
+    resource: https://github.com/fabio-rovai/open-ontologies/blob/ef6e781c71aaccaa35c2a1cd06169f0c862d5769/docs/lean-certificates.md
+    title: Open Ontologies certificates
+  - id: source-8
+    resource: https://www.w3.org/TR/turtle/
+    title: RDF 1.1 Turtle
+---
+
+# A shared language, from meaning to evidence
+
+Ontology Bridge makes four approaches understandable together. They address different parts of the work: discovering meaning, binding it to data, managing formal knowledge, and checking changes.
+
+## Our singular view
+
+Agree on a domain vocabulary → propose source mappings → review identities and grain → validate a canonical contract → project into the selected runtime → test questions and changes → retain evidence.
+
+The canonical model is the reviewed handoff, not another all-purpose database. Choose one source of truth for each artifact and name its owner.
+
+## Four roles
+
+- **Matt Pocock:** sharpen the language before encoding it. [Domain modeling](https://github.com/mattpocock/skills/blob/255351f0a1d3a3a1b6fcf87200c1110f5e8c5777/skills/engineering/domain-modeling/SKILL.md)
+- **NVIDIA Auto Ontology:** derive a semantic layer over databases and use it when answering questions. [Architecture](https://github.com/NVIDIA/auto-ontology/blob/25318762ed36b717b4d87a6826e09ea42fccef3f/docs/architecture.md)
+- **AWS Context Ontology Accelerator:** build and serve governed semantic context in an AWS deployment. [Architecture](https://github.com/aws/context-ontology-accelerator/blob/5dd33d7eb21d9af3de8fe4f03558eca992a4104a/external-docs/content/architecture.md)
+- **Fabio Rovai Open Ontologies:** manage formal graph changes and bounded reasoning evidence. [Architecture](https://github.com/fabio-rovai/open-ontologies/blob/ef6e781c71aaccaa35c2a1cd06169f0c862d5769/docs/architecture.md)
+
+## Start here
+
+Read [the comparison](comparison.md), follow [the unified workflow](workflow.md), inspect [the canonical contract](model.md), and run [the validation recipe](validation.md). The [agent skill](skill.md) applies the same decisions to your own project.
+
+**Available now:** a tested JSON contract, RDF/Turtle exporter, synthetic example and reusable skill. Live vendor adapters are proposed; using RDF does not by itself establish semantic compatibility.

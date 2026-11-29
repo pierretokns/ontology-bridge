@@ -1,0 +1,54 @@
+{
+  "version": "0.1",
+  "namespace": "https://example.org/library/",
+  "entities": [
+    {
+      "id": "Edition",
+      "label": "Edition",
+      "definition": "A particular published edition of a work.",
+      "identity": "catalog edition identifier",
+      "grain": "One published edition",
+      "status": "reviewed",
+      "reviewed_by": "Synthetic example review",
+      "evidence": [
+        {
+          "source": "https://example.org/library/requirements",
+          "note": "Synthetic requirement; not a real catalog."
+        }
+      ]
+    },
+    {
+      "id": "Copy",
+      "label": "Copy",
+      "definition": "A physical item held by a library.",
+      "identity": "inventory barcode",
+      "grain": "One physical item",
+      "status": "reviewed",
+      "reviewed_by": "Synthetic example review",
+      "evidence": [
+        {
+          "source": "https://example.org/library/requirements",
+          "note": "Synthetic requirement; not a real catalog."
+        }
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "id": "copyOf",
+      "label": "copy of",
+      "definition": "Links a physical item to its published edition.",
+      "from": "Copy",
+      "to": "Edition",
+      "cardinality": "many-to-one",
+      "status": "reviewed",
+      "reviewed_by": "Synthetic example review",
+      "evidence": [
+        {
+          "source": "https://example.org/library/requirements",
+          "note": "Every copy references one edition; an edition can have many copies."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "reviewed": "2026-11-29",
+  "method": "Public primary-source documentation review; no upstream runtimes executed.",
+  "sources": [
+    {
+      "title": "Pocock domain modeling",
+      "url": "https://github.com/mattpocock/skills/blob/255351f0a1d3a3a1b6fcf87200c1110f5e8c5777/skills/engineering/domain-modeling/SKILL.md",
+      "revision": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777",
+      "supports": "domain vocabulary, concrete edge cases and glossary discipline"
+    },
+    {
+      "title": "Pocock grill with docs",
+      "url": "https://github.com/mattpocock/skills/blob/255351f0a1d3a3a1b6fcf87200c1110f5e8c5777/skills/engineering/grill-with-docs/SKILL.md",
+      "revision": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777",
+      "supports": "interrogate design against existing domain documentation"
+    },
+    {
+      "title": "NVIDIA architecture",
+      "url": "https://github.com/NVIDIA/auto-ontology/blob/25318762ed36b717b4d87a6826e09ea42fccef3f/docs/architecture.md",
+      "revision": "25318762ed36b717b4d87a6826e09ea42fccef3f",
+      "supports": "semantic compilation, question answering, Ossie YAML"
+    },
+    {
+      "title": "AWS architecture",
+      "url": "https://github.com/aws/context-ontology-accelerator/blob/5dd33d7eb21d9af3de8fe4f03558eca992a4104a/external-docs/content/architecture.md",
+      "revision": "5dd33d7eb21d9af3de8fe4f03558eca992a4104a",
+      "supports": "Scan, Model, Metrics and Serve"
+    },
+    {
+      "title": "AWS ontologies",
+      "url": "https://github.com/aws/context-ontology-accelerator/blob/5dd33d7eb21d9af3de8fe4f03558eca992a4104a/external-docs/content/ontologies.md",
+      "revision": "5dd33d7eb21d9af3de8fe4f03558eca992a4104a",
+      "supports": "classes, properties, constraints and induction"
+    },
+    {
+      "title": "Open Ontologies architecture",
+      "url": "https://github.com/fabio-rovai/open-ontologies/blob/ef6e781c71aaccaa35c2a1cd06169f0c862d5769/docs/architecture.md",
+      "revision": "ef6e781c71aaccaa35c2a1cd06169f0c862d5769",
+      "supports": "ontology runtime and change management"
+    },
+    {
+      "title": "Open Ontologies certificates",
+      "url": "https://github.com/fabio-rovai/open-ontologies/blob/ef6e781c71aaccaa35c2a1cd06169f0c862d5769/docs/lean-certificates.md",
+      "revision": "ef6e781c71aaccaa35c2a1cd06169f0c862d5769",
+      "supports": "proof scope and acceptance limits"
+    },
+    {
+      "title": "RDF 1.1 Turtle",
+      "url": "https://www.w3.org/TR/turtle/",
+      "revision": "W3C Recommendation 2014-02-25",
+      "supports": "serialization standard"
+    }
+  ]
+}
