@@ -3,6 +3,7 @@
 import html
 import json
 import re
+from visuals import visual, CSS as VISUAL_CSS, JS as VISUAL_JS
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -60,7 +61,9 @@ def main():
         navigation=nav
         for other,_ in PAGES:navigation=navigation.replace('{current_'+other+'}', 'aria-current="page"' if slug==other else '')
         source=(ROOT/'docs'/f'{slug}.md').read_text()
-        page=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="A reviewed bridge between domain modeling, semantic layers and formal ontologies."><title>{label} · Ontology Bridge</title><style>{CSS}</style></head><body><header><strong>Ontology Bridge</strong><span>Meaning → mappings → evidence</span><a href="https://github.com/pierretokns/ontology-bridge">GitHub ↗</a></header><div class="layout"><nav aria-label="Wiki"><input aria-label="Filter navigation" placeholder="Find a topic…" oninput="document.querySelectorAll('nav a').forEach(a=>a.hidden=!a.dataset.title.includes(this.value.toLowerCase()))">{navigation}</nav><main><span class="badge">Independent synthesis · v0.1</span>{render(source)}<footer>Reviewed 29 November 2026 · <a href="sources.html">Primary sources</a> · <a href="https://github.com/pierretokns/ontology-bridge/blob/main/docs/{slug}.md">Edit this page</a><br>Local contract and exporter tested. Live vendor interoperability remains proposed.</footer></main></div></body></html>'''
+        heading, _, body = render(source).partition('</h1>')
+        article = heading + '</h1>' + visual(slug) + body
+        page=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="A reviewed bridge between domain modeling, semantic layers and formal ontologies."><title>{label} · Ontology Bridge</title><style>{CSS}{VISUAL_CSS}</style></head><body><header><strong>Ontology Bridge</strong><span>Meaning → mappings → evidence</span><a href="https://github.com/pierretokns/ontology-bridge">GitHub ↗</a></header><div class="layout"><nav aria-label="Wiki"><input aria-label="Filter navigation" placeholder="Find a topic…" oninput="document.querySelectorAll('nav a').forEach(a=>a.hidden=!a.dataset.title.includes(this.value.toLowerCase()))">{navigation}</nav><main><span class="badge">Independent synthesis · v0.1</span>{article}<footer>Reviewed 29 November 2026 · <a href="sources.html">Primary sources</a> · <a href="https://github.com/pierretokns/ontology-bridge/blob/main/docs/{slug}.md">Edit this page</a><br>Local contract and exporter tested. Live vendor interoperability remains proposed.</footer></main></div><script>{VISUAL_JS}</script></body></html>'''
         (target/f'{slug}.html').write_text(page)
     (target/'.nojekyll').touch()
     print(f'Built {len(PAGES)} pages into {target}')

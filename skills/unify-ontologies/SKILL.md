@@ -20,3 +20,5 @@ Keep access policy separate from ontology inference. A relationship or inferred 
 Deliver concise definitions, chosen tool roles, mapping/projection contract, unresolved decisions and evidence of tests actually run. Use synthetic public examples when producing public documentation.
 
 If this repository is available, `python3 scripts/bridge.py validate MODEL` and `export MODEL --output FILE` validate/project its v0.1 canonical JSON contract. These are local helpers, not vendor adapters. The skill also works without them.
+
+When explaining the result to people, place a concise diagram next to each complex handoff or distinction. Show tool roles, data movement and review boundaries; label proposed versus tested paths. Prefer a small flow diagram or worked entity example over another paragraph. Make rendered diagrams accessible and usable on narrow screens.

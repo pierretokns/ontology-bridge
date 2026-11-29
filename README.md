@@ -4,6 +4,8 @@ One reviewed domain model. Several complementary ontology tools.
 
 **[Read the public wiki](https://pierretokns.github.io/ontology-bridge/)** · [Unified skill](skills/unify-ontologies/SKILL.md) · [Source register](docs/sources.md) · [OKF v0.3.0 bundle](knowledge/index.md)
 
+The wiki includes interactive workflow steps, role cards, domain-to-RDF diagrams and an evidence ladder, with mobile layouts and no external rendering dependencies.
+
 Connect Matt Pocock's domain modeling, NVIDIA Auto Ontology, AWS Context Ontology Accelerator, and Fabio Rovai's Open Ontologies through explicit definitions, mappings, provenance, and review gates.
 
 This is an independent synthesis and small interoperability prototype, not a merger or endorsement of those projects. **Tested:** canonical JSON validation and deterministic RDF/Turtle projection. **Proposed:** live vendor adapters, ingestion, and certificate execution.
