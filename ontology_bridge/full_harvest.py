@@ -4,10 +4,10 @@ from pathlib import Path
 from urllib.parse import quote,urlsplit
 from .core import clean,canonical_url,digest,now,SECRET_NAMES,EXCLUDED
 from .sessions import messages
-from .code import extract,sqlite_schema
+from .code import extract,sqlite_schema,sql_creates
 from .full_store import FullStore
 
-TEXT_EXT={'.md','.rst','.txt','.py','.rs','.go','.ts','.tsx','.js','.jsx','.svelte','.vue','.java','.kt','.swift','.c','.cpp','.h','.hpp','.cs','.rb','.php','.proto','.graphql','.sql','.json','.prisma','.toml','.yaml','.yml','.tf','.dbml','.sh','.bash','.zsh','.fish','.ps1','.ex','.exs','.erl','.hs','.scala','.lua','.r','.jl','.ipynb','.bend'}
+TEXT_EXT={'.md','.rst','.txt','.csv','.tsv','.py','.rs','.go','.ts','.tsx','.js','.jsx','.svelte','.vue','.java','.kt','.swift','.c','.cpp','.h','.hpp','.cs','.rb','.php','.proto','.graphql','.sql','.json','.prisma','.toml','.yaml','.yml','.tf','.dbml','.sh','.bash','.zsh','.fish','.ps1','.ex','.exs','.erl','.hs','.scala','.lua','.r','.jl','.ipynb','.bend'}
 SKIP_DIRS=EXCLUDED|{'.next','.turbo','.mypy_cache','.pytest_cache','coverage','.ruff_cache','vendor','Pods','.gradle','Carthage'}
 SKIP_FILES={'package-lock.json','pnpm-lock.yaml','yarn.lock','Cargo.lock','uv.lock','poetry.lock','bun.lockb','bun.lock'}
 
@@ -140,15 +140,21 @@ def sql_schema(store,repo,uri,text,source,project):
     try:import sqlglot;from sqlglot import exp
     except ImportError:store.issue(uri,'SQLGlot unavailable; only conservative DDL candidates extracted');return
     # Limit parsing to DDL statements; do not load/execute SQL or import INSERT row data.
-    creates=re.findall(r'(?is)\bCREATE\s+(?:OR\s+REPLACE\s+)?TABLE\s+.*?;',text)
-    for i,ddl in enumerate(creates):
-        parsed=None
-        for dialect in ('postgres','sqlite','mysql','tsql',None):
-            try:
-                candidate=sqlglot.parse_one(ddl,read=dialect)
-                if isinstance(candidate,exp.Create):parsed=candidate;break
-            except Exception:pass
-        if parsed is None:store.issue(uri,'Unsupported CREATE TABLE statement '+str(i));continue
+    suffix=Path(urlsplit(uri).path).suffix.lower();blocks=[('',text)]
+    if suffix=='.py':
+        import ast
+        try:
+            tree=ast.parse(text)
+            blocks=[('python-line:'+str(n.lineno)+':',n.value) for n in ast.walk(tree) if isinstance(n,ast.Constant) and isinstance(n.value,str) and re.search(r'(?i)\bCREATE\s+TABLE\b',n.value)]
+        except SyntaxError:store.issue(uri,'Python source cannot be parsed for embedded DDL; text retained');return
+    elif suffix in ('.rs','.ts'):
+        store.issue(uri,'Embedded DDL in this source language remains text-only; export a SQL schema for structured extraction');return
+    creates=[]
+    for locator,block in blocks:
+        parsed_creates,issues=sql_creates(block)
+        for message in issues:store.issue(uri,message)
+        creates.extend((locator+str(ordinal),offset,ddl,parsed) for ordinal,offset,ddl,parsed in parsed_creates)
+    for i,offset,ddl,parsed in creates:
         schema=parsed.this
         if not isinstance(schema,exp.Schema):continue
         table_name=schema.this.sql();e=store.receipt(source,'ddl:'+str(i),ddl)
@@ -190,7 +196,7 @@ def local_scan(store,spec):
 
 def is_data_artifact(full,name,size):
     path=Path(name);suffix=path.suffix.lower();lower=path.name.lower()
-    if suffix not in ('.txt','.json'):return False
+    if suffix not in ('.txt','.json','.csv','.tsv'):return False
     if any(word in lower for word in ('config','schema','manifest','package','setting','metadata')):return False
     if suffix=='.json' and re.fullmatch(r'[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.json',lower):return True
     return size>2_000_000 or ('blocklist' in full.lower() and lower not in ('requirements.txt','dev.requirements.txt')) or any(p.lower() in ('data','datasets','raw_data','raw','processed') for p in path.parts[:-1])

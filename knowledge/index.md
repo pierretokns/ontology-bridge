@@ -23,3 +23,5 @@ Generated drafts; no human verification is implied.
 - [Harvesting tool](tool.md) - Harvest scoped sources into an evidence-linked ontology and visual OKF wiki.
 
 - [Domain-language profiles](language.md) - Compose domain meaning with controlled terminology and an explicitly evolving writing skill.
+
+- [Six-domain failure exercises](exercises.md) - Distinguish tested retention and compilation from unsupported automatic semantics across six synthetic domains.

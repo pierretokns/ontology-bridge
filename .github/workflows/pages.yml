@@ -18,8 +18,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python3 -m pip install -e . pyyaml
+      - run: python3 -m pip install -e '.[schema]' pyyaml
       - run: python3 -m unittest discover -s tests -v
+      - name: Repeat the six-domain synthetic exercise suite
+        run: python3 scripts/run_domain_exercises.py --output /tmp/ontology-domain-ci --repeats 3
       - run: python3 scripts/bridge.py export examples/library.json --output /tmp/library.ttl
       - run: python3 scripts/bridge.py export examples/household.json --output /tmp/household.ttl
       - run: python3 scripts/household_demo.py

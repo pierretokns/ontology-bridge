@@ -5,7 +5,7 @@ description: Explain validation in the unified ontology workflow.
 status: draft
 generated:
   by: codex/gpt-6
-  at: '2026-12-01T12:01:27.524143+00:00'
+  at: '2026-12-01T12:23:22.263683+00:00'
 sources:
 - id: source-1
   resource: https://github.com/mattpocock/skills/blob/255351f0a1d3a3a1b6fcf87200c1110f5e8c5777/skills/engineering/domain-modeling/SKILL.md
@@ -109,4 +109,4 @@ The household/contract subset has 16 passing tests: 8 contract/exporter tests an
 
 ## Harvesting tool v0.2.0
 
-The full suite now has 54 passing tests, including source bounds, role exclusion, schema-only reads, private output, evidence integrity, conflict preservation and immutable review overlays. The generated synthetic bundle passes the official OKF v0.3 validator with zero warnings. GitHub source reading and public HF model/dataset/Space metadata were exercised. Live GitLab discovery and PostgreSQL access remain untested here. See the [validation receipt](https://github.com/pierretokns/ontology-bridge/blob/main/examples/harvest-validation.json) and [tool walkthrough](tool.md).
+The full suite now has 65 passing tests, including source bounds, role exclusion, schema-only reads, private output, evidence integrity, conflict preservation and immutable review overlays. The generated synthetic bundle passes the official OKF v0.3 validator with zero warnings. GitHub source reading and public HF model/dataset/Space metadata were exercised. Live GitLab discovery and PostgreSQL access remain untested here. See the [validation receipt](https://github.com/pierretokns/ontology-bridge/blob/main/examples/harvest-validation.json) and [tool walkthrough](tool.md).

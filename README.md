@@ -78,3 +78,5 @@ python3 -m ontology_bridge check --bundle /tmp/my-ontology-demo
 Original code and prose: MIT. Linked upstream projects retain their licenses. No upstream implementation or private project source is vendored.
 
 Use `ontology-bridge language-skill --profile examples/domain-language.json --output /tmp/household-language-v1` to generate a private, versioned domain-writing skill. See [domain-language profiles](docs/language.md) for the P-stack/caveman/STE comparison and the proposed evolution workflow.
+
+[Six-domain failure exercises](docs/exercises.md) cover SQL, document NoSQL, key-value exports, directed graphs, prose and a messy mixture. Reproduce with `python3 scripts/run_domain_exercises.py --output /tmp/ontology-domain-exercises --repeats 3` after installing `.[schema]`. The tests separate source retention, supplied meaning models, skill compilation and qualitative reader behavior.

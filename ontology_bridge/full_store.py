@@ -68,13 +68,16 @@ CREATE INDEX IF NOT EXISTS node_kind ON nodes(kind);
         inserted=self.db.execute('INSERT OR IGNORE INTO nodes VALUES(?,?,?,?,?)',(id,kind,clean(label)[:240],status,json.dumps(props,ensure_ascii=False))).rowcount
         if not inserted:
             old=self.db.execute('SELECT properties,label FROM nodes WHERE id=?',(id,)).fetchone();values=json.loads(old[0])
+            added=False
             if old[1]!=clean(label)[:240]:
                 self.db.execute('INSERT OR IGNORE INTO property_conflicts VALUES(?,?,?,?,?)',(id,'__label__',json.dumps(old[1]),json.dumps(clean(label)[:240]),evidence or ''))
                 self.db.execute("UPDATE nodes SET status='proposed' WHERE id=?",(id,))
             for key,value in props.items():
-                if key in values and values[key]!=value:
+                if key not in values:values[key]=value;added=True
+                elif values[key]!=value:
                     self.db.execute('INSERT OR IGNORE INTO property_conflicts VALUES(?,?,?,?,?)',(id,key,json.dumps(values[key]),json.dumps(value),evidence or ''))
                     self.db.execute("UPDATE nodes SET status='proposed' WHERE id=?",(id,))
+            if added:self.db.execute('UPDATE nodes SET properties=? WHERE id=?',(json.dumps(values,ensure_ascii=False),id))
         if evidence:self.db.execute('INSERT OR IGNORE INTO node_evidence VALUES(?,?)',(id,evidence))
         self.tick();return id
     def edge(self,source,relation,target,evidence,status='extracted'):

@@ -2,6 +2,8 @@
 
 ## 2026-12-01
 
+Added six-domain synthetic stress fixtures, repeated pipeline checks, independent reader observations and regression fixes. Automatic semantic inference remains explicitly unsupported.
+
 Added a source-cited comparison of P-stack, caveman and STE-inspired writing, plus a synthetic versioned domain-language skill compiler. New terms remain proposals until reviewed; output style does not authorize operational changes.
 
 ## 2026-11-29

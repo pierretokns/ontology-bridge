@@ -10,6 +10,37 @@ from .core import bounded_read, canonical_url, command, files, SECRET_NAMES, EXC
 SUFFIXES={'.md','.rst','.py','.rs','.go','.ts','.tsx','.sql','.json','.prisma'}
 
 
+def sql_creates(text):
+    """Read actual CREATE TABLE statements; token boundaries exclude quoted semicolons."""
+    import sqlglot
+    from sqlglot import exp
+    from sqlglot.tokens import TokenType
+    tokens=None
+    for dialect in ('postgres','sqlite','mysql','tsql',None):
+        try:tokens=sqlglot.tokenize(text,read=dialect);break
+        except Exception:pass
+    if tokens is None:return [],['SQL tokenization failed; source text retained']
+    groups=[];current=[]
+    for token in tokens:
+        current.append(token)
+        if token.token_type==TokenType.SEMICOLON:groups.append(current);current=[]
+    if current:groups.append(current)
+    creates=[];issues=[]
+    for ordinal,group in enumerate(groups):
+        if group[0].text.upper() in ('ALTER','DROP','RENAME'):
+            issues.append('Schema-changing statement '+str(ordinal)+' retained as source; migration replay is not implemented')
+        if group[0].token_type!=TokenType.CREATE or not any(t.token_type==TokenType.TABLE for t in group[:5]):continue
+        ddl=text[group[0].start:group[-1].end+1];parsed=None
+        for dialect in ('postgres','sqlite','mysql','tsql',None):
+            try:
+                candidate=sqlglot.parse_one(ddl,read=dialect)
+                if isinstance(candidate,exp.Create) and candidate.args.get('kind')=='TABLE':parsed=candidate;break
+            except Exception:pass
+        if parsed is None:issues.append('Unsupported CREATE TABLE statement '+str(ordinal));continue
+        creates.append((ordinal,group[0].start,ddl,parsed))
+    return creates,issues
+
+
 def extract(graph,repo,uri,data,name):
     text=data.decode('utf-8',errors='replace')
     evidence=graph.source(uri,data,'file',text[:200])
@@ -38,19 +69,26 @@ def extract(graph,repo,uri,data,name):
             graph.nodes[node]['status']='proposed';graph.edge(file_id,'describes',node,e,'proposed')
     elif suffix=='.sql':
         # DDL candidates only. Never execute a dump, SQL statement or source code.
-        for m in re.finditer(r'\bCREATE\s+TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?([\w."`\[\]-]+)',text,re.I):
-            e=graph.source(uri,data,'line:'+str(text[:m.start()].count('\n')+1),m.group(0))
-            node=graph.node('TableCandidate',uri+':'+m[1],m[1],e,extraction='DDL table-name candidate; not a dialect parser')
+        try:
+            from sqlglot import exp
+            statements,_=sql_creates(text)
+            names=[(offset,ddl,create.this.this.sql() if isinstance(create.this,exp.Schema) else create.this.sql()) for _,offset,ddl,create in statements]
+        except ImportError:
+            names=[(m.start(),m.group(0),m[1]) for m in re.finditer(r'\bCREATE\s+TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?([\w."`\[\]-]+)',text,re.I)]
+        for offset,ddl,label in names:
+            e=graph.source(uri,data,'line:'+str(text[:offset].count('\n')+1),ddl)
+            node=graph.node('TableCandidate',uri+':'+label,label,e,extraction='Source DDL candidate; not an applied schema')
             graph.nodes[node]['status']='proposed';graph.edge(file_id,'declares',node,e,'proposed')
     elif suffix=='.json':
         try:
             obj=json.loads(text)
             if isinstance(obj,dict) and isinstance(obj.get('properties'),dict):
                 for field,definition in obj['properties'].items():
-                    e=graph.source(uri,data,'json-pointer:/properties/'+field,field)
+                    pointer=field.replace('~','~0').replace('/','~1')
+                    e=graph.source(uri,data,'json-pointer:/properties/'+pointer,field)
                     node=graph.node('SchemaField',uri+'#/properties/'+field,field,e,declared_type=definition.get('type') if isinstance(definition,dict) else None)
                     graph.edge(file_id,'declares',node,e)
-        except ValueError:pass
+        except ValueError:graph.issue(uri,'Malformed JSON; raw source text retained')
 
 
 def local_repo(graph,path,limit,max_bytes):

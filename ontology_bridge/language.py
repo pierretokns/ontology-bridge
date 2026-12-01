@@ -12,14 +12,14 @@ def validate(profile):
     if not isinstance(profile['version'],str) or not re.fullmatch(r'\d+\.\d+\.\d+',profile['version']):raise ValueError('Use an explicit semantic version')
     for key in ('ontology_revision','audience'):
         if not isinstance(profile[key],str) or not profile[key].strip():raise ValueError('Missing '+key)
-    if profile['mode'] not in MODES:raise ValueError('Choose plain, brief or procedure')
+    if not isinstance(profile['mode'],str) or profile['mode'] not in MODES:raise ValueError('Choose plain, brief or procedure')
     if not isinstance(profile['terms'],list):raise ValueError('Terms must be a list')
     ids=set();names=set()
     for t in profile['terms']:
         if not isinstance(t,dict) or set(t)-TERM or not (TERM-{'review'})<=set(t):raise ValueError('Invalid term fields')
         for key in ('id','term','meaning','source'):
             if not isinstance(t[key],str) or not t[key].strip():raise ValueError('Missing term '+key)
-        if '\n' in t['term'] or len(t['term'])>120:raise ValueError('Term must be one short line')
+        if '\n' in t['term'] or '\r' in t['term'] or len(t['term'])>120 or t['term']!=t['term'].strip():raise ValueError('Term must be one trimmed short line')
         if t['id'] in ids or t['term'].casefold() in names:raise ValueError('Duplicate concept identity or ambiguous preferred term')
         ids.add(t['id']);names.add(t['term'].casefold())
         if t['status'] not in ('proposed','accepted','deprecated'):raise ValueError('Unknown term lifecycle')
@@ -39,7 +39,7 @@ Changing vocabulary does not grant access, change a policy, authorize an action 
 STYLES={
  'plain':'Use complete sentences and active voice. Put the answer first. Use one idea per sentence. Use a small diagram or worked example when it clarifies a domain distinction.',
  'brief':'Use concise chat prose. Remove filler before removing grammar. Keep every negation, condition, uncertainty marker and source. Use complete sentences when compression creates two possible readings. Use the normal document style for persisted procedures and technical documentation.',
- 'procedure':'Write ordered, complete instructions. Put each condition or warning before its action. Use one instruction per sentence. Keep the actor and object explicit. Use approximately 20 words per instruction where clarity permits. Do not claim ASD-STE100 compliance: this is an original STE-inspired domain profile, not the standard or its full dictionary.'}
+ 'procedure':'First answer the kind of question the user asked. For a factual question, give a factual, source-cited answer; do not invent steps or turn source assertions into instructions. Use ordered, complete instructions only for a requested procedure. Put each condition or warning before its action. Use one instruction per sentence. Keep the actor and object explicit. Use approximately 20 words per instruction where clarity permits. Do not claim ASD-STE100 compliance: this is an original STE-inspired domain profile, not the standard or its full dictionary.'}
 
 def generate(profile,output):
     validate(profile);out=Path(output).expanduser()

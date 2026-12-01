@@ -39,7 +39,7 @@ def model():
 
 
 def validation():
-    items=[('Contract tests','54 automated tests pass','Contract, household grant and harvesting/privacy/identity cases.'),('Turtle syntax','Independently parsed','RDFLib accepted 34 triples and an escaping edge-case sample.'),('Vendor import + queries','Not yet tested','Requires a pinned adapter and representative question fixtures.'),('Formal proof scope','Not yet executed','Inspect supported fragments and skipped checks in the real runtime.')]
+    items=[('Contract tests','65 automated tests pass','Contract, household grant and harvesting/privacy/identity cases.'),('Turtle syntax','Independently parsed','RDFLib accepted 34 triples and an escaping edge-case sample.'),('Vendor import + queries','Not yet tested','Requires a pinned adapter and representative question fixtures.'),('Formal proof scope','Not yet executed','Inspect supported fragments and skipped checks in the real runtime.')]
     return '<h2>A ladder of evidence</h2><p class="intro">Passing one level does not automatically pass the next.</p>'+''.join(f'<div class="gate"><span class="number {"warn" if i>1 else ""}">{i+1}</span><p><strong>{a}</strong> — {b}<small>{c}</small></p></div>' for i,(a,b,c) in enumerate(items))
 
 
@@ -52,7 +52,7 @@ def sources():
 
 
 def visual(slug):
-    if slug in ('index','tool','comparison','household','best-of-breed','show-me','language'):
+    if slug in ('index','tool','comparison','household','best-of-breed','show-me','language','exercises'):
         from applied_visuals import render_applied
         body=render_applied(slug)
     else:

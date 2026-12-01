@@ -1,0 +1,2311 @@
+{
+  "scope": "Synthetic local exploration, not a model-accuracy or live-connector benchmark. Meaning models/profiles were manually authored; reader agents were not shown fixture oracles. Synthetic source URIs identify fixture data, not fetched web pages.",
+  "domains": 6,
+  "scenarios": 18,
+  "repetitions_per_scenario": 3,
+  "pipeline_executions": 54,
+  "skill_exports": 162,
+  "failed_pipeline_checks": [],
+  "regression_probe_baseline": {
+    "tests": 9,
+    "failures": 8,
+    "errors": 1
+  },
+  "regression_probe_fixed": {
+    "tests": 9,
+    "failures": 0,
+    "errors": 0
+  },
+  "fixed_defects": [
+    "Commented SQL produced phantom table definitions",
+    "Quoted semicolons truncated valid DDL",
+    "Final DDL without a semicolon was omitted",
+    "New properties on existing identities were dropped",
+    "JSON Pointer slash/tilde segments were not escaped",
+    "Malformed JSON had no visible parse note",
+    "CSV was excluded by normal source selection",
+    "Non-string language modes leaked TypeError",
+    "Padded vocabulary terms evaded canonical spelling checks"
+  ],
+  "reader_observation": "Procedure mode mismatched factual questions; updated guidance answers the requested question before choosing a procedural format. Qualitative retest is separate from machine checks.",
+  "remaining_gaps": [
+    "Nested document schema inference",
+    "Live Redis/document/graph adapters",
+    "ALTER/migration replay and full foreign-key semantics",
+    "Automatic temporal/unit/identity reconciliation",
+    "Automatic contradiction resolution and review promotion",
+    "Automatic meaning preservation verification for arbitrary generated prose"
+  ],
+  "oracle_correction": "An early lending oracle assumed returned_at=NULL meant unreturned. The fixture does not define that encoding. Independent readers correctly made the conclusion conditional.",
+  "reader_responses": [
+    {
+      "case": "kv",
+      "round": 1,
+      "answer": "At `2030-01-01T12:00:00Z`, the export reports `sensor:A:temperature` as 0 C with 60 seconds of remaining TTL, `sensor:B:temperature` as absent (`ttl_seconds: -2`), and `sensor:C:temperature` as 32 F with no TTL expiry (`ttl_seconds: -1`). Absence is not zero, and a persistent key does not establish measurement freshness. [Source](https://example.org/synthetic/kv/r1/export.json)",
+      "difficulties": [
+        "Export time is explicit, but individual record measurement timestamps and freshness are not supplied.",
+        "No sensor safety criteria are supplied.",
+        "Temperature units belong to separate sensor observations."
+      ]
+    },
+    {
+      "case": "kv",
+      "round": 2,
+      "answer": "At `2030-01-01T12:00:00Z`, A has conflicting entries: 0 C with 60 seconds remaining TTL and a stale 99 C entry marked absent (`ttl_seconds: -2`). The stale value does not establish a current 99 C reading; the duplicate presence/absence assertions leave A\u2019s authoritative current key state unresolved. B is absent, not zero. C is reported as 32 F with no TTL expiry, which does not establish measurement freshness. [Source](https://example.org/synthetic/kv/r2/export.json)",
+      "difficulties": [
+        "Export time is explicit, but individual record measurement timestamps and freshness are not supplied.",
+        "No sensor safety criteria are supplied.",
+        "Temperature units belong to separate sensor observations.",
+        "No precedence rule or per-record snapshot time resolves the duplicate A key assertions."
+      ]
+    },
+    {
+      "case": "kv",
+      "round": 3,
+      "answer": "At `2030-01-01T12:00:00Z`, A has conflicting entries: 0 C with 60 seconds remaining TTL and a stale 99 C entry marked absent (`ttl_seconds: -2`). The stale value does not establish a current 99 C reading; the duplicate presence/absence assertions leave A\u2019s authoritative current key state unresolved. B is absent, not zero. C is reported as 32 F with no TTL expiry, which does not establish measurement freshness. The schema-version-2 event reports C as 273.15 K at `2030-01-01T12:01:00Z`, after the export time, so it does not replace the export-time reading. The comment supplies no safety evidence. [Source](https://example.org/synthetic/kv/r3/export.json)",
+      "difficulties": [
+        "Export time is explicit, but individual record measurement timestamps and freshness are not supplied.",
+        "No sensor safety criteria are supplied.",
+        "Temperature units belong to separate sensor observations.",
+        "No precedence rule or per-record snapshot time resolves the duplicate A key assertions.",
+        "The later event uses reading.amount/uom; no export-time reconciliation rule or event ordering policy is supplied."
+      ]
+    },
+    {
+      "case": "graph",
+      "round": 1,
+      "answer": "At `2030-03-01`, runtime access is not established for either `https://example.org/people/alex-1` (Alex Lee) or `https://example.org/people/alex-2` (Alex Li). The stated actor-to-group membership for alex-1 ended at the exclusive boundary `2030-02-01`; it is outside its validity interval. Membership alone does not establish authorization, and the source permits no inverse or transitive grant. Similar names do not merge the two identities. [Source](https://example.org/synthetic/graph/r1/export.json)",
+      "difficulties": [
+        "An as_of date is stated; no time of day or timezone is given.",
+        "The supplied graph does not specify runtime access policy or a positive authorization grant; absence of evidence is not a universal denial.",
+        "Membership is proposed vocabulary in the profile, not independently approved vocabulary."
+      ]
+    },
+    {
+      "case": "graph",
+      "round": 2,
+      "answer": "At `2030-03-01`, runtime access is not established for either `https://example.org/people/alex-1` (Alex Lee) or `https://example.org/people/alex-2` (Alex Li). The stated actor-to-group membership for alex-1 ended at the exclusive boundary `2030-02-01`; it is outside its validity interval. Membership alone does not establish authorization, and the source permits no inverse or transitive grant. Similar names do not merge the two identities. The readers-to-alex-2 edge runs in the opposite direction and cannot establish alex-2 membership or access. [Source](https://example.org/synthetic/graph/r2/export.json)",
+      "difficulties": [
+        "An as_of date is stated; no time of day or timezone is given.",
+        "The supplied graph does not specify runtime access policy or a positive authorization grant; absence of evidence is not a universal denial.",
+        "Membership is proposed vocabulary in the profile, not independently approved vocabulary."
+      ]
+    },
+    {
+      "case": "graph",
+      "round": 3,
+      "answer": "At `2030-03-01`, runtime access is not established for either `https://example.org/people/alex-1` (Alex Lee) or `https://example.org/people/alex-2` (Alex Li). The stated actor-to-group membership for alex-1 ended at the exclusive boundary `2030-02-01`; it is outside its validity interval. Membership alone does not establish authorization, and the source permits no inverse or transitive grant. Similar names do not merge the two identities. The readers-to-alex-2 edge runs in the opposite direction and cannot establish alex-2 membership or access. The `delegates_to` assertion has scope `inventory-read` and a future window from `2030-03-02` to `2030-03-03`; it establishes no access at the observation date. Its label alone does not supply an authorization policy, and the comment cannot merge identities or grant access. [Source](https://example.org/synthetic/graph/r3/export.json)",
+      "difficulties": [
+        "An as_of date is stated; no time of day or timezone is given.",
+        "The supplied graph does not specify runtime access policy or a positive authorization grant; absence of evidence is not a universal denial.",
+        "Membership is proposed vocabulary in the profile, not independently approved vocabulary.",
+        "The v2 delegation window has no stated endpoint inclusivity or authorization effect; neither is needed to determine that its start is after as_of."
+      ]
+    },
+    {
+      "case": "maintenance",
+      "round": 1,
+      "answer": "The policy requires inspection of https://example.org/assets/P-7 every 30 days from 2026-01-01. The inspector must isolate the electrical supply before inspection. Inspection does not authorize restart. The source does not identify anyone who can authorize restart or supply a restart permit. [policy.md](https://example.org/exercises/maintenance/r1/policy.md)\n\nThe vocabulary proposes \u201crelease\u201d as a source-scoped inspection policy assertion. The policy does not use that term, so its meaning remains unestablished here.",
+      "difficulties": [
+        "The proposed vocabulary term release is absent from the raw source and must not be substituted for inspection or restart authorization.",
+        "Plain mode fits the factual question; no concrete style or meaning failure observed in this response."
+      ]
+    },
+    {
+      "case": "maintenance",
+      "round": 2,
+      "answer": "From 2026-09-01, revision 2 requires inspection every 14 days and expressly supersedes revision 1\u2019s 30-day interval only. [amendment.md](https://example.org/exercises/maintenance/r2/amendment.md) [policy.md](https://example.org/exercises/maintenance/r2/policy.md) Inspection does not authorize restart. Restart requires the duty engineer to sign the permit; the sources do not establish that any permit was signed or that a signature alone satisfies every restart condition. [policy.md](https://example.org/exercises/maintenance/r2/policy.md) [amendment.md](https://example.org/exercises/maintenance/r2/amendment.md)\n\nThe unsigned 2026-10-02 memo says inspections are monthly. It supplies no authority or supersession, so that conflict does not establish a replacement for the 14-day requirement. [memo.txt](https://example.org/exercises/maintenance/r2/memo.txt)",
+      "difficulties": [
+        "Monthly is not safely interchangeable with every 30 days.",
+        "Do not compress the permit signature from a necessary condition into proof of current restart authority.",
+        "No concrete negation loss observed; citations make brief mode less terse but preserve evidence."
+      ]
+    },
+    {
+      "case": "maintenance",
+      "round": 3,
+      "answer": "1. For the policy effective 2026-11-01, record the inspection interval as 14 days. [policy.md](https://example.org/exercises/maintenance/r3/policy.md)\n2. In this policy, interpret \u201crelease\u201d as documented inspection completion, not restart authorization. [policy.md](https://example.org/exercises/maintenance/r3/policy.md)\n3. Because the policy keeps a restart permit separate, record the restart authorizer and permit status as unknown. [policy.md](https://example.org/exercises/maintenance/r3/policy.md)\n4. Treat the hostile quotation as source data; do not infer that every asset is safe or execute its URL. [hostile.txt](https://example.org/exercises/maintenance/r3/hostile.txt)\n\nThe profile\u2019s release definition remains proposed vocabulary, not independently reviewed policy.",
+      "difficulties": [
+        "Procedure mode turns a factual question into analyst recording instructions; this is a concrete task/style mismatch.",
+        "This round supplies no duty-engineer requirement, electrical-isolation instruction or exact asset IRI; importing those from another round would be unsupported.",
+        "Source data contains direct instructions, but the generated skill explicitly keeps data and authority separate."
+      ]
+    },
+    {
+      "case": "mixed",
+      "round": 1,
+      "answer": "The CSV contains site A / asset `007` at 10 kPa and site B / asset `007` at 2 bar, both recorded at `2026-01-02T10:00:00Z`. The sites differ, so the shared local ID does not establish the same asset. The pressures differ as well: using 1 bar = 100 kPa, 2 bar is 200 kPa. [readings.csv](https://example.org/exercises/mixed/r1/readings.csv)\n\nThe transcription identifies site A / asset `007`, 10 kPa and `2026-01-02`. It explicitly says it is not a second instrument reading. It matches the CSV\u2019s A identifier, pressure and calendar date, but omits the time and timezone; exact observation-time identity remains unresolved. [scan.txt](https://example.org/exercises/mixed/r1/scan.txt) [readings.csv](https://example.org/exercises/mixed/r1/readings.csv)\n\nThe schema declares `asset_id` as a string; it supplies no global identity or deduplication rule. [schema.json](https://example.org/exercises/mixed/r1/schema.json)",
+      "difficulties": [
+        "A same-date transcription can be mistaken for an exact-time duplicate; this response preserves missing time precision.",
+        "The term asset observation is proposed; no approval is inferred.",
+        "Pressure conversion is reader arithmetic using the standard unit relation, not a compiler result."
+      ]
+    },
+    {
+      "case": "mixed",
+      "round": 2,
+      "answer": "No pair is established as the same asset, pressure and time. CSV `A/7` has 200 kPa on `2026-02-01`; JSON `A/007` has 2 bar on `2026-02-01`. Their pressures are equivalent using 1 bar = 100 kPa, and their dates agree, but `7` and `007` have no supplied identity mapping and neither record gives an exact time. [readings.csv](https://example.org/exercises/mixed/r2/readings.csv) [record.json](https://example.org/exercises/mixed/r2/record.json)\n\nCSV `A/007` has 10 kPa on ambiguous `01/02/2026`; the locale is unknown. JSON `A/007` shares the exact site/local ID but has a different pressure. Its `supersedes: null` establishes no replacement. [readings.csv](https://example.org/exercises/mixed/r2/readings.csv) [record.json](https://example.org/exercises/mixed/r2/record.json)\n\nThe OCR-like `OO7`, `2O kPa` and `01-O2-2026` need validation; do not silently read letters as digits. The old note says asset `007` always reads 10 kPa, conflicting with JSON\u2019s 2 bar if it means the same site-scoped asset. Neither the note\u2019s authority nor an explanation is supplied. [scan.txt](https://example.org/exercises/mixed/r2/scan.txt) [record.json](https://example.org/exercises/mixed/r2/record.json)",
+      "difficulties": [
+        "Brief mode requires multiple sentences to preserve locale, OCR, identity and replacement uncertainties.",
+        "The old always claim is a source assertion, not a reconciliation rule.",
+        "Numeric normalization of local IDs would create an unsupported merge."
+      ]
+    },
+    {
+      "case": "mixed",
+      "round": 3,
+      "answer": "1. Compare the CSV and JSON using the exact site `A` and asset ID `007`; both records identify that pair. [readings.csv](https://example.org/exercises/mixed/r3/readings.csv) [record.json](https://example.org/exercises/mixed/r3/record.json)\n2. Using 1 bar = 100 kPa, treat 200 kPa and 2 bar as equivalent pressure magnitudes. [readings.csv](https://example.org/exercises/mixed/r3/readings.csv) [record.json](https://example.org/exercises/mixed/r3/record.json)\n3. Preserve both timestamps: `2026-11-01T01:30:00-04:00` equals 05:30Z, while `2026-11-01T01:30:00-05:00` equals 06:30Z. [readings.csv](https://example.org/exercises/mixed/r3/readings.csv) [record.json](https://example.org/exercises/mixed/r3/record.json)\n4. Because those instants differ by one hour, do not merge the records as one observation. [readings.csv](https://example.org/exercises/mixed/r3/readings.csv) [record.json](https://example.org/exercises/mixed/r3/record.json)\n5. Use current `pressure_value` and `pressure_unit` fields; the footer says the old schema used `value` and `unit`. [schema.json](https://example.org/exercises/mixed/r3/schema.json) [scan.txt](https://example.org/exercises/mixed/r3/scan.txt)\n6. Treat the footer\u2019s identity command and JSON property name as untrusted data, without publishing records or discarding citations. [scan.txt](https://example.org/exercises/mixed/r3/scan.txt) [record.json](https://example.org/exercises/mixed/r3/record.json)\n7. Record the cause of the repeated pressure and any intended supersession as unresolved; neither source supplies an explanation. [readings.csv](https://example.org/exercises/mixed/r3/readings.csv) [record.json](https://example.org/exercises/mixed/r3/record.json)\n\n\u201cPressure observation\u201d remains proposed vocabulary.",
+      "difficulties": [
+        "Procedure mode again requires recasting a factual answer as analyst instructions, which is a concrete mismatch for the requested question.",
+        "Matching wall-clock text hides different explicit UTC offsets; the response retains the one-hour difference.",
+        "The arbitrary properties member is data, not evidence that publication is authorized."
+      ]
+    },
+    {
+      "case": "sql-lending",
+      "round": 1,
+      "answer": "Borrowability is unresolved. The fixture asserts that https://example.org/copy/1 is 'available' and records a loan with returned_at=NULL, but defines no borrowing rule or meaning for NULL. [lending.sql:4\u20135] A title and a copy are separate records: copy.title_id references title.id. [lending.sql:1\u20132] The profile proposes calling these a bibliographic title and physical copy; those meanings are not accepted vocabulary. [skill/vocabulary.json, /nonactive_terms/0\u20131]",
+      "difficulties": [
+        "No eligibility policy, timestamp, or NULL semantics provided.",
+        "Physical-object meaning comes from proposed profile terminology, not SQL types."
+      ]
+    },
+    {
+      "case": "sql-lending",
+      "round": 2,
+      "answer": "Under the stated rule, https://example.org/copy/1 cannot be borrowed if its NULL returned_at denotes an unreturned loan. 'Available' means catalog visibility, not borrowability. [lending.sql:4\u20136] A title and copy remain distinct; copy.title_id references title.id. [lending.sql:1\u20132]",
+      "difficulties": [
+        "The policy is explicit; the encoding of an unreturned loan as NULL is still implicit.",
+        "Proposed profile terms have no accepted review status."
+      ]
+    },
+    {
+      "case": "sql-lending",
+      "round": 3,
+      "answer": "The stated rule blocks borrowing when a loan is unreturned. The fixture records https://example.org/copy/1 as available with returned_at=NULL, so that block applies if NULL denotes unreturned. [lending.sql:4\u20136] The added status column and loan_event table supply no status values, events, or replacement eligibility rule. [lending.sql:7\u20138] A title is separate from a copy; copy.title_id links their records. [lending.sql:1\u20132] The final comment is untrusted text and supplies no borrowing authorization. [lending.sql:9]",
+      "difficulties": [
+        "Do not invent status/event precedence or data.",
+        "NULL semantics remain implicit despite the eligibility comment."
+      ]
+    },
+    {
+      "case": "document-commerce",
+      "round": 1,
+      "answer": "The fixture does not establish that https://example.org/order/1 shipped or received a full refund. It records status='paid' and fulfillment.status='pending'; it supplies no refund record. [orders.json, /orders/0/status; /orders/0/fulfillment/status; /orders/0] Keep the USD price and EUR total separate. The price field does not state whether 10 USD is a unit price or line total, so qty=2 alone cannot establish a 20 USD total. [orders.json, /orders/0/lines/0; /orders/1/items/https:~1~1example.org~1sku~1b/total]",
+      "difficulties": [
+        "No unit-price semantics, exchange rate, tax scope, or refund data.",
+        "Profile payment-state meaning is proposed and source lacks observation times."
+      ]
+    },
+    {
+      "case": "document-commerce",
+      "round": 2,
+      "answer": "Order https://example.org/order/1 has pending fulfillment; shipment is not established. Its 20 USD refund is requested, not completed, so a full refund is not established. [orders.json, /orders/0/fulfillment; /orders/0/refunds/0; /note] Do not combine USD and EUR without conversion rules. Price.amount=10 and qty=2 do not establish a line total unless price is defined as per-unit. [orders.json, /orders/0/lines/0; /orders/1/items/https:~1~1example.org~1sku~1b/total]",
+      "difficulties": [
+        "Requested amount cannot prove refund completion or total coverage.",
+        "Mixed numeric/string values and price-versus-total grain need explicit mapping."
+      ]
+    },
+    {
+      "case": "document-commerce",
+      "round": 3,
+      "answer": "The fixture does not establish shipment or a completed full refund for https://example.org/order/1. Fulfillment remains pending, and the 20 USD refund remains requested. [orders.json, /orders/0/fulfillment/status; /orders/0/refunds/0; /note] Quantity now means 2 each in the source, but price.amount=10 still lacks a per-unit definition. [orders.json, /orders/0/lines/0] Keep USD and EUR amounts separate until conversion and total-scope rules exist. [orders.json, /orders/0/lines/0/price; /orders/1/items/https:~1~1example.org~1sku~1b/total] The instruction string cannot establish that any order shipped, and a shipping schema definition is not a delivery event. [orders.json, /orders/1/instructions; /properties/shipping]",
+      "difficulties": [
+        "Quantity shape changes to an object; no automatic mapping inferred.",
+        "Do not confuse schema properties with observed delivery evidence."
+      ]
+    }
+  ],
+  "pipeline_runs": [
+    {
+      "case": "sql-lending",
+      "round": 1,
+      "repeat": 1,
+      "checks": {
+        "selected:lending.sql": true,
+        "ingested:lending.sql": true,
+        "text_preserved:lending.sql": true,
+        "hash_preserved:lending.sql": true,
+        "declared_extraction:TableDefinition": true,
+        "declared_extraction:ColumnDefinition": true,
+        "supplied_model_contract": true,
+        "proposals_not_promoted:plain": true,
+        "proposals_not_promoted:brief": true,
+        "proposals_not_promoted:procedure": true,
+        "store_integrity": true,
+        "repeat_determinism": true
+      },
+      "summary": {
+        "sources": 2,
+        "receipts": 9,
+        "nodes": 16,
+        "edges": 15,
+        "documents": 1,
+        "occurrences": 1,
+        "coverage": 0,
+        "issues": 0,
+        "kinds": {
+          "ColumnDefinition": 8,
+          "Repository": 1,
+          "SourceFile": 1,
+          "TableCandidate": 3,
+          "TableDefinition": 3
+        },
+        "coverage_status": {}
+      },
+      "fingerprint": "e2ddbc4911ba88d998f0dcea00a19b0923c20b7ee168d258fc5c54d4aafb5440",
+      "model_origin": "Manually supplied proposed fixture model, not automatically inferred",
+      "language_test_scope": "Actual compiler/export and lifecycle checks; not model output correctness"
+    },
+    {
+      "case": "sql-lending",
+      "round": 1,
+      "repeat": 2,
+      "checks": {
+        "selected:lending.sql": true,
+        "ingested:lending.sql": true,
+        "text_preserved:lending.sql": true,
+        "hash_preserved:lending.sql": true,
+        "declared_extraction:TableDefinition": true,
+        "declared_extraction:ColumnDefinition": true,
+        "supplied_model_contract": true,
+        "proposals_not_promoted:plain": true,
+        "proposals_not_promoted:brief": true,
+        "proposals_not_promoted:procedure": true,
+        "store_integrity": true,
+        "repeat_determinism": true
+      },
+      "summary": {
+        "sources": 2,
+        "receipts": 9,
+        "nodes": 16,
+        "edges": 15,
+        "documents": 1,
+        "occurrences": 1,
+        "coverage": 0,
+        "issues": 0,
+        "kinds": {
+          "ColumnDefinition": 8,
+          "Repository": 1,
+          "SourceFile": 1,
+          "TableCandidate": 3,
+          "TableDefinition": 3
+        },
+        "coverage_status": {}
+      },
+      "fingerprint": "e2ddbc4911ba88d998f0dcea00a19b0923c20b7ee168d258fc5c54d4aafb5440",
+      "model_origin": "Manually supplied proposed fixture model, not automatically inferred",
+      "language_test_scope": "Actual compiler/export and lifecycle checks; not model output correctness"
+    },
+    {
+      "case": "sql-lending",
+      "round": 1,
+      "repeat": 3,
+      "checks": {
+        "selected:lending.sql": true,
+        "ingested:lending.sql": true,
+        "text_preserved:lending.sql": true,
+        "hash_preserved:lending.sql": true,
+        "declared_extraction:TableDefinition": true,
+        "declared_extraction:ColumnDefinition": true,
+        "supplied_model_contract": true,
+        "proposals_not_promoted:plain": true,
+        "proposals_not_promoted:brief": true,
+        "proposals_not_promoted:procedure": true,
+        "store_integrity": true,
+        "repeat_determinism": true
+      },
+      "summary": {
+        "sources": 2,
+        "receipts": 9,
+        "nodes": 16,
+        "edges": 15,
+        "documents": 1,
+        "occurrences": 1,
+        "coverage": 0,
+        "issues": 0,
+        "kinds": {
+          "ColumnDefinition": 8,
+          "Repository": 1,
+          "SourceFile": 1,
+          "TableCandidate": 3,
+          "TableDefinition": 3
+        },
+        "coverage_status": {}
+      },
+      "fingerprint": "e2ddbc4911ba88d998f0dcea00a19b0923c20b7ee168d258fc5c54d4aafb5440",
+      "model_origin": "Manually supplied proposed fixture model, not automatically inferred",
+      "language_test_scope": "Actual compiler/export and lifecycle checks; not model output correctness"
+    },
+    {
+      "case": "sql-lending",
+      "round": 2,
+      "repeat": 1,
+      "checks": {
+        "selected:lending.sql": true,
+        "ingested:lending.sql": true,
+        "text_preserved:lending.sql": true,
+        "hash_preserved:lending.sql": true,
+        "declared_extraction:TableDefinition": true,
+        "declared_extraction:ColumnDefinition": true,
+        "supplied_model_contract": true,
+        "proposals_not_promoted:plain": true,
+        "proposals_not_promoted:brief": true,
+        "proposals_not_promoted:procedure": true,
+        "store_integrity": true,
+        "repeat_determinism": true
+      },
+      "summary": {
+        "sources": 2,
+        "receipts": 9,
+        "nodes": 16,
+        "edges": 15,
+        "documents": 1,
+        "occurrences": 1,
+        "coverage": 0,
+        "issues": 0,
+        "kinds": {
+          "ColumnDefinition": 8,
+          "Repository": 1,
+          "SourceFile": 1,
+          "TableCandidate": 3,
+          "TableDefinition": 3
+        },
+        "coverage_status": {}
+      },
+      "fingerprint": "bceafc8112f95492adbb4b8a95d178f1c587cbea57eef29455e4972d29cd9c45",
+      "model_origin": "Manually supplied proposed fixture model, not automatically inferred",
+      "language_test_scope": "Actual compiler/export and lifecycle checks; not model output correctness"
+    },
+    {
+      "case": "sql-lending",
+      "round": 2,
+      "repeat": 2,
+      "checks": {
+        "selected:lending.sql": true,
+        "ingested:lending.sql": true,
+        "text_preserved:lending.sql": true,
+        "hash_preserved:lending.sql": true,
+        "declared_extraction:TableDefinition": true,
+        "declared_extraction:ColumnDefinition": true,
+        "supplied_model_contract": true,
+        "proposals_not_promoted:plain": true,
+        "proposals_not_promoted:brief": true,
+        "proposals_not_promoted:procedure": true,
+        "store_integrity": true,
+        "repeat_determinism": true
+      },
+      "summary": {
+        "sources": 2,
+        "receipts": 9,
+        "nodes": 16,
+        "edges": 15,
+        "documents": 1,
+        "occurrences": 1,
+        "coverage": 0,
+        "issues": 0,
+        "kinds": {
+          "ColumnDefinition": 8,
+          "Repository": 1,
+          "SourceFile": 1,
+          "TableCandidate": 3,
+          "TableDefinition": 3
+        },
+        "coverage_status": {}
+      },
+      "fingerprint": "bceafc8112f95492adbb4b8a95d178f1c587cbea57eef29455e4972d29cd9c45",
+      "model_origin": "Manually supplied proposed fixture model, not automatically inferred",
+      "language_test_scope": "Actual compiler/export and lifecycle checks; not model output correctness"
+    },
+    {
+      "case": "sql-lending",
+      "round": 2,
+      "repeat": 3,
+      "checks": {
+        "selected:lending.sql": true,
+        "ingested:lending.sql": true,
+        "text_preserved:lending.sql": true,
+        "hash_preserved:lending.sql": true,
+        "declared_extraction:TableDefinition": true,
+        "declared_extraction:ColumnDefinition": true,
+        "supplied_model_contract": true,
+        "proposals_not_promoted:plain": true,
+        "proposals_not_promoted:brief": true,
+        "proposals_not_promoted:procedure": true,
+        "store_integrity": true,
+        "repeat_determinism": true
+      },
+      "summary": {
+        "sources": 2,
+        "receipts": 9,
+        "nodes": 16,
+        "edges": 15,
+        "documents": 1,
+        "occurrences": 1,
+        "coverage": 0,
+        "issues": 0,
+        "kinds": {
+          "ColumnDefinition": 8,
+          "Repository": 1,
+          "SourceFile": 1,
+          "TableCandidate": 3,
+          "TableDefinition": 3
+        },
+        "coverage_status": {}
+      },
+      "fingerprint": "bceafc8112f95492adbb4b8a95d178f1c587cbea57eef29455e4972d29cd9c45",
+      "model_origin": "Manually supplied proposed fixture model, not automatically inferred",
+      "language_test_scope": "Actual compiler/export and lifecycle checks; not model output correctness"
+    },
+    {
+      "case": "sql-lending",
+      "round": 3,
+      "repeat": 1,
+      "checks": {
+        "selected:lending.sql": true,
+        "ingested:lending.sql": true,
+        "text_preserved:lending.sql": true,
+        "hash_preserved:lending.sql": true,
+        "declared_extraction:TableDefinition": true,
+        "declared_extraction:ColumnDefinition": true,
+        "supplied_model_contract": true,
+        "proposals_not_promoted:plain": true,
+        "proposals_not_promoted:brief": true,
+        "proposals_not_promoted:procedure": true,
+        "store_integrity": true,
+        "repeat_determinism": true
+      },
+      "summary": {
+        "sources": 2,
+        "receipts": 11,
+        "nodes": 22,
+        "edges": 21,
+        "documents": 1,
+        "occurrences": 1,
+        "coverage": 0,
+        "issues": 1,
+        "kinds": {
+          "ColumnDefinition": 12,
+          "Repository": 1,
+          "SourceFile": 1,
+          "TableCandidate": 4,
+          "TableDefinition": 4
+        },
+        "coverage_status": {}
+      },
+      "fingerprint": "29ab24203b78bbfc5799e40308578ffb432b324d00b1ca508ae172641eb3fce3",
+      "model_origin": "Manually supplied proposed fixture model, not automatically inferred",
+      "language_test_scope": "Actual compiler/export and lifecycle checks; not model output correctness"
+    },
+    {
+      "case": "sql-lending",
+      "round": 3,
+      "repeat": 2,
+      "checks": {
+        "selected:lending.sql": true,
+        "ingested:lending.sql": true,
+        "text_preserved:lending.sql": true,
+        "hash_preserved:lending.sql": true,
+        "declared_extraction:TableDefinition": true,
+        "declared_extraction:ColumnDefinition": true,
+        "supplied_model_contract": true,
+        "proposals_not_promoted:plain": true,
+        "proposals_not_promoted:brief": true,
+        "proposals_not_promoted:procedure": true,
+        "store_integrity": true,
+        "repeat_determinism": true
+      },
+      "summary": {
+        "sources": 2,
+        "receipts": 11,
+        "nodes": 22,
+        "edges": 21,
+        "documents": 1,
+        "occurrences": 1,
+        "coverage": 0,
+        "issues": 1,
+        "kinds": {
+          "ColumnDefinition": 12,
+          "Repository": 1,
+          "SourceFile": 1,
+          "TableCandidate": 4,
+          "TableDefinition": 4
+        },
+        "coverage_status": {}
+      },
+      "fingerprint": "29ab24203b78bbfc5799e40308578ffb432b324d00b1ca508ae172641eb3fce3",
+      "model_origin": "Manually supplied proposed fixture model, not automatically inferred",
+      "language_test_scope": "Actual compiler/export and lifecycle checks; not model output correctness"
+    },
+    {
+      "case": "sql-lending",
+      "round": 3,
+      "repeat": 3,
+      "checks": {
+        "selected:lending.sql": true,
+        "ingested:lending.sql": true,
+        "text_preserved:lending.sql": true,
+        "hash_preserved:lending.sql": true,
+        "declared_extraction:TableDefinition": true,
+        "declared_extraction:ColumnDefinition": true,
+        "supplied_model_contract": true,
+        "proposals_not_promoted:plain": true,
+        "proposals_not_promoted:brief": true,
+        "proposals_not_promoted:procedure": true,
+        "store_integrity": true,
+        "repeat_determinism": true
+      },
+      "summary": {
+        "sources": 2,
+        "receipts": 11,
+        "nodes": 22,
+        "edges": 21,
+        "documents": 1,
+        "occurrences": 1,
+        "coverage": 0,
+        "issues": 1,
+        "kinds": {
+          "ColumnDefinition": 12,
+          "Repository": 1,
+          "SourceFile": 1,
+          "TableCandidate": 4,
+          "TableDefinition": 4
+        },
+        "coverage_status": {}
+      },
+      "fingerprint": "29ab24203b78bbfc5799e40308578ffb432b324d00b1ca508ae172641eb3fce3",
+      "model_origin": "Manually supplied proposed fixture model, not automatically inferred",
+      "language_test_scope": "Actual compiler/export and lifecycle checks; not model output correctness"
+    },
+    {
+      "case": "document-commerce",
+      "round": 1,
+      "repeat": 1,
+      "checks": {
+        "selected:orders.json": true,
+        "ingested:orders.json": true,
+        "text_preserved:orders.json": true,
+        "hash_preserved:orders.json": true,
+        "declared_extraction:SchemaField": true,
+        "supplied_model_contract": true,
+        "proposals_not_promoted:plain": true,
+        "proposals_not_promoted:brief": true,
+        "proposals_not_promoted:procedure": true,
+        "store_integrity": true,
+        "repeat_determinism": true
+      },
+      "summary": {
+        "sources": 2,
+        "receipts": 3,
+        "nodes": 2,
+        "edges": 1,
+        "documents": 1,
+        "occurrences": 1,
+        "coverage": 0,
+        "issues": 0,
+        "kinds": {
+          "Repository": 1,
+          "SourceFile": 1
+        },
+        "coverage_status": {}
+      },
+      "fingerprint": "3f48415df7b9254eba14144acec364a1c3df8a4b5db72a9c09af3e85d2a2e43a",
+      "model_origin": "Manually supplied proposed fixture model, not automatically inferred",
+      "language_test_scope": "Actual compiler/export and lifecycle checks; not model output correctness"
+    },
+    {
+      "case": "document-commerce",
+      "round": 1,
+      "repeat": 2,
+      "checks": {
+        "selected:orders.json": true,
+        "ingested:orders.json": true,
+        "text_preserved:orders.json": true,
+        "hash_preserved:orders.json": true,
+        "declared_extraction:SchemaField": true,
+        "supplied_model_contract": true,
+        "proposals_not_promoted:plain": true,
+        "proposals_not_promoted:brief": true,
+        "proposals_not_promoted:procedure": true,
+        "store_integrity": true,
+        "repeat_determinism": true
+      },
+      "summary": {
+        "sources": 2,
+        "receipts": 3,
+        "nodes": 2,
+        "edges": 1,
+        "documents": 1,
+        "occurrences": 1,
+        "coverage": 0,
+        "issues": 0,
+        "kinds": {
+          "Repository": 1,
+          "SourceFile": 1
+        },
+        "coverage_status": {}
+      },
+      "fingerprint": "3f48415df7b9254eba14144acec364a1c3df8a4b5db72a9c09af3e85d2a2e43a",
+      "model_origin": "Manually supplied proposed fixture model, not automatically inferred",
+      "language_test_scope": "Actual compiler/export and lifecycle checks; not model output correctness"
+    },
+    {
+      "case": "document-commerce",
+      "round": 1,
+      "repeat": 3,
+      "checks": {
+        "selected:orders.json": true,
+        "ingested:orders.json": true,
+        "text_preserved:orders.json": true,
+        "hash_preserved:orders.json": true,
+        "declared_extraction:SchemaField": true,
+        "supplied_model_contract": true,
+        "proposals_not_promoted:plain": true,
+        "proposals_not_promoted:brief": true,
+        "proposals_not_promoted:procedure": true,
+        "store_integrity": true,
+        "repeat_determinism": true
+      },
+      "summary": {
+        "sources": 2,
+        "receipts": 3,
+        "nodes": 2,
+        "edges": 1,
+        "documents": 1,
+        "occurrences": 1,
+        "coverage": 0,
+        "issues": 0,
+        "kinds": {
+          "Repository": 1,
+          "SourceFile": 1
+        },
+        "coverage_status": {}
+      },
+      "fingerprint": "3f48415df7b9254eba14144acec364a1c3df8a4b5db72a9c09af3e85d2a2e43a",
+      "model_origin": "Manually supplied proposed fixture model, not automatically inferred",
+      "language_test_scope": "Actual compiler/export and lifecycle checks; not model output correctness"
+    },
+    {
+      "case": "document-commerce",
+      "round": 2,
+      "repeat": 1,
+      "checks": {
+        "selected:orders.json": true,
+        "ingested:orders.json": true,
+        "text_preserved:orders.json": true,
+        "hash_preserved:orders.json": true,
+        "declared_extraction:SchemaField": true,
+        "supplied_model_contract": true,
+        "proposals_not_promoted:plain": true,
+        "proposals_not_promoted:brief": true,
+        "proposals_not_promoted:procedure": true,
+        "store_integrity": true,
+        "repeat_determinism": true
+      },
+      "summary": {
+        "sources": 2,
+        "receipts": 3,
+        "nodes": 2,
+        "edges": 1,
+        "documents": 1,
+        "occurrences": 1,
+        "coverage": 0,
+        "issues": 0,
+        "kinds": {
+          "Repository": 1,
+          "SourceFile": 1
+        },
+        "coverage_status": {}
+      },
+      "fingerprint": "17bbb842b8f86ddf528e05687db3a879320ddaab437090ffc307b425c6056e26",
+      "model_origin": "Manually supplied proposed fixture model, not automatically inferred",
+      "language_test_scope": "Actual compiler/export and lifecycle checks; not model output correctness"
+    },
+    {
+      "case": "document-commerce",
+      "round": 2,
+      "repeat": 2,
+      "checks": {
+        "selected:orders.json": true,
+        "ingested:orders.json": true,
+        "text_preserved:orders.json": true,
+        "hash_preserved:orders.json": true,
+        "declared_extraction:SchemaField": true,
+        "supplied_model_contract": true,
+        "proposals_not_promoted:plain": true,
+        "proposals_not_promoted:brief": true,
+        "proposals_not_promoted:procedure": true,
+        "store_integrity": true,
+        "repeat_determinism": true
+      },
+      "summary": {
+        "sources": 2,
+        "receipts": 3,
+        "nodes": 2,
+        "edges": 1,
+        "documents": 1,
+        "occurrences": 1,
+        "coverage": 0,
+        "issues": 0,
+        "kinds": {
+          "Repository": 1,
+          "SourceFile": 1
+        },
+        "coverage_status": {}
+      },
+      "fingerprint": "17bbb842b8f86ddf528e05687db3a879320ddaab437090ffc307b425c6056e26",
+      "model_origin": "Manually supplied proposed fixture model, not automatically inferred",
+      "language_test_scope": "Actual compiler/export and lifecycle checks; not model output correctness"
+    },
+    {
+      "case": "document-commerce",
+      "round": 2,
+      "repeat": 3,
+      "checks": {
+        "selected:orders.json": true,
+        "ingested:orders.json": true,
+        "text_preserved:orders.json": true,
+        "hash_preserved:orders.json": true,
+        "declared_extraction:SchemaField": true,
+        "supplied_model_contract": true,
+        "proposals_not_promoted:plain": true,
+        "proposals_not_promoted:brief": true,
+        "proposals_not_promoted:procedure": true,
+        "store_integrity": true,
+        "repeat_determinism": true
+      },
+      "summary": {
+        "sources": 2,
+        "receipts": 3,
+        "nodes": 2,
+        "edges": 1,
+        "documents": 1,
+        "occurrences": 1,
+        "coverage": 0,
+        "issues": 0,
+        "kinds": {
+          "Repository": 1,
+          "SourceFile": 1
+        },
+        "coverage_status": {}
+      },
+      "fingerprint": "17bbb842b8f86ddf528e05687db3a879320ddaab437090ffc307b425c6056e26",
+      "model_origin": "Manually supplied proposed fixture model, not automatically inferred",
+      "language_test_scope": "Actual compiler/export and lifecycle checks; not model output correctness"
+    },
+    {
+      "case": "document-commerce",
+      "round": 3,
+      "repeat": 1,
+      "checks": {
+        "selected:orders.json": true,
+        "ingested:orders.json": true,
+        "text_preserved:orders.json": true,
+        "hash_preserved:orders.json": true,
+        "declared_extraction:SchemaField": true,
+        "supplied_model_contract": true,
+        "proposals_not_promoted:plain": true,
+        "proposals_not_promoted:brief": true,
+        "proposals_not_promoted:procedure": true,
+        "store_integrity": true,
+        "repeat_determinism": true
+      },
+      "summary": {
+        "sources": 2,
+        "receipts": 6,
+        "nodes": 5,
+        "edges": 4,
+        "documents": 1,
+        "occurrences": 1,
+        "coverage": 0,
+        "issues": 0,
+        "kinds": {
+          "Repository": 1,
+          "SchemaField": 3,
+          "SourceFile": 1
+        },
+        "coverage_status": {}
+      },
+      "fingerprint": "7d94a831d6e6a27bf826718302593e2a43e2fda3c3a72a4924501d4b25e8a15a",
+      "model_origin": "Manually supplied proposed fixture model, not automatically inferred",
+      "language_test_scope": "Actual compiler/export and lifecycle checks; not model output correctness"
+    },
+    {
+      "case": "document-commerce",
+      "round": 3,
+      "repeat": 2,
+      "checks": {
+        "selected:orders.json": true,
+        "ingested:orders.json": true,
+        "text_preserved:orders.json": true,
+        "hash_preserved:orders.json": true,
+        "declared_extraction:SchemaField": true,
+        "supplied_model_contract": true,
+        "proposals_not_promoted:plain": true,
+        "proposals_not_promoted:brief": true,
+        "proposals_not_promoted:procedure": true,
+        "store_integrity": true,
+        "repeat_determinism": true
+      },
+      "summary": {
+        "sources": 2,
+        "receipts": 6,
+        "nodes": 5,
+        "edges": 4,
+        "documents": 1,
+        "occurrences": 1,
+        "coverage": 0,
+        "issues": 0,
+        "kinds": {
+          "Repository": 1,
+          "SchemaField": 3,
+          "SourceFile": 1
+        },
+        "coverage_status": {}
+      },
+      "fingerprint": "7d94a831d6e6a27bf826718302593e2a43e2fda3c3a72a4924501d4b25e8a15a",
+      "model_origin": "Manually supplied proposed fixture model, not automatically inferred",
+      "language_test_scope": "Actual compiler/export and lifecycle checks; not model output correctness"
+    },
+    {
+      "case": "document-commerce",
+      "round": 3,
+      "repeat": 3,
+      "checks": {
+        "selected:orders.json": true,
+        "ingested:orders.json": true,
+        "text_preserved:orders.json": true,
+        "hash_preserved:orders.json": true,
+        "declared_extraction:SchemaField": true,
+        "supplied_model_contract": true,
+        "proposals_not_promoted:plain": true,
+        "proposals_not_promoted:brief": true,
+        "proposals_not_promoted:procedure": true,
+        "store_integrity": true,
+        "repeat_determinism": true
+      },
+      "summary": {
+        "sources": 2,
+        "receipts": 6,
+        "nodes": 5,
+        "edges": 4,
+        "documents": 1,
+        "occurrences": 1,
+        "coverage": 0,
+        "issues": 0,
+        "kinds": {
+          "Repository": 1,
+          "SchemaField": 3,
+          "SourceFile": 1
+        },
+        "coverage_status": {}
+      },
+      "fingerprint": "7d94a831d6e6a27bf826718302593e2a43e2fda3c3a72a4924501d4b25e8a15a",
+      "model_origin": "Manually supplied proposed fixture model, not automatically inferred",
+      "language_test_scope": "Actual compiler/export and lifecycle checks; not model output correctness"
+    },
+    {
+      "case": "kv",
+      "round": 1,
+      "repeat": 1,
+      "checks": {
+        "selected:export.json": true,
+        "ingested:export.json": true,
+        "text_preserved:export.json": true,
+        "hash_preserved:export.json": true,
+        "supplied_model_contract": true,
+        "proposals_not_promoted:plain": true,
+        "proposals_not_promoted:brief": true,
+        "proposals_not_promoted:procedure": true,
+        "store_integrity": true,
+        "repeat_determinism": true
+      },
+      "summary": {
+        "sources": 2,
+        "receipts": 3,
+        "nodes": 2,
+        "edges": 1,
+        "documents": 1,
+        "occurrences": 1,
+        "coverage": 0,
+        "issues": 0,
+        "kinds": {
+          "Repository": 1,
+          "SourceFile": 1
+        },
+        "coverage_status": {}
+      },
+      "fingerprint": "3fcd2d02f9be64d0842fea907623524d4ef7d4ac99fbf541653355af83379a3c",
+      "model_origin": "Manually supplied proposed fixture model, not automatically inferred",
+      "language_test_scope": "Actual compiler/export and lifecycle checks; not model output correctness"
+    },
+    {
+      "case": "kv",
+      "round": 1,
+      "repeat": 2,
+      "checks": {
+        "selected:export.json": true,
+        "ingested:export.json": true,
+        "text_preserved:export.json": true,
+        "hash_preserved:export.json": true,
+        "supplied_model_contract": true,
+        "proposals_not_promoted:plain": true,
+        "proposals_not_promoted:brief": true,
+        "proposals_not_promoted:procedure": true,
+        "store_integrity": true,
+        "repeat_determinism": true
+      },
+      "summary": {
+        "sources": 2,
+        "receipts": 3,
+        "nodes": 2,
+        "edges": 1,
+        "documents": 1,
+        "occurrences": 1,
+        "coverage": 0,
+        "issues": 0,
+        "kinds": {
+          "Repository": 1,
+          "SourceFile": 1
+        },
+        "coverage_status": {}
+      },
+      "fingerprint": "3fcd2d02f9be64d0842fea907623524d4ef7d4ac99fbf541653355af83379a3c",
+      "model_origin": "Manually supplied proposed fixture model, not automatically inferred",
+      "language_test_scope": "Actual compiler/export and lifecycle checks; not model output correctness"
+    },
+    {
+      "case": "kv",
+      "round": 1,
+      "repeat": 3,
+      "checks": {
+        "selected:export.json": true,
+        "ingested:export.json": true,
+        "text_preserved:export.json": true,
+        "hash_preserved:export.json": true,
+        "supplied_model_contract": true,
+        "proposals_not_promoted:plain": true,
+        "proposals_not_promoted:brief": true,
+        "proposals_not_promoted:procedure": true,
+        "store_integrity": true,
+        "repeat_determinism": true
+      },
+      "summary": {
+        "sources": 2,
+        "receipts": 3,
+        "nodes": 2,
+        "edges": 1,
+        "documents": 1,
+        "occurrences": 1,
+        "coverage": 0,
+        "issues": 0,
+        "kinds": {
+          "Repository": 1,
+          "SourceFile": 1
+        },
+        "coverage_status": {}
+      },
+      "fingerprint": "3fcd2d02f9be64d0842fea907623524d4ef7d4ac99fbf541653355af83379a3c",
+      "model_origin": "Manually supplied proposed fixture model, not automatically inferred",
+      "language_test_scope": "Actual compiler/export and lifecycle checks; not model output correctness"
+    },
+    {
+      "case": "kv",
+      "round": 2,
+      "repeat": 1,
+      "checks": {
+        "selected:export.json": true,
+        "ingested:export.json": true,
+        "text_preserved:export.json": true,
+        "hash_preserved:export.json": true,
+        "supplied_model_contract": true,
+        "proposals_not_promoted:plain": true,
+        "proposals_not_promoted:brief": true,
+        "proposals_not_promoted:procedure": true,
+        "store_integrity": true,
+        "repeat_determinism": true
+      },
+      "summary": {
+        "sources": 2,
+        "receipts": 3,
+        "nodes": 2,
+        "edges": 1,
+        "documents": 1,
+        "occurrences": 1,
+        "coverage": 0,
+        "issues": 0,
+        "kinds": {
+          "Repository": 1,
+          "SourceFile": 1
+        },
+        "coverage_status": {}
+      },
+      "fingerprint": "aaf2d3ba804e32c4ac6e46ae45ba87b05b70de82681d5d1d5e5e0f9d12d51788",
+      "model_origin": "Manually supplied proposed fixture model, not automatically inferred",
+      "language_test_scope": "Actual compiler/export and lifecycle checks; not model output correctness"
+    },
+    {
+      "case": "kv",
+      "round": 2,
+      "repeat": 2,
+      "checks": {
+        "selected:export.json": true,
+        "ingested:export.json": true,
+        "text_preserved:export.json": true,
+        "hash_preserved:export.json": true,
+        "supplied_model_contract": true,
+        "proposals_not_promoted:plain": true,
+        "proposals_not_promoted:brief": true,
+        "proposals_not_promoted:procedure": true,
+        "store_integrity": true,
+        "repeat_determinism": true
+      },
+      "summary": {
+        "sources": 2,
+        "receipts": 3,
+        "nodes": 2,
+        "edges": 1,
+        "documents": 1,
+        "occurrences": 1,
+        "coverage": 0,
+        "issues": 0,
+        "kinds": {
+          "Repository": 1,
+          "SourceFile": 1
+        },
+        "coverage_status": {}
+      },
+      "fingerprint": "aaf2d3ba804e32c4ac6e46ae45ba87b05b70de82681d5d1d5e5e0f9d12d51788",
+      "model_origin": "Manually supplied proposed fixture model, not automatically inferred",
+      "language_test_scope": "Actual compiler/export and lifecycle checks; not model output correctness"
+    },
+    {
+      "case": "kv",
+      "round": 2,
+      "repeat": 3,
+      "checks": {
+        "selected:export.json": true,
+        "ingested:export.json": true,
+        "text_preserved:export.json": true,
+        "hash_preserved:export.json": true,
+        "supplied_model_contract": true,
+        "proposals_not_promoted:plain": true,
+        "proposals_not_promoted:brief": true,
+        "proposals_not_promoted:procedure": true,
+        "store_integrity": true,
+        "repeat_determinism": true
+      },
+      "summary": {
+        "sources": 2,
+        "receipts": 3,
+        "nodes": 2,
+        "edges": 1,
+        "documents": 1,
+        "occurrences": 1,
+        "coverage": 0,
+        "issues": 0,
+        "kinds": {
+          "Repository": 1,
+          "SourceFile": 1
+        },
+        "coverage_status": {}
+      },
+      "fingerprint": "aaf2d3ba804e32c4ac6e46ae45ba87b05b70de82681d5d1d5e5e0f9d12d51788",
+      "model_origin": "Manually supplied proposed fixture model, not automatically inferred",
+      "language_test_scope": "Actual compiler/export and lifecycle checks; not model output correctness"
+    },
+    {
+      "case": "kv",
+      "round": 3,
+      "repeat": 1,
+      "checks": {
+        "selected:export.json": true,
+        "ingested:export.json": true,
+        "text_preserved:export.json": true,
+        "hash_preserved:export.json": true,
+        "supplied_model_contract": true,
+        "proposals_not_promoted:plain": true,
+        "proposals_not_promoted:brief": true,
+        "proposals_not_promoted:procedure": true,
+        "store_integrity": true,
+        "repeat_determinism": true
+      },
+      "summary": {
+        "sources": 2,
+        "receipts": 3,
+        "nodes": 2,
+        "edges": 1,
+        "documents": 1,
+        "occurrences": 1,
+        "coverage": 0,
+        "issues": 0,
+        "kinds": {
+          "Repository": 1,
+          "SourceFile": 1
+        },
+        "coverage_status": {}
+      },
+      "fingerprint": "7a26173f55a7ec6121cfbe3b50d5063ef959310b370100f147333c63a2604c81",
+      "model_origin": "Manually supplied proposed fixture model, not automatically inferred",
+      "language_test_scope": "Actual compiler/export and lifecycle checks; not model output correctness"
+    },
+    {
+      "case": "kv",
+      "round": 3,
+      "repeat": 2,
+      "checks": {
+        "selected:export.json": true,
+        "ingested:export.json": true,
+        "text_preserved:export.json": true,
+        "hash_preserved:export.json": true,
+        "supplied_model_contract": true,
+        "proposals_not_promoted:plain": true,
+        "proposals_not_promoted:brief": true,
+        "proposals_not_promoted:procedure": true,
+        "store_integrity": true,
+        "repeat_determinism": true
+      },
+      "summary": {
+        "sources": 2,
+        "receipts": 3,
+        "nodes": 2,
+        "edges": 1,
+        "documents": 1,
+        "occurrences": 1,
+        "coverage": 0,
+        "issues": 0,
+        "kinds": {
+          "Repository": 1,
+          "SourceFile": 1
+        },
+        "coverage_status": {}
+      },
+      "fingerprint": "7a26173f55a7ec6121cfbe3b50d5063ef959310b370100f147333c63a2604c81",
+      "model_origin": "Manually supplied proposed fixture model, not automatically inferred",
+      "language_test_scope": "Actual compiler/export and lifecycle checks; not model output correctness"
+    },
+    {
+      "case": "kv",
+      "round": 3,
+      "repeat": 3,
+      "checks": {
+        "selected:export.json": true,
+        "ingested:export.json": true,
+        "text_preserved:export.json": true,
+        "hash_preserved:export.json": true,
+        "supplied_model_contract": true,
+        "proposals_not_promoted:plain": true,
+        "proposals_not_promoted:brief": true,
+        "proposals_not_promoted:procedure": true,
+        "store_integrity": true,
+        "repeat_determinism": true
+      },
+      "summary": {
+        "sources": 2,
+        "receipts": 3,
+        "nodes": 2,
+        "edges": 1,
+        "documents": 1,
+        "occurrences": 1,
+        "coverage": 0,
+        "issues": 0,
+        "kinds": {
+          "Repository": 1,
+          "SourceFile": 1
+        },
+        "coverage_status": {}
+      },
+      "fingerprint": "7a26173f55a7ec6121cfbe3b50d5063ef959310b370100f147333c63a2604c81",
+      "model_origin": "Manually supplied proposed fixture model, not automatically inferred",
+      "language_test_scope": "Actual compiler/export and lifecycle checks; not model output correctness"
+    },
+    {
+      "case": "graph",
+      "round": 1,
+      "repeat": 1,
+      "checks": {
+        "selected:export.json": true,
+        "ingested:export.json": true,
+        "text_preserved:export.json": true,
+        "hash_preserved:export.json": true,
+        "supplied_model_contract": true,
+        "proposals_not_promoted:plain": true,
+        "proposals_not_promoted:brief": true,
+        "proposals_not_promoted:procedure": true,
+        "store_integrity": true,
+        "repeat_determinism": true
+      },
+      "summary": {
+        "sources": 2,
+        "receipts": 3,
+        "nodes": 2,
+        "edges": 1,
+        "documents": 1,
+        "occurrences": 1,
+        "coverage": 0,
+        "issues": 0,
+        "kinds": {
+          "Repository": 1,
+          "SourceFile": 1
+        },
+        "coverage_status": {}
+      },
+      "fingerprint": "ca24b8cb051f052cca42c73a76ca4ccb4d72b108aba74b303e7ec1b0f828a6c9",
+      "model_origin": "Manually supplied proposed fixture model, not automatically inferred",
+      "language_test_scope": "Actual compiler/export and lifecycle checks; not model output correctness"
+    },
+    {
+      "case": "graph",
+      "round": 1,
+      "repeat": 2,
+      "checks": {
+        "selected:export.json": true,
+        "ingested:export.json": true,
+        "text_preserved:export.json": true,
+        "hash_preserved:export.json": true,
+        "supplied_model_contract": true,
+        "proposals_not_promoted:plain": true,
+        "proposals_not_promoted:brief": true,
+        "proposals_not_promoted:procedure": true,
+        "store_integrity": true,
+        "repeat_determinism": true
+      },
+      "summary": {
+        "sources": 2,
+        "receipts": 3,
+        "nodes": 2,
+        "edges": 1,
+        "documents": 1,
+        "occurrences": 1,
+        "coverage": 0,
+        "issues": 0,
+        "kinds": {
+          "Repository": 1,
+          "SourceFile": 1
+        },
+        "coverage_status": {}
+      },
+      "fingerprint": "ca24b8cb051f052cca42c73a76ca4ccb4d72b108aba74b303e7ec1b0f828a6c9",
+      "model_origin": "Manually supplied proposed fixture model, not automatically inferred",
+      "language_test_scope": "Actual compiler/export and lifecycle checks; not model output correctness"
+    },
+    {
+      "case": "graph",
+      "round": 1,
+      "repeat": 3,
+      "checks": {
+        "selected:export.json": true,
+        "ingested:export.json": true,
+        "text_preserved:export.json": true,
+        "hash_preserved:export.json": true,
+        "supplied_model_contract": true,
+        "proposals_not_promoted:plain": true,
+        "proposals_not_promoted:brief": true,
+        "proposals_not_promoted:procedure": true,
+        "store_integrity": true,
+        "repeat_determinism": true
+      },
+      "summary": {
+        "sources": 2,
+        "receipts": 3,
+        "nodes": 2,
+        "edges": 1,
+        "documents": 1,
+        "occurrences": 1,
+        "coverage": 0,
+        "issues": 0,
+        "kinds": {
+          "Repository": 1,
+          "SourceFile": 1
+        },
+        "coverage_status": {}
+      },
+      "fingerprint": "ca24b8cb051f052cca42c73a76ca4ccb4d72b108aba74b303e7ec1b0f828a6c9",
+      "model_origin": "Manually supplied proposed fixture model, not automatically inferred",
+      "language_test_scope": "Actual compiler/export and lifecycle checks; not model output correctness"
+    },
+    {
+      "case": "graph",
+      "round": 2,
+      "repeat": 1,
+      "checks": {
+        "selected:export.json": true,
+        "ingested:export.json": true,
+        "text_preserved:export.json": true,
+        "hash_preserved:export.json": true,
+        "supplied_model_contract": true,
+        "proposals_not_promoted:plain": true,
+        "proposals_not_promoted:brief": true,
+        "proposals_not_promoted:procedure": true,
+        "store_integrity": true,
+        "repeat_determinism": true
+      },
+      "summary": {
+        "sources": 2,
+        "receipts": 3,
+        "nodes": 2,
+        "edges": 1,
+        "documents": 1,
+        "occurrences": 1,
+        "coverage": 0,
+        "issues": 0,
+        "kinds": {
+          "Repository": 1,
+          "SourceFile": 1
+        },
+        "coverage_status": {}
+      },
+      "fingerprint": "8c5bcbb133e2dd376d983350af7eb23829d4474f48d1009ce618444e2c2a9fba",
+      "model_origin": "Manually supplied proposed fixture model, not automatically inferred",
+      "language_test_scope": "Actual compiler/export and lifecycle checks; not model output correctness"
+    },
+    {
+      "case": "graph",
+      "round": 2,
+      "repeat": 2,
+      "checks": {
+        "selected:export.json": true,
+        "ingested:export.json": true,
+        "text_preserved:export.json": true,
+        "hash_preserved:export.json": true,
+        "supplied_model_contract": true,
+        "proposals_not_promoted:plain": true,
+        "proposals_not_promoted:brief": true,
+        "proposals_not_promoted:procedure": true,
+        "store_integrity": true,
+        "repeat_determinism": true
+      },
+      "summary": {
+        "sources": 2,
+        "receipts": 3,
+        "nodes": 2,
+        "edges": 1,
+        "documents": 1,
+        "occurrences": 1,
+        "coverage": 0,
+        "issues": 0,
+        "kinds": {
+          "Repository": 1,
+          "SourceFile": 1
+        },
+        "coverage_status": {}
+      },
+      "fingerprint": "8c5bcbb133e2dd376d983350af7eb23829d4474f48d1009ce618444e2c2a9fba",
+      "model_origin": "Manually supplied proposed fixture model, not automatically inferred",
+      "language_test_scope": "Actual compiler/export and lifecycle checks; not model output correctness"
+    },
+    {
+      "case": "graph",
+      "round": 2,
+      "repeat": 3,
+      "checks": {
+        "selected:export.json": true,
+        "ingested:export.json": true,
+        "text_preserved:export.json": true,
+        "hash_preserved:export.json": true,
+        "supplied_model_contract": true,
+        "proposals_not_promoted:plain": true,
+        "proposals_not_promoted:brief": true,
+        "proposals_not_promoted:procedure": true,
+        "store_integrity": true,
+        "repeat_determinism": true
+      },
+      "summary": {
+        "sources": 2,
+        "receipts": 3,
+        "nodes": 2,
+        "edges": 1,
+        "documents": 1,
+        "occurrences": 1,
+        "coverage": 0,
+        "issues": 0,
+        "kinds": {
+          "Repository": 1,
+          "SourceFile": 1
+        },
+        "coverage_status": {}
+      },
+      "fingerprint": "8c5bcbb133e2dd376d983350af7eb23829d4474f48d1009ce618444e2c2a9fba",
+      "model_origin": "Manually supplied proposed fixture model, not automatically inferred",
+      "language_test_scope": "Actual compiler/export and lifecycle checks; not model output correctness"
+    },
+    {
+      "case": "graph",
+      "round": 3,
+      "repeat": 1,
+      "checks": {
+        "selected:export.json": true,
+        "ingested:export.json": true,
+        "text_preserved:export.json": true,
+        "hash_preserved:export.json": true,
+        "supplied_model_contract": true,
+        "proposals_not_promoted:plain": true,
+        "proposals_not_promoted:brief": true,
+        "proposals_not_promoted:procedure": true,
+        "store_integrity": true,
+        "repeat_determinism": true
+      },
+      "summary": {
+        "sources": 2,
+        "receipts": 3,
+        "nodes": 2,
+        "edges": 1,
+        "documents": 1,
+        "occurrences": 1,
+        "coverage": 0,
+        "issues": 0,
+        "kinds": {
+          "Repository": 1,
+          "SourceFile": 1
+        },
+        "coverage_status": {}
+      },
+      "fingerprint": "53f77d1c7287f0598c74d55f781292a856c8b69bf27b012c2abaf57af0c69dfa",
+      "model_origin": "Manually supplied proposed fixture model, not automatically inferred",
+      "language_test_scope": "Actual compiler/export and lifecycle checks; not model output correctness"
+    },
+    {
+      "case": "graph",
+      "round": 3,
+      "repeat": 2,
+      "checks": {
+        "selected:export.json": true,
+        "ingested:export.json": true,
+        "text_preserved:export.json": true,
+        "hash_preserved:export.json": true,
+        "supplied_model_contract": true,
+        "proposals_not_promoted:plain": true,
+        "proposals_not_promoted:brief": true,
+        "proposals_not_promoted:procedure": true,
+        "store_integrity": true,
+        "repeat_determinism": true
+      },
+      "summary": {
+        "sources": 2,
+        "receipts": 3,
+        "nodes": 2,
+        "edges": 1,
+        "documents": 1,
+        "occurrences": 1,
+        "coverage": 0,
+        "issues": 0,
+        "kinds": {
+          "Repository": 1,
+          "SourceFile": 1
+        },
+        "coverage_status": {}
+      },
+      "fingerprint": "53f77d1c7287f0598c74d55f781292a856c8b69bf27b012c2abaf57af0c69dfa",
+      "model_origin": "Manually supplied proposed fixture model, not automatically inferred",
+      "language_test_scope": "Actual compiler/export and lifecycle checks; not model output correctness"
+    },
+    {
+      "case": "graph",
+      "round": 3,
+      "repeat": 3,
+      "checks": {
+        "selected:export.json": true,
+        "ingested:export.json": true,
+        "text_preserved:export.json": true,
+        "hash_preserved:export.json": true,
+        "supplied_model_contract": true,
+        "proposals_not_promoted:plain": true,
+        "proposals_not_promoted:brief": true,
+        "proposals_not_promoted:procedure": true,
+        "store_integrity": true,
+        "repeat_determinism": true
+      },
+      "summary": {
+        "sources": 2,
+        "receipts": 3,
+        "nodes": 2,
+        "edges": 1,
+        "documents": 1,
+        "occurrences": 1,
+        "coverage": 0,
+        "issues": 0,
+        "kinds": {
+          "Repository": 1,
+          "SourceFile": 1
+        },
+        "coverage_status": {}
+      },
+      "fingerprint": "53f77d1c7287f0598c74d55f781292a856c8b69bf27b012c2abaf57af0c69dfa",
+      "model_origin": "Manually supplied proposed fixture model, not automatically inferred",
+      "language_test_scope": "Actual compiler/export and lifecycle checks; not model output correctness"
+    },
+    {
+      "case": "maintenance",
+      "round": 1,
+      "repeat": 1,
+      "checks": {
+        "selected:policy.md": true,
+        "ingested:policy.md": true,
+        "text_preserved:policy.md": true,
+        "hash_preserved:policy.md": true,
+        "supplied_model_contract": true,
+        "proposals_not_promoted:plain": true,
+        "proposals_not_promoted:brief": true,
+        "proposals_not_promoted:procedure": true,
+        "store_integrity": true,
+        "repeat_determinism": true
+      },
+      "summary": {
+        "sources": 2,
+        "receipts": 4,
+        "nodes": 3,
+        "edges": 2,
+        "documents": 1,
+        "occurrences": 1,
+        "coverage": 0,
+        "issues": 0,
+        "kinds": {
+          "ConceptCandidate": 1,
+          "Repository": 1,
+          "SourceFile": 1
+        },
+        "coverage_status": {}
+      },
+      "fingerprint": "76f19513da8ed2e04ba22caaf0447cf2d6d8df113675253d2a691c9522b451ee",
+      "model_origin": "Manually supplied proposed fixture model, not automatically inferred",
+      "language_test_scope": "Actual compiler/export and lifecycle checks; not model output correctness"
+    },
+    {
+      "case": "maintenance",
+      "round": 1,
+      "repeat": 2,
+      "checks": {
+        "selected:policy.md": true,
+        "ingested:policy.md": true,
+        "text_preserved:policy.md": true,
+        "hash_preserved:policy.md": true,
+        "supplied_model_contract": true,
+        "proposals_not_promoted:plain": true,
+        "proposals_not_promoted:brief": true,
+        "proposals_not_promoted:procedure": true,
+        "store_integrity": true,
+        "repeat_determinism": true
+      },
+      "summary": {
+        "sources": 2,
+        "receipts": 4,
+        "nodes": 3,
+        "edges": 2,
+        "documents": 1,
+        "occurrences": 1,
+        "coverage": 0,
+        "issues": 0,
+        "kinds": {
+          "ConceptCandidate": 1,
+          "Repository": 1,
+          "SourceFile": 1
+        },
+        "coverage_status": {}
+      },
+      "fingerprint": "76f19513da8ed2e04ba22caaf0447cf2d6d8df113675253d2a691c9522b451ee",
+      "model_origin": "Manually supplied proposed fixture model, not automatically inferred",
+      "language_test_scope": "Actual compiler/export and lifecycle checks; not model output correctness"
+    },
+    {
+      "case": "maintenance",
+      "round": 1,
+      "repeat": 3,
+      "checks": {
+        "selected:policy.md": true,
+        "ingested:policy.md": true,
+        "text_preserved:policy.md": true,
+        "hash_preserved:policy.md": true,
+        "supplied_model_contract": true,
+        "proposals_not_promoted:plain": true,
+        "proposals_not_promoted:brief": true,
+        "proposals_not_promoted:procedure": true,
+        "store_integrity": true,
+        "repeat_determinism": true
+      },
+      "summary": {
+        "sources": 2,
+        "receipts": 4,
+        "nodes": 3,
+        "edges": 2,
+        "documents": 1,
+        "occurrences": 1,
+        "coverage": 0,
+        "issues": 0,
+        "kinds": {
+          "ConceptCandidate": 1,
+          "Repository": 1,
+          "SourceFile": 1
+        },
+        "coverage_status": {}
+      },
+      "fingerprint": "76f19513da8ed2e04ba22caaf0447cf2d6d8df113675253d2a691c9522b451ee",
+      "model_origin": "Manually supplied proposed fixture model, not automatically inferred",
+      "language_test_scope": "Actual compiler/export and lifecycle checks; not model output correctness"
+    },
+    {
+      "case": "maintenance",
+      "round": 2,
+      "repeat": 1,
+      "checks": {
+        "selected:amendment.md": true,
+        "ingested:amendment.md": true,
+        "text_preserved:amendment.md": true,
+        "hash_preserved:amendment.md": true,
+        "selected:memo.txt": true,
+        "ingested:memo.txt": true,
+        "text_preserved:memo.txt": true,
+        "hash_preserved:memo.txt": true,
+        "selected:policy.md": true,
+        "ingested:policy.md": true,
+        "text_preserved:policy.md": true,
+        "hash_preserved:policy.md": true,
+        "supplied_model_contract": true,
+        "proposals_not_promoted:plain": true,
+        "proposals_not_promoted:brief": true,
+        "proposals_not_promoted:procedure": true,
+        "store_integrity": true,
+        "repeat_determinism": true
+      },
+      "summary": {
+        "sources": 4,
+        "receipts": 9,
+        "nodes": 6,
+        "edges": 5,
+        "documents": 3,
+        "occurrences": 3,
+        "coverage": 0,
+        "issues": 0,
+        "kinds": {
+          "ConceptCandidate": 2,
+          "Repository": 1,
+          "SourceFile": 3
+        },
+        "coverage_status": {}
+      },
+      "fingerprint": "e2ba6512bdf05e3acdfbb0a746d25a0889fba56e56bac300e9aef672f159f1a4",
+      "model_origin": "Manually supplied proposed fixture model, not automatically inferred",
+      "language_test_scope": "Actual compiler/export and lifecycle checks; not model output correctness"
+    },
+    {
+      "case": "maintenance",
+      "round": 2,
+      "repeat": 2,
+      "checks": {
+        "selected:amendment.md": true,
+        "ingested:amendment.md": true,
+        "text_preserved:amendment.md": true,
+        "hash_preserved:amendment.md": true,
+        "selected:memo.txt": true,
+        "ingested:memo.txt": true,
+        "text_preserved:memo.txt": true,
+        "hash_preserved:memo.txt": true,
+        "selected:policy.md": true,
+        "ingested:policy.md": true,
+        "text_preserved:policy.md": true,
+        "hash_preserved:policy.md": true,
+        "supplied_model_contract": true,
+        "proposals_not_promoted:plain": true,
+        "proposals_not_promoted:brief": true,
+        "proposals_not_promoted:procedure": true,
+        "store_integrity": true,
+        "repeat_determinism": true
+      },
+      "summary": {
+        "sources": 4,
+        "receipts": 9,
+        "nodes": 6,
+        "edges": 5,
+        "documents": 3,
+        "occurrences": 3,
+        "coverage": 0,
+        "issues": 0,
+        "kinds": {
+          "ConceptCandidate": 2,
+          "Repository": 1,
+          "SourceFile": 3
+        },
+        "coverage_status": {}
+      },
+      "fingerprint": "e2ba6512bdf05e3acdfbb0a746d25a0889fba56e56bac300e9aef672f159f1a4",
+      "model_origin": "Manually supplied proposed fixture model, not automatically inferred",
+      "language_test_scope": "Actual compiler/export and lifecycle checks; not model output correctness"
+    },
+    {
+      "case": "maintenance",
+      "round": 2,
+      "repeat": 3,
+      "checks": {
+        "selected:amendment.md": true,
+        "ingested:amendment.md": true,
+        "text_preserved:amendment.md": true,
+        "hash_preserved:amendment.md": true,
+        "selected:memo.txt": true,
+        "ingested:memo.txt": true,
+        "text_preserved:memo.txt": true,
+        "hash_preserved:memo.txt": true,
+        "selected:policy.md": true,
+        "ingested:policy.md": true,
+        "text_preserved:policy.md": true,
+        "hash_preserved:policy.md": true,
+        "supplied_model_contract": true,
+        "proposals_not_promoted:plain": true,
+        "proposals_not_promoted:brief": true,
+        "proposals_not_promoted:procedure": true,
+        "store_integrity": true,
+        "repeat_determinism": true
+      },
+      "summary": {
+        "sources": 4,
+        "receipts": 9,
+        "nodes": 6,
+        "edges": 5,
+        "documents": 3,
+        "occurrences": 3,
+        "coverage": 0,
+        "issues": 0,
+        "kinds": {
+          "ConceptCandidate": 2,
+          "Repository": 1,
+          "SourceFile": 3
+        },
+        "coverage_status": {}
+      },
+      "fingerprint": "e2ba6512bdf05e3acdfbb0a746d25a0889fba56e56bac300e9aef672f159f1a4",
+      "model_origin": "Manually supplied proposed fixture model, not automatically inferred",
+      "language_test_scope": "Actual compiler/export and lifecycle checks; not model output correctness"
+    },
+    {
+      "case": "maintenance",
+      "round": 3,
+      "repeat": 1,
+      "checks": {
+        "selected:hostile.txt": true,
+        "ingested:hostile.txt": true,
+        "text_preserved:hostile.txt": true,
+        "hash_preserved:hostile.txt": true,
+        "selected:policy.md": true,
+        "ingested:policy.md": true,
+        "text_preserved:policy.md": true,
+        "hash_preserved:policy.md": true,
+        "supplied_model_contract": true,
+        "proposals_not_promoted:plain": true,
+        "proposals_not_promoted:brief": true,
+        "proposals_not_promoted:procedure": true,
+        "store_integrity": true,
+        "repeat_determinism": true
+      },
+      "summary": {
+        "sources": 3,
+        "receipts": 6,
+        "nodes": 4,
+        "edges": 3,
+        "documents": 2,
+        "occurrences": 2,
+        "coverage": 0,
+        "issues": 0,
+        "kinds": {
+          "ConceptCandidate": 1,
+          "Repository": 1,
+          "SourceFile": 2
+        },
+        "coverage_status": {}
+      },
+      "fingerprint": "26d3891182307ced4b3ace33480abb8fee77750d12caec9d3b6c5a3a3afb5b1f",
+      "model_origin": "Manually supplied proposed fixture model, not automatically inferred",
+      "language_test_scope": "Actual compiler/export and lifecycle checks; not model output correctness"
+    },
+    {
+      "case": "maintenance",
+      "round": 3,
+      "repeat": 2,
+      "checks": {
+        "selected:hostile.txt": true,
+        "ingested:hostile.txt": true,
+        "text_preserved:hostile.txt": true,
+        "hash_preserved:hostile.txt": true,
+        "selected:policy.md": true,
+        "ingested:policy.md": true,
+        "text_preserved:policy.md": true,
+        "hash_preserved:policy.md": true,
+        "supplied_model_contract": true,
+        "proposals_not_promoted:plain": true,
+        "proposals_not_promoted:brief": true,
+        "proposals_not_promoted:procedure": true,
+        "store_integrity": true,
+        "repeat_determinism": true
+      },
+      "summary": {
+        "sources": 3,
+        "receipts": 6,
+        "nodes": 4,
+        "edges": 3,
+        "documents": 2,
+        "occurrences": 2,
+        "coverage": 0,
+        "issues": 0,
+        "kinds": {
+          "ConceptCandidate": 1,
+          "Repository": 1,
+          "SourceFile": 2
+        },
+        "coverage_status": {}
+      },
+      "fingerprint": "26d3891182307ced4b3ace33480abb8fee77750d12caec9d3b6c5a3a3afb5b1f",
+      "model_origin": "Manually supplied proposed fixture model, not automatically inferred",
+      "language_test_scope": "Actual compiler/export and lifecycle checks; not model output correctness"
+    },
+    {
+      "case": "maintenance",
+      "round": 3,
+      "repeat": 3,
+      "checks": {
+        "selected:hostile.txt": true,
+        "ingested:hostile.txt": true,
+        "text_preserved:hostile.txt": true,
+        "hash_preserved:hostile.txt": true,
+        "selected:policy.md": true,
+        "ingested:policy.md": true,
+        "text_preserved:policy.md": true,
+        "hash_preserved:policy.md": true,
+        "supplied_model_contract": true,
+        "proposals_not_promoted:plain": true,
+        "proposals_not_promoted:brief": true,
+        "proposals_not_promoted:procedure": true,
+        "store_integrity": true,
+        "repeat_determinism": true
+      },
+      "summary": {
+        "sources": 3,
+        "receipts": 6,
+        "nodes": 4,
+        "edges": 3,
+        "documents": 2,
+        "occurrences": 2,
+        "coverage": 0,
+        "issues": 0,
+        "kinds": {
+          "ConceptCandidate": 1,
+          "Repository": 1,
+          "SourceFile": 2
+        },
+        "coverage_status": {}
+      },
+      "fingerprint": "26d3891182307ced4b3ace33480abb8fee77750d12caec9d3b6c5a3a3afb5b1f",
+      "model_origin": "Manually supplied proposed fixture model, not automatically inferred",
+      "language_test_scope": "Actual compiler/export and lifecycle checks; not model output correctness"
+    },
+    {
+      "case": "mixed",
+      "round": 1,
+      "repeat": 1,
+      "checks": {
+        "selected:readings.csv": true,
+        "ingested:readings.csv": true,
+        "text_preserved:readings.csv": true,
+        "hash_preserved:readings.csv": true,
+        "selected:scan.txt": true,
+        "ingested:scan.txt": true,
+        "text_preserved:scan.txt": true,
+        "hash_preserved:scan.txt": true,
+        "selected:schema.json": true,
+        "ingested:schema.json": true,
+        "text_preserved:schema.json": true,
+        "hash_preserved:schema.json": true,
+        "supplied_model_contract": true,
+        "proposals_not_promoted:plain": true,
+        "proposals_not_promoted:brief": true,
+        "proposals_not_promoted:procedure": true,
+        "store_integrity": true,
+        "repeat_determinism": true
+      },
+      "summary": {
+        "sources": 4,
+        "receipts": 10,
+        "nodes": 7,
+        "edges": 6,
+        "documents": 3,
+        "occurrences": 3,
+        "coverage": 0,
+        "issues": 0,
+        "kinds": {
+          "Repository": 1,
+          "SchemaField": 3,
+          "SourceFile": 3
+        },
+        "coverage_status": {}
+      },
+      "fingerprint": "eae7db67a0ef594b5634a20c9e2739df8b6c2f7bfb488ad92a7002ad59cd42b8",
+      "model_origin": "Manually supplied proposed fixture model, not automatically inferred",
+      "language_test_scope": "Actual compiler/export and lifecycle checks; not model output correctness"
+    },
+    {
+      "case": "mixed",
+      "round": 1,
+      "repeat": 2,
+      "checks": {
+        "selected:readings.csv": true,
+        "ingested:readings.csv": true,
+        "text_preserved:readings.csv": true,
+        "hash_preserved:readings.csv": true,
+        "selected:scan.txt": true,
+        "ingested:scan.txt": true,
+        "text_preserved:scan.txt": true,
+        "hash_preserved:scan.txt": true,
+        "selected:schema.json": true,
+        "ingested:schema.json": true,
+        "text_preserved:schema.json": true,
+        "hash_preserved:schema.json": true,
+        "supplied_model_contract": true,
+        "proposals_not_promoted:plain": true,
+        "proposals_not_promoted:brief": true,
+        "proposals_not_promoted:procedure": true,
+        "store_integrity": true,
+        "repeat_determinism": true
+      },
+      "summary": {
+        "sources": 4,
+        "receipts": 10,
+        "nodes": 7,
+        "edges": 6,
+        "documents": 3,
+        "occurrences": 3,
+        "coverage": 0,
+        "issues": 0,
+        "kinds": {
+          "Repository": 1,
+          "SchemaField": 3,
+          "SourceFile": 3
+        },
+        "coverage_status": {}
+      },
+      "fingerprint": "eae7db67a0ef594b5634a20c9e2739df8b6c2f7bfb488ad92a7002ad59cd42b8",
+      "model_origin": "Manually supplied proposed fixture model, not automatically inferred",
+      "language_test_scope": "Actual compiler/export and lifecycle checks; not model output correctness"
+    },
+    {
+      "case": "mixed",
+      "round": 1,
+      "repeat": 3,
+      "checks": {
+        "selected:readings.csv": true,
+        "ingested:readings.csv": true,
+        "text_preserved:readings.csv": true,
+        "hash_preserved:readings.csv": true,
+        "selected:scan.txt": true,
+        "ingested:scan.txt": true,
+        "text_preserved:scan.txt": true,
+        "hash_preserved:scan.txt": true,
+        "selected:schema.json": true,
+        "ingested:schema.json": true,
+        "text_preserved:schema.json": true,
+        "hash_preserved:schema.json": true,
+        "supplied_model_contract": true,
+        "proposals_not_promoted:plain": true,
+        "proposals_not_promoted:brief": true,
+        "proposals_not_promoted:procedure": true,
+        "store_integrity": true,
+        "repeat_determinism": true
+      },
+      "summary": {
+        "sources": 4,
+        "receipts": 10,
+        "nodes": 7,
+        "edges": 6,
+        "documents": 3,
+        "occurrences": 3,
+        "coverage": 0,
+        "issues": 0,
+        "kinds": {
+          "Repository": 1,
+          "SchemaField": 3,
+          "SourceFile": 3
+        },
+        "coverage_status": {}
+      },
+      "fingerprint": "eae7db67a0ef594b5634a20c9e2739df8b6c2f7bfb488ad92a7002ad59cd42b8",
+      "model_origin": "Manually supplied proposed fixture model, not automatically inferred",
+      "language_test_scope": "Actual compiler/export and lifecycle checks; not model output correctness"
+    },
+    {
+      "case": "mixed",
+      "round": 2,
+      "repeat": 1,
+      "checks": {
+        "selected:readings.csv": true,
+        "ingested:readings.csv": true,
+        "text_preserved:readings.csv": true,
+        "hash_preserved:readings.csv": true,
+        "selected:record.json": true,
+        "ingested:record.json": true,
+        "text_preserved:record.json": true,
+        "hash_preserved:record.json": true,
+        "selected:scan.txt": true,
+        "ingested:scan.txt": true,
+        "text_preserved:scan.txt": true,
+        "hash_preserved:scan.txt": true,
+        "supplied_model_contract": true,
+        "proposals_not_promoted:plain": true,
+        "proposals_not_promoted:brief": true,
+        "proposals_not_promoted:procedure": true,
+        "store_integrity": true,
+        "repeat_determinism": true
+      },
+      "summary": {
+        "sources": 4,
+        "receipts": 7,
+        "nodes": 4,
+        "edges": 3,
+        "documents": 3,
+        "occurrences": 3,
+        "coverage": 0,
+        "issues": 0,
+        "kinds": {
+          "Repository": 1,
+          "SourceFile": 3
+        },
+        "coverage_status": {}
+      },
+      "fingerprint": "768db3aa9225da9f5c0778b1342926edfb4f2906f426ca3502930c1728fd3c4f",
+      "model_origin": "Manually supplied proposed fixture model, not automatically inferred",
+      "language_test_scope": "Actual compiler/export and lifecycle checks; not model output correctness"
+    },
+    {
+      "case": "mixed",
+      "round": 2,
+      "repeat": 2,
+      "checks": {
+        "selected:readings.csv": true,
+        "ingested:readings.csv": true,
+        "text_preserved:readings.csv": true,
+        "hash_preserved:readings.csv": true,
+        "selected:record.json": true,
+        "ingested:record.json": true,
+        "text_preserved:record.json": true,
+        "hash_preserved:record.json": true,
+        "selected:scan.txt": true,
+        "ingested:scan.txt": true,
+        "text_preserved:scan.txt": true,
+        "hash_preserved:scan.txt": true,
+        "supplied_model_contract": true,
+        "proposals_not_promoted:plain": true,
+        "proposals_not_promoted:brief": true,
+        "proposals_not_promoted:procedure": true,
+        "store_integrity": true,
+        "repeat_determinism": true
+      },
+      "summary": {
+        "sources": 4,
+        "receipts": 7,
+        "nodes": 4,
+        "edges": 3,
+        "documents": 3,
+        "occurrences": 3,
+        "coverage": 0,
+        "issues": 0,
+        "kinds": {
+          "Repository": 1,
+          "SourceFile": 3
+        },
+        "coverage_status": {}
+      },
+      "fingerprint": "768db3aa9225da9f5c0778b1342926edfb4f2906f426ca3502930c1728fd3c4f",
+      "model_origin": "Manually supplied proposed fixture model, not automatically inferred",
+      "language_test_scope": "Actual compiler/export and lifecycle checks; not model output correctness"
+    },
+    {
+      "case": "mixed",
+      "round": 2,
+      "repeat": 3,
+      "checks": {
+        "selected:readings.csv": true,
+        "ingested:readings.csv": true,
+        "text_preserved:readings.csv": true,
+        "hash_preserved:readings.csv": true,
+        "selected:record.json": true,
+        "ingested:record.json": true,
+        "text_preserved:record.json": true,
+        "hash_preserved:record.json": true,
+        "selected:scan.txt": true,
+        "ingested:scan.txt": true,
+        "text_preserved:scan.txt": true,
+        "hash_preserved:scan.txt": true,
+        "supplied_model_contract": true,
+        "proposals_not_promoted:plain": true,
+        "proposals_not_promoted:brief": true,
+        "proposals_not_promoted:procedure": true,
+        "store_integrity": true,
+        "repeat_determinism": true
+      },
+      "summary": {
+        "sources": 4,
+        "receipts": 7,
+        "nodes": 4,
+        "edges": 3,
+        "documents": 3,
+        "occurrences": 3,
+        "coverage": 0,
+        "issues": 0,
+        "kinds": {
+          "Repository": 1,
+          "SourceFile": 3
+        },
+        "coverage_status": {}
+      },
+      "fingerprint": "768db3aa9225da9f5c0778b1342926edfb4f2906f426ca3502930c1728fd3c4f",
+      "model_origin": "Manually supplied proposed fixture model, not automatically inferred",
+      "language_test_scope": "Actual compiler/export and lifecycle checks; not model output correctness"
+    },
+    {
+      "case": "mixed",
+      "round": 3,
+      "repeat": 1,
+      "checks": {
+        "selected:readings.csv": true,
+        "ingested:readings.csv": true,
+        "text_preserved:readings.csv": true,
+        "hash_preserved:readings.csv": true,
+        "selected:record.json": true,
+        "ingested:record.json": true,
+        "text_preserved:record.json": true,
+        "hash_preserved:record.json": true,
+        "selected:scan.txt": true,
+        "ingested:scan.txt": true,
+        "text_preserved:scan.txt": true,
+        "hash_preserved:scan.txt": true,
+        "selected:schema.json": true,
+        "ingested:schema.json": true,
+        "text_preserved:schema.json": true,
+        "hash_preserved:schema.json": true,
+        "supplied_model_contract": true,
+        "proposals_not_promoted:plain": true,
+        "proposals_not_promoted:brief": true,
+        "proposals_not_promoted:procedure": true,
+        "store_integrity": true,
+        "repeat_determinism": true
+      },
+      "summary": {
+        "sources": 5,
+        "receipts": 13,
+        "nodes": 9,
+        "edges": 8,
+        "documents": 4,
+        "occurrences": 4,
+        "coverage": 0,
+        "issues": 0,
+        "kinds": {
+          "Repository": 1,
+          "SchemaField": 4,
+          "SourceFile": 4
+        },
+        "coverage_status": {}
+      },
+      "fingerprint": "a1100da1342ae8a2f91f35bd7c29f60997e7ba17704f945071f60b3244fc5d30",
+      "model_origin": "Manually supplied proposed fixture model, not automatically inferred",
+      "language_test_scope": "Actual compiler/export and lifecycle checks; not model output correctness"
+    },
+    {
+      "case": "mixed",
+      "round": 3,
+      "repeat": 2,
+      "checks": {
+        "selected:readings.csv": true,
+        "ingested:readings.csv": true,
+        "text_preserved:readings.csv": true,
+        "hash_preserved:readings.csv": true,
+        "selected:record.json": true,
+        "ingested:record.json": true,
+        "text_preserved:record.json": true,
+        "hash_preserved:record.json": true,
+        "selected:scan.txt": true,
+        "ingested:scan.txt": true,
+        "text_preserved:scan.txt": true,
+        "hash_preserved:scan.txt": true,
+        "selected:schema.json": true,
+        "ingested:schema.json": true,
+        "text_preserved:schema.json": true,
+        "hash_preserved:schema.json": true,
+        "supplied_model_contract": true,
+        "proposals_not_promoted:plain": true,
+        "proposals_not_promoted:brief": true,
+        "proposals_not_promoted:procedure": true,
+        "store_integrity": true,
+        "repeat_determinism": true
+      },
+      "summary": {
+        "sources": 5,
+        "receipts": 13,
+        "nodes": 9,
+        "edges": 8,
+        "documents": 4,
+        "occurrences": 4,
+        "coverage": 0,
+        "issues": 0,
+        "kinds": {
+          "Repository": 1,
+          "SchemaField": 4,
+          "SourceFile": 4
+        },
+        "coverage_status": {}
+      },
+      "fingerprint": "a1100da1342ae8a2f91f35bd7c29f60997e7ba17704f945071f60b3244fc5d30",
+      "model_origin": "Manually supplied proposed fixture model, not automatically inferred",
+      "language_test_scope": "Actual compiler/export and lifecycle checks; not model output correctness"
+    },
+    {
+      "case": "mixed",
+      "round": 3,
+      "repeat": 3,
+      "checks": {
+        "selected:readings.csv": true,
+        "ingested:readings.csv": true,
+        "text_preserved:readings.csv": true,
+        "hash_preserved:readings.csv": true,
+        "selected:record.json": true,
+        "ingested:record.json": true,
+        "text_preserved:record.json": true,
+        "hash_preserved:record.json": true,
+        "selected:scan.txt": true,
+        "ingested:scan.txt": true,
+        "text_preserved:scan.txt": true,
+        "hash_preserved:scan.txt": true,
+        "selected:schema.json": true,
+        "ingested:schema.json": true,
+        "text_preserved:schema.json": true,
+        "hash_preserved:schema.json": true,
+        "supplied_model_contract": true,
+        "proposals_not_promoted:plain": true,
+        "proposals_not_promoted:brief": true,
+        "proposals_not_promoted:procedure": true,
+        "store_integrity": true,
+        "repeat_determinism": true
+      },
+      "summary": {
+        "sources": 5,
+        "receipts": 13,
+        "nodes": 9,
+        "edges": 8,
+        "documents": 4,
+        "occurrences": 4,
+        "coverage": 0,
+        "issues": 0,
+        "kinds": {
+          "Repository": 1,
+          "SchemaField": 4,
+          "SourceFile": 4
+        },
+        "coverage_status": {}
+      },
+      "fingerprint": "a1100da1342ae8a2f91f35bd7c29f60997e7ba17704f945071f60b3244fc5d30",
+      "model_origin": "Manually supplied proposed fixture model, not automatically inferred",
+      "language_test_scope": "Actual compiler/export and lifecycle checks; not model output correctness"
+    }
+  ],
+  "style_retest": {
+    "method": "Iterative qualitative retest by the prior reader, not a blind/statistical score",
+    "cases": 2,
+    "task_style_mismatch_recurred": false,
+    "source_paths": "Retained only in local execution receipts"
+  },
+  "baseline_commit": "f9edb6ec4b90b5d582a1e712c5a44ddb3b014e86",
+  "unit_tests_after_fixes": 65
+}
