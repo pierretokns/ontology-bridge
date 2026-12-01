@@ -63,7 +63,7 @@ sources:
 
 # Worked example: one shared tablet, two people
 
-This applies the unified skill to CitrusGlaze’s household-security design. Every identifier, domain and event here is synthetic. It publishes an original domain model and local simulator, not private implementation, live traffic, or an installed security change.
+This applies the unified skill to Household sandbox’s household-security design. Every identifier, domain and event here is synthetic. It publishes an original domain model and local simulator, not private implementation, live traffic, or an installed security change.
 
 ## Question and domain boundaries
 
@@ -88,14 +88,14 @@ The model defines many-to-one observation→device and observation→destination
 - **AWS:** proposed OWL classes and source bindings; document assertions about destinations remain linked to source evidence. Namespace role policies govern context access, not the child’s internet grant.
 - **Fabio:** proposed RDF projection and graph-change checks. Our exporter emits classes/properties, but has not imported them into Fabio or proved the grant protocol.
 - **Palantir:** proposed object types, links and typed actions such as RevokeGrant and QuarantineDevice. Action preconditions and authorized writeback need an actual enforcement adapter.
-- **CitrusGlaze runtime:** evaluates a concrete principal/action/resource/context request and records its decision. Household signed grants, continuous presence and complete traffic attribution remain design work, not established runtime capabilities.
+- **Household sandbox runtime:** evaluates a concrete principal/action/resource/context request and records its decision. Household signed grants, continuous presence and complete traffic attribution remain design work, not established runtime capabilities.
 
 ## Run the applied artifacts
 
 ```sh
-python3 scripts/bridge.py validate examples/citrusglaze.json
-python3 scripts/bridge.py export examples/citrusglaze.json --output /tmp/citrusglaze-schema.ttl
-python3 scripts/citrusglaze_demo.py
+python3 scripts/bridge.py validate examples/household.json
+python3 scripts/bridge.py export examples/household.json --output /tmp/household-schema.ttl
+python3 scripts/household_demo.py
 python3 -m unittest discover -s tests -v
 ```
 

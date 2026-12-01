@@ -13,33 +13,13 @@
       "files_checked": 9,
       "errors": 0,
       "warnings": 0
-    },
-    "private_pilot_bundle": {
-      "files_checked": 9,
-      "errors": 0,
-      "warnings": 0
     }
-  },
-  "private_pilot": {
-    "session_files": 6,
-    "providers": [
-      "codex",
-      "claude",
-      "gemini"
-    ],
-    "local_codebases": 1,
-    "records": 412,
-    "relationships": 408,
-    "reported_issues": 1,
-    "issue": "Explicit source-file cap; not a full-history harvest",
-    "raw_records_published": false
   },
   "remote_read_checks": {
     "github": "Public HTTPS Git repository; 3 source files; cap reported",
     "hugging_face": "Canonical public owner nvidia; 3 models,3 datasets,3 Spaces; pagination bounds reported",
     "gitlab_account_discovery": "Not exercised; glab unavailable",
-    "live_postgresql": "Not exercised; psql unavailable",
-    "github_account_discovery": "Existing gh authentication; metadata candidates only, no auto-clone"
+    "live_postgresql": "Not exercised; psql unavailable"
   },
   "browser": "Synthetic wiki search, record selection, relationships and evidence navigation exercised",
   "limits": "No vendor platform inference, certificate execution or production authorization"

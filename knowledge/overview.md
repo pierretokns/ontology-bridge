@@ -100,7 +100,7 @@ Read [the comparison](comparison.md), follow [the unified workflow](workflow.md)
 
 ## Apply it
 
-Explore the [CitrusGlaze worked example](citrusglaze.md), [best-of-breed capabilities and evidence](best-of-breed.md), and [show-me visual method](show-me.md).
+Explore the [Household sandbox worked example](household.md), [best-of-breed capabilities and evidence](best-of-breed.md), and [show-me visual method](show-me.md).
 
 ## Run the combined tool
 

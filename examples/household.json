@@ -1,6 +1,6 @@
 {
   "version": "0.1",
-  "namespace": "https://example.org/citrusglaze/",
+  "namespace": "https://example.org/household/",
   "entities": [
     {
       "id": "Person",
@@ -12,7 +12,7 @@
       "reviewed_by": "Synthetic example design review",
       "evidence": [
         {
-          "source": "https://example.org/citrusglaze/design",
+          "source": "https://example.org/household/design",
           "note": "Synthetic worked example, not a deployed household protocol."
         }
       ]
@@ -27,7 +27,7 @@
       "reviewed_by": "Synthetic example design review",
       "evidence": [
         {
-          "source": "https://example.org/citrusglaze/design",
+          "source": "https://example.org/household/design",
           "note": "Synthetic worked example, not a deployed household protocol."
         }
       ]
@@ -42,7 +42,7 @@
       "reviewed_by": "Synthetic example design review",
       "evidence": [
         {
-          "source": "https://example.org/citrusglaze/design",
+          "source": "https://example.org/household/design",
           "note": "Synthetic worked example, not a deployed household protocol."
         }
       ]
@@ -57,7 +57,7 @@
       "reviewed_by": "Synthetic example design review",
       "evidence": [
         {
-          "source": "https://example.org/citrusglaze/design",
+          "source": "https://example.org/household/design",
           "note": "Synthetic worked example, not a deployed household protocol."
         }
       ]
@@ -72,7 +72,7 @@
       "reviewed_by": "Synthetic example design review",
       "evidence": [
         {
-          "source": "https://example.org/citrusglaze/design",
+          "source": "https://example.org/household/design",
           "note": "Synthetic worked example, not a deployed household protocol."
         }
       ]
@@ -87,7 +87,7 @@
       "reviewed_by": "Synthetic example design review",
       "evidence": [
         {
-          "source": "https://example.org/citrusglaze/design",
+          "source": "https://example.org/household/design",
           "note": "Synthetic worked example, not a deployed household protocol."
         }
       ]
@@ -102,7 +102,7 @@
       "reviewed_by": "Synthetic example design review",
       "evidence": [
         {
-          "source": "https://example.org/citrusglaze/design",
+          "source": "https://example.org/household/design",
           "note": "Synthetic worked example, not a deployed household protocol."
         }
       ]
@@ -117,7 +117,7 @@
       "reviewed_by": "Synthetic example design review",
       "evidence": [
         {
-          "source": "https://example.org/citrusglaze/design",
+          "source": "https://example.org/household/design",
           "note": "Synthetic worked example, not a deployed household protocol."
         }
       ]
@@ -135,7 +135,7 @@
       "reviewed_by": "Synthetic example design review",
       "evidence": [
         {
-          "source": "https://example.org/citrusglaze/design",
+          "source": "https://example.org/household/design",
           "note": "Synthetic worked example, not a deployed household protocol."
         }
       ]
@@ -151,7 +151,7 @@
       "reviewed_by": "Synthetic example design review",
       "evidence": [
         {
-          "source": "https://example.org/citrusglaze/design",
+          "source": "https://example.org/household/design",
           "note": "Synthetic worked example, not a deployed household protocol."
         }
       ]
@@ -167,7 +167,7 @@
       "reviewed_by": "Synthetic example design review",
       "evidence": [
         {
-          "source": "https://example.org/citrusglaze/design",
+          "source": "https://example.org/household/design",
           "note": "Synthetic worked example, not a deployed household protocol."
         }
       ]
@@ -183,7 +183,7 @@
       "reviewed_by": "Synthetic example design review",
       "evidence": [
         {
-          "source": "https://example.org/citrusglaze/design",
+          "source": "https://example.org/household/design",
           "note": "Synthetic worked example, not a deployed household protocol."
         }
       ]
@@ -199,7 +199,7 @@
       "reviewed_by": "Synthetic example design review",
       "evidence": [
         {
-          "source": "https://example.org/citrusglaze/design",
+          "source": "https://example.org/household/design",
           "note": "Synthetic worked example, not a deployed household protocol."
         }
       ]
@@ -215,7 +215,7 @@
       "reviewed_by": "Synthetic example design review",
       "evidence": [
         {
-          "source": "https://example.org/citrusglaze/design",
+          "source": "https://example.org/household/design",
           "note": "Synthetic worked example, not a deployed household protocol."
         }
       ]
@@ -231,7 +231,7 @@
       "reviewed_by": "Synthetic example design review",
       "evidence": [
         {
-          "source": "https://example.org/citrusglaze/design",
+          "source": "https://example.org/household/design",
           "note": "Synthetic worked example, not a deployed household protocol."
         }
       ]
@@ -247,7 +247,7 @@
       "reviewed_by": "Synthetic example design review",
       "evidence": [
         {
-          "source": "https://example.org/citrusglaze/design",
+          "source": "https://example.org/household/design",
           "note": "Synthetic worked example, not a deployed household protocol."
         }
       ]
@@ -263,7 +263,7 @@
       "reviewed_by": "Synthetic example design review",
       "evidence": [
         {
-          "source": "https://example.org/citrusglaze/design",
+          "source": "https://example.org/household/design",
           "note": "Synthetic worked example, not a deployed household protocol."
         }
       ]

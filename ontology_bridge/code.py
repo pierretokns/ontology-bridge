@@ -100,9 +100,15 @@ def sqlite_schema(graph,path):
     db=sqlite3.connect('file:'+quote(str(path),safe='/')+'?mode=ro',uri=True)
     try:
         db.execute('PRAGMA query_only=ON');db.execute('PRAGMA trusted_schema=OFF')
-        schema=db.execute("SELECT name,sql FROM sqlite_schema WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY name").fetchall()
-        for name,ddl in schema:
-            raw=json.dumps([name,ddl]);e=graph.source(path.as_uri(),raw,'sqlite_schema:'+name,ddl or name)
+        db.execute('BEGIN')
+        schema=db.execute("SELECT type,name,tbl_name,sql FROM sqlite_schema WHERE name NOT LIKE 'sqlite_%' ORDER BY type,name").fetchall()
+        for kind,name,owner,ddl in schema:
+            raw=json.dumps([kind,name,owner,ddl]);e=graph.source(path.as_uri(),raw,'sqlite_schema:'+kind+':'+name,ddl or name)
+            if hasattr(graph,'document'):
+                graph.document(path.name+' / '+kind+' '+name,ddl or name,'sqlite-schema',e,path.as_uri())
+            if kind!='table':
+                graph.node({'view':'View','index':'Index','trigger':'Trigger'}.get(kind,'SchemaObject'),path.as_uri()+'#'+kind+':'+name,name,e,database=path.name,owner=owner,definition=ddl)
+                continue
             table=graph.node('Table',path.as_uri()+'#'+name,name,e,database=path.name)
             quoted='"'+name.replace('"','""')+'"'
             for row in db.execute('PRAGMA table_info('+quoted+')'):

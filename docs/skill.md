@@ -12,7 +12,7 @@ Example request: “Use unify-ontologies to model a library catalog, compare NVI
 
 The skill contains concise operational instructions and a bundled reference; it does not install vendor platforms, access data, or authorize deployment. The local bridge commands are optional helpers from this repository.
 
-Use the [CitrusGlaze example](citrusglaze.md) and [visual authoring method](show-me.md) as a concrete application.
+Use the [Household sandbox example](household.md) and [visual authoring method](show-me.md) as a concrete application.
 
 ## Harvesting mode
 

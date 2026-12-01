@@ -7,9 +7,9 @@ def capability_map():
     c+=arrow('M175 52 H278')+arrow('M480 52 H568')
     c+=node(15,170,160,'NVIDIA','SQL semantics','proposed')+node(205,170,160,'AWS','Docs + federation','proposed')+node(395,170,160,'Fabio','Formal changes','proposed')+node(585,170,160,'Palantir pattern','Objects + actions','proposed')
     c+=arrow('M380 84 V125 H95 V168',True)+arrow('M380 125 H285 V168',True)+arrow('M380 125 H475 V168',True)+arrow('M380 125 H665 V168',True)
-    c+=node(230,330,300,'CitrusGlaze enforcement','Policy + endpoint/router adapters','review')
+    c+=node(230,330,300,'Household sandbox enforcement','Policy + endpoint/router adapters','review')
     c+=arrow('M95 234 V280 H228 V362',True)+arrow('M285 234 V280 H330 V328',True)+arrow('M475 234 V280 H430 V328',True)+arrow('M665 234 V280 H532 V362',True)
-    return '<h2>Best capabilities, one meaning model</h2><p class="intro">Assign a job to each tool. Reviewed semantics feed insights and actions; the enforcement adapter remains a separate boundary.</p>'+svg('One reviewed contract connects SQL semantics, document federation, formal change checks and operational actions to CitrusGlaze enforcement. Dashed lines are proposed integrations.',c,420)+'<p class="caption">Dashed arrows = proposed integrations, not installed services. Platform roles and design patterns are shown; this is not a native compatibility claim.</p>'
+    return '<h2>Best capabilities, one meaning model</h2><p class="intro">Assign a job to each tool. Reviewed semantics feed insights and actions; the enforcement adapter remains a separate boundary.</p>'+svg('One reviewed contract connects SQL semantics, document federation, formal change checks and operational actions to Household sandbox enforcement. Dashed lines are proposed integrations.',c,420)+'<p class="caption">Dashed arrows = proposed integrations, not installed services. Platform roles and design patterns are shown; this is not a native compatibility claim.</p>'
 
 
 def household():
@@ -21,7 +21,7 @@ def household():
 
 
 def benefits():
-    return '<h2>Different jobs. Different evidence.</h2><div class="diagram-scroll"><table><thead><tr><th>Capability</th><th>NVIDIA</th><th>AWS accelerator</th><th>Palantir</th></tr></thead><tbody><tr><td>Primary contribution</td><td>SQL meaning, joins, metrics</td><td>Docs + graph + source federation</td><td>Objects + actions + operational apps</td></tr><tr><td>Evidence reviewed</td><td>Runnable benchmark harness</td><td>Architecture + synthetic industrial demos</td><td>Customer-described deployments</td></tr><tr><td>Domain evidence</td><td>Sales/enterprise SQL; benchmark datasets</td><td>OT security, energy, manufacturing, quality demos</td><td>Aviation maintenance; hospital operations</td></tr><tr><td>Household enforcement proof</td><td>Not established</td><td>Not established</td><td>Not established</td></tr><tr><td>CitrusGlaze value to test</td><td>Fewer wrong audit-query joins</td><td>Evidence-grounded destination answers</td><td>Safer review → action → audit workflow</td></tr></tbody></table></div><p class="caption">A benchmark harness, sample demo and customer deployment are different evidence categories. This is a capability/evidence map, not a vendor scorecard.</p>'
+    return '<h2>Different jobs. Different evidence.</h2><div class="diagram-scroll"><table><thead><tr><th>Capability</th><th>NVIDIA</th><th>AWS accelerator</th><th>Palantir</th></tr></thead><tbody><tr><td>Primary contribution</td><td>SQL meaning, joins, metrics</td><td>Docs + graph + source federation</td><td>Objects + actions + operational apps</td></tr><tr><td>Evidence reviewed</td><td>Runnable benchmark harness</td><td>Architecture + synthetic industrial demos</td><td>Customer-described deployments</td></tr><tr><td>Domain evidence</td><td>Sales/enterprise SQL; benchmark datasets</td><td>OT security, energy, manufacturing, quality demos</td><td>Aviation maintenance; hospital operations</td></tr><tr><td>Household enforcement proof</td><td>Not established</td><td>Not established</td><td>Not established</td></tr><tr><td>Household sandbox value to test</td><td>Fewer wrong audit-query joins</td><td>Evidence-grounded destination answers</td><td>Safer review → action → audit workflow</td></tr></tbody></table></div><p class="caption">A benchmark harness, sample demo and customer deployment are different evidence categories. This is a capability/evidence map, not a vendor scorecard.</p>'
 
 
 def show_me():
@@ -36,4 +36,4 @@ def harvesting():
 
 
 def render_applied(slug):
-    return {'index':capability_map,'tool':harvesting,'comparison':benefits,'citrusglaze':household,'best-of-breed':benefits,'show-me':show_me}[slug]()
+    return {'index':capability_map,'tool':harvesting,'comparison':benefits,'household':household,'best-of-breed':benefits,'show-me':show_me}[slug]()

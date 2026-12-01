@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 import unittest
 ROOT=Path(__file__).resolve().parents[1]
-spec=importlib.util.spec_from_file_location('demo',ROOT/'scripts/citrusglaze_demo.py')
+spec=importlib.util.spec_from_file_location('demo',ROOT/'scripts/household_demo.py')
 demo=importlib.util.module_from_spec(spec);spec.loader.exec_module(demo)
 spec2=importlib.util.spec_from_file_location('bridge',ROOT/'scripts/bridge.py')
 bridge=importlib.util.module_from_spec(spec2);spec2.loader.exec_module(bridge)
@@ -11,8 +11,8 @@ bridge=importlib.util.module_from_spec(spec2);spec2.loader.exec_module(bridge)
 class ScopedGrantTests(unittest.TestCase):
     def setUp(self):self.req,self.session,self.grant=demo.fixture()
     def test_schema_exports_without_conflating_people_and_devices(self):
-        m=json.loads((ROOT/'examples/citrusglaze.json').read_text());bridge.validate(m)
-        out=bridge.export(m);self.assertIn('<https://example.org/citrusglaze/Person>',out);self.assertIn('<https://example.org/citrusglaze/Device>',out)
+        m=json.loads((ROOT/'examples/household.json').read_text());bridge.validate(m)
+        out=bridge.export(m);self.assertIn('<https://example.org/household/Person>',out);self.assertIn('<https://example.org/household/Device>',out)
         self.assertNotIn('owl:sameAs',out)
     def test_matching_scope_allows(self):self.assertEqual(demo.decide(self.req,self.session,self.grant),('allow','matching_scoped_grant'))
     def test_child_on_same_device_denied(self):

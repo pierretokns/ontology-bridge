@@ -88,4 +88,4 @@ No live Ossie YAML, AWS ontology or Open Ontologies import adapter has been test
 
 ## Palantir and best-of-breed composition
 
-Palantir’s Ontology adds operational objects, links and actions. See [capability value and real-world evidence](best-of-breed.md), [CitrusGlaze worked example](citrusglaze.md), and [show-me authoring](show-me.md).
+Palantir’s Ontology adds operational objects, links and actions. See [capability value and real-world evidence](best-of-breed.md), [Household sandbox worked example](household.md), and [show-me authoring](show-me.md).

@@ -9,3 +9,5 @@ This repository combines the CLI, unified skill, public research wiki and synthe
 - New generations must not overwrite existing curated work.
 - Verify with `python3 -m unittest discover -s tests -v`, installed CLI demo/harvest checks, official OKF conformance validation, and actual browser inspection for visual changes.
 - `scripts/build_site.py` publishes documentation and a synthetic-only demo. Never modify it to include a private bundle.
+
+- Public content must be generic and information-only. Follow PUBLICATION.md; never use the owner’s project names, personal examples, private validation counts, or private harvest receipts. Run scripts/check_publication.py on both source and built Pages output before a push/deploy.

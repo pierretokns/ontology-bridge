@@ -16,7 +16,7 @@ Generated drafts; no human verification is implied.
 - [Agent skill](skill.md) - Review agent skill for the unified ontology workflow.
 - [Sources and evidence](sources.md) - Review sources and evidence for the unified ontology workflow.
 
-- [CitrusGlaze example](citrusglaze.md) - Apply the skill to a synthetic household model.
+- [Household sandbox example](household.md) - Apply the skill to a synthetic household model.
 - [Capabilities and evidence](best-of-breed.md) - Assess complementary vendor value and evidence.
 - [Visual method](show-me.md) - Explain the wiki visually with show-me.
 

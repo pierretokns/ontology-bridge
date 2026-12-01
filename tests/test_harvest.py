@@ -14,9 +14,9 @@ class HarvestTests(unittest.TestCase):
     def setUp(self):self.temp=tempfile.TemporaryDirectory();self.root=Path(self.temp.name)
     def tearDown(self):self.temp.cleanup()
     def test_codex_roles_and_redaction(self):
-        rows=[{'type':'response_item','payload':{'type':'message','role':'system','content':[{'type':'text','text':'SYSTEM_ONLY'}]}},{'type':'response_item','payload':{'type':'function_call_output','output':'TOOL_ONLY'}},{'type':'response_item','payload':{'type':'message','role':'user','content':[{'type':'input_text','text':'Map Device to Person. api_key=sk-abcdefghijklmnopqrstuvwxyz https://github.com/example/project'}]}}]
+        rows=[{'type':'response_item','payload':{'type':'message','role':'system','content':[{'type':'text','text':'SYSTEM_ONLY'}]}},{'type':'response_item','payload':{'type':'function_call_output','output':'TOOL_ONLY'}},{'type':'response_item','payload':{'type':'message','role':'user','content':[{'type':'input_text','text':'Map Device to Person. api_key=sk-'+'abcdefghijklmnopqrstuvwxyz https://github.com/example/project'}]}}]
         p=self.root/'session.jsonl';p.write_text('\n'.join(json.dumps(r) for r in rows));g=Graph();harvest_sessions(g,{'provider':'codex','path':str(p)},10,100000)
-        out=json.dumps(g.export());self.assertNotIn('SYSTEM_ONLY',out);self.assertNotIn('TOOL_ONLY',out);self.assertNotIn('sk-abcdefghijklmnopqrstuvwxyz',out)
+        out=json.dumps(g.export());self.assertNotIn('SYSTEM_ONLY',out);self.assertNotIn('TOOL_ONLY',out);self.assertNotIn('sk-'+'abcdefghijklmnopqrstuvwxyz',out)
         self.assertEqual(sum(n['kind']=='Statement' for n in g.nodes.values()),1);self.assertEqual(g.edges[-1]['status'],'proposed')
     def test_missing_sources_are_reported(self):
         g=Graph();harvest_sessions(g,{'provider':'codex','path':str(self.root/'missing')},2,10000)
@@ -66,7 +66,7 @@ class HarvestTests(unittest.TestCase):
     def test_search_returns_provenance_and_does_not_answer(self):
         g=Graph();e=g.source('https://example.org/','data');g.node('Table','devices','Physical devices',e,description='Device inventory')
         rows=rank(g.export(),'device inventory');self.assertEqual(len(rows),1);self.assertEqual(rows[0]['evidence'],[e])
-    def test_remote_identity_strips_credentials(self):self.assertEqual(canonical_url('https://user:secret@github.com/example/project.git?token=secret'),'https://github.com/example/project')
+    def test_remote_identity_strips_credentials(self):self.assertEqual(canonical_url('https://user:secret@example.org/example/project.git?token=secret'),'https://example.org/example/project')
     def test_offline_config_reports_skips(self):
         cfg=self.root/'config.json';cfg.write_text(json.dumps({'repositories':[{'url':'https://github.com/example/project'}],'hf_owners':['example']}));out=self.root/'bundle'
         self.assertEqual(main(['harvest','--config',str(cfg),'--output',str(out)]),0);self.assertEqual(len(json.loads((out/'assets/graph.json').read_text())['issues']),2)

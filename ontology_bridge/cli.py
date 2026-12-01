@@ -126,8 +126,12 @@ def main(argv=None):
     p.add_argument('--output',required=True)
     p=sub.add_parser('harvest',help='Generate a fresh private graph and visual OKF bundle')
     p.add_argument('--config',required=True);p.add_argument('--output',required=True);p.add_argument('--network',action='store_true');p.add_argument('--project',help='Filter session cwd or text by this literal substring')
+    p=sub.add_parser('full-harvest',help='Stream complete configured source snapshots into a resumable private SQLite index')
+    p.add_argument('--config',required=True);p.add_argument('--output',required=True);p.add_argument('--network',action='store_true')
     p=sub.add_parser('query',help='Search local metadata with lexical ranking; no model call')
     p.add_argument('--bundle',required=True);p.add_argument('text');p.add_argument('--kind');p.add_argument('--limit',type=int,default=10)
+    p.add_argument('--project',default='',help='Restrict SQLite evidence and citations to this exact project identity')
+    p.add_argument('--role',default='',help='Restrict SQLite evidence to a source role, such as source-code or user')
     p=sub.add_parser('check',help='Check graph integrity and generated trust fields; use official validator for full OKF conformance')
     p.add_argument('--bundle',required=True)
     p=sub.add_parser('review',help='Write a separate explicit human review overlay; never rewrite extracted evidence')
@@ -154,8 +158,24 @@ def main(argv=None):
             from .demo import build_demo
             print(json.dumps(build_demo(args.output),indent=2));return 0
         if args.command=='harvest':return run_harvest(args)
-        if args.command=='query':print(json.dumps(rank(graph_read(args.bundle),args.text,args.kind,max(1,min(args.limit,100))),indent=2));return 0
+        if args.command=='full-harvest':
+            from .full_harvest import run
+            config=json.loads(Path(args.config).expanduser().read_text())
+            if config.get('github_repositories') and not args.network:raise ValueError('Remote repositories require --network')
+            run(Path(args.config).expanduser(),Path(args.output).expanduser());return 0
+        if args.command=='query':
+            if (Path(args.bundle)/'ontology.sqlite').is_file():
+                from .private_wiki import connection,search
+                if args.kind:raise ValueError('SQLite evidence search uses source roles/projects in the visual workbench; --kind applies to pilot graph metadata')
+                db=connection(Path(args.bundle))
+                try:rows=search(db,args.text,project=args.project,role=args.role,limit=max(1,min(args.limit,100)))
+                finally:db.close()
+            else:rows=rank(graph_read(args.bundle),args.text,args.kind,max(1,min(args.limit,100)))
+            print(json.dumps(rows,indent=2));return 0
         if args.command=='check':
+            if (Path(args.bundle)/'ontology.sqlite').is_file():
+                from .full_store import check_database
+                result=check_database(Path(args.bundle)/'ontology.sqlite');print(json.dumps(result,indent=2));return bool(result['errors'])
             errors=check(args.bundle);print(json.dumps({'errors':errors,'scope':'Graph integrity and generated-output trust checks, not the full OKF conformance validator.'},indent=2));return bool(errors)
         if args.command=='review':
             if not re.fullmatch(r'human:[A-Za-z0-9_.@-]+',args.actor):raise ValueError('Supply an explicit human:<id> actor; do not infer one')
@@ -164,6 +184,9 @@ def main(argv=None):
         if args.command=='serve':
             import functools,http.server
             folder=Path(args.bundle).resolve()
+            if (folder/'ontology.sqlite').is_file() and (folder/'wiki.html').is_file():
+                from .private_wiki import serve
+                serve(folder,args.port);return 0
             if not (folder/'manifest.json').is_file() or not (folder/'wiki.html').is_file():raise ValueError('Serve requires a generated bundle')
             class Handler(http.server.SimpleHTTPRequestHandler):
                 def list_directory(self,path):self.send_error(403,'Directory listing disabled');return None

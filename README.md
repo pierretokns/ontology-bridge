@@ -59,6 +59,10 @@ Local Codex/Claude/Gemini formats, generic exports, code/docs, SQLite schema met
 
 Reads are bounded and skips/errors are reported. The pilot is not a claim to have harvested every history file. No database rows, model weights or private/gated HF content are collected. Secret-pattern redaction is best-effort: histories can contain sensitive information. Outputs default to private permissions, include a Git ignore file, and are served on loopback only. **Never point public Pages at a private generation.** The published demo is synthetic.
 
+For large private corpora, `full-harvest --config CONFIG --output PRIVATE_DIRECTORY --network` uses a resumable SQLite index rather than the pilot's in-memory graph and file/message caps. Its configuration uses `session_roots` (provider-to-path mapping), `local_checkouts` (path/revision/remote metadata), `github_repositories` (authenticated GitHub inventory), and an optional `hf_catalog` snapshot. It scans available source snapshots, retains changed versions and conflicting properties, honors local Git ignore rules, and inventories large data artifacts separately from code. Install `sqlglot` for dialect-aware table/column declarations. It does not generate reviewed business meanings automatically: add source-backed worked answers and draft OKF concepts after checking coverage. `serve` recognizes the SQLite workbench when `wiki.html` is present.
+
+The private workbench separates source code, user statements, AI statements and model cards, supports project-filtered evidence retrieval, and can show answer comparisons with exact receipts. Supplying relevant facts can improve supported answers; this alone does not establish that ontology formatting outperforms the same facts in plain text.
+
 ## Develop and validate
 
 ```sh
@@ -69,6 +73,6 @@ python3 -m ontology_bridge check --bundle /tmp/my-ontology-demo
 
 `check` verifies graph/generated-output integrity. Full OKF conformance uses the official `okf-generate/scripts/validate.py` at the revision in the manifest (PyYAML is a validation-only dependency). CI runs both and publishes only research docs and a synthetic demo.
 
-[Applied CitrusGlaze example](https://pierretokns.github.io/ontology-bridge/citrusglaze.html) · [Capability evidence](https://pierretokns.github.io/ontology-bridge/best-of-breed.html) · [Source register](docs/sources.md) · [Public OKF bundle](knowledge/index.md)
+[Applied Household sandbox example](https://pierretokns.github.io/ontology-bridge/household.html) · [Capability evidence](https://pierretokns.github.io/ontology-bridge/best-of-breed.html) · [Source register](docs/sources.md) · [Public OKF bundle](knowledge/index.md)
 
 Original code and prose: MIT. Linked upstream projects retain their licenses. No upstream implementation or private project source is vendored.

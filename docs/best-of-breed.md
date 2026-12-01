@@ -4,7 +4,7 @@ Best-of-breed composition assigns distinct, testable jobs to complementary capab
 
 ## NVIDIA: stronger candidate for SQL meaning and evaluation
 
-Its concrete contribution is mapping business vocabulary, reusable SQL metrics and join paths to database structure, with answer SQL/lineage and expert review. For CitrusGlaze this could answer “which denied requests belonged to an expired session?” across evolving event and identity schemas. It becomes useful when repeated natural-language questions suffer from ambiguous terms, joins or grains. For fixed reports over a small schema, reviewed SQL is a useful cheaper baseline. [Project scope](https://github.com/NVIDIA/auto-ontology/blob/25318762ed36b717b4d87a6826e09ea42fccef3f/README.md)
+Its concrete contribution is mapping business vocabulary, reusable SQL metrics and join paths to database structure, with answer SQL/lineage and expert review. For Household sandbox this could answer “which denied requests belonged to an expired session?” across evolving event and identity schemas. It becomes useful when repeated natural-language questions suffer from ambiguous terms, joins or grains. For fixed reports over a small schema, reviewed SQL is a useful cheaper baseline. [Project scope](https://github.com/NVIDIA/auto-ontology/blob/25318762ed36b717b4d87a6826e09ea42fccef3f/README.md)
 
 Evidence: its public evaluation harness runs schema-only versus ontology-agent arms, scoring executed SQL. It includes sales sample data, BIRD, a BEAVER subset and FDABench-Lite; interactive query evaluations are separate. The arms differ in tools/context as well as ontology, so gains do not isolate ontology alone. Dataset support is not evidence of production success in every represented industry. We have not rerun these vendor benchmarks or verified a current leaderboard rank. [Evaluation method and datasets](https://github.com/NVIDIA/auto-ontology-eval/blob/871bb9244ae8efc57a950721e4496dbb4c3adbb5/README.md)
 
@@ -20,14 +20,14 @@ Foundry has its own Ontology: objects, properties, links, logic and actions, con
 
 Customer-side evidence is stronger for operational deployment: Airbus describes aviation maintenance/data workflows connected to Foundry; NHS England identifies Foundry as the software behind its Federated Data Platform for hospital operations. Those establish use in aviation and healthcare, not a controlled comparison or proof the Ontology alone caused an outcome. No household-security result is established. [Airbus](https://www.airbus.com/en/newsroom/press-releases/2019-06-airbus-partners-with-united-airlines-to-manage-aircraft-data-and), [NHS](https://www.england.nhs.uk/digitaltechnology/nhs-federated-data-platform/fdp-faqs/)
 
-## Our CitrusGlaze composition
+## Our Household sandbox composition
 
 - **Meaning:** Pocock-style definitions and counterexamples; stable IDs and explicit source bindings.
 - **SQL insight:** evaluate NVIDIA-style semantic compilation against curated SQL on our questions.
 - **Documents and federation:** evaluate AWS-style retrieval/federation when manuals and cloud disclosures must join telemetry.
 - **Operational interaction:** adopt Palantir-style objects, typed actions, preconditions and audit; our own UI and policy adapter can implement this pattern.
 - **Formal changes:** evaluate Fabio’s supported graph checks for reviewed schema changes.
-- **Enforcement:** CitrusGlaze policy and endpoint/router adapters remain responsible for actual allow/deny behavior.
+- **Enforcement:** Household sandbox policy and endpoint/router adapters remain responsible for actual allow/deny behavior.
 - **Human understanding:** show-me diagrams and worked examples are part of every modeling/review deliverable.
 
 NVIDIA plus AWS makes sense when a curated SQL semantic catalog and document/federation service each improve a distinct question class. Share stable concept IDs, mapping versions and evidence; give each artifact one owner. Their native formats are not drop-in compatible. We have not built that live bridge.

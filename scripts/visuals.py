@@ -52,7 +52,7 @@ def sources():
 
 
 def visual(slug):
-    if slug in ('index','tool','comparison','citrusglaze','best-of-breed','show-me'):
+    if slug in ('index','tool','comparison','household','best-of-breed','show-me'):
         from applied_visuals import render_applied
         body=render_applied(slug)
     else:
