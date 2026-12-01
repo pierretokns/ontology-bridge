@@ -21,3 +21,5 @@ Generated drafts; no human verification is implied.
 - [Visual method](show-me.md) - Explain the wiki visually with show-me.
 
 - [Harvesting tool](tool.md) - Harvest scoped sources into an evidence-linked ontology and visual OKF wiki.
+
+- [Domain-language profiles](language.md) - Compose domain meaning with controlled terminology and an explicitly evolving writing skill.

@@ -36,4 +36,12 @@ def harvesting():
 
 
 def render_applied(slug):
-    return {'index':capability_map,'tool':harvesting,'comparison':benefits,'household':household,'best-of-breed':benefits,'show-me':show_me}[slug]()
+    return {'index':capability_map,'tool':harvesting,'comparison':benefits,'household':household,'best-of-breed':benefits,'show-me':show_me,'language':language}[slug]()
+
+
+def language():
+    c=node(10,20,210,'Ontology snapshot','Meaning + scope + source')+node(275,20,210,'Language profile','Audience + preferred terms','review')+node(550,20,195,'Generated skill','Plain / brief / procedure')
+    c+=arrow('M220 52 H273')+arrow('M485 52 H548')
+    c+=node(10,180,210,'New distinction','Delegated session?','proposed')+node(275,180,210,'Review + examples','Accept / revise / reject','review')+node(550,180,195,'Next profile version','Retain prior version')
+    c+=arrow('M220 212 H273',True)+arrow('M485 212 H548',True)+arrow('M648 180 V120 H380 V86',True)
+    return '<h2>Keep meaning stable while the language evolves</h2>'+svg('An ontology feeds a reviewed writing profile and generated skill. New distinctions go through review and example checks before a new version becomes active. Dashed arrows are the proposed update workflow.',c,280)+steps([('Plain','The request was denied.','The child session did not match the adult session in the grant.'),('Brief','Denied: session mismatch.','The adult grant does not apply. Keep the actor, scope and source citation.'),('Procedure','Compare the session identifiers.','If the request session and grant session differ, deny the request.'),('New term','Delegated session is still proposed.','Review its meaning and counterexamples before admitting it to active vocabulary. A language update does not grant access.')])+'<p class="caption">Synthetic examples. Profile compilation is implemented; the review/update loop is a proposed workflow. No full STE conformance or model-accuracy gain is claimed.</p>'

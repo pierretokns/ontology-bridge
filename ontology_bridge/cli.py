@@ -124,6 +124,8 @@ def main(argv=None):
     p.add_argument('--output',required=True)
     p=sub.add_parser('demo',help='Generate a synthetic end-to-end example without personal data or network')
     p.add_argument('--output',required=True)
+    p=sub.add_parser('language-skill',help='Compile an explicit domain-language profile into a fresh private skill directory')
+    p.add_argument('--profile',required=True);p.add_argument('--output',required=True)
     p=sub.add_parser('harvest',help='Generate a fresh private graph and visual OKF bundle')
     p.add_argument('--config',required=True);p.add_argument('--output',required=True);p.add_argument('--network',action='store_true');p.add_argument('--project',help='Filter session cwd or text by this literal substring')
     p=sub.add_parser('full-harvest',help='Stream complete configured source snapshots into a resumable private SQLite index')
@@ -157,6 +159,9 @@ def main(argv=None):
         if args.command=='demo':
             from .demo import build_demo
             print(json.dumps(build_demo(args.output),indent=2));return 0
+        if args.command=='language-skill':
+            from .language import generate
+            print(json.dumps(generate(json.loads(Path(args.profile).expanduser().read_text()),args.output),indent=2));return 0
         if args.command=='harvest':return run_harvest(args)
         if args.command=='full-harvest':
             from .full_harvest import run

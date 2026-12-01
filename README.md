@@ -76,3 +76,5 @@ python3 -m ontology_bridge check --bundle /tmp/my-ontology-demo
 [Applied Household sandbox example](https://pierretokns.github.io/ontology-bridge/household.html) · [Capability evidence](https://pierretokns.github.io/ontology-bridge/best-of-breed.html) · [Source register](docs/sources.md) · [Public OKF bundle](knowledge/index.md)
 
 Original code and prose: MIT. Linked upstream projects retain their licenses. No upstream implementation or private project source is vendored.
+
+Use `ontology-bridge language-skill --profile examples/domain-language.json --output /tmp/household-language-v1` to generate a private, versioned domain-writing skill. See [domain-language profiles](docs/language.md) for the P-stack/caveman/STE comparison and the proposed evolution workflow.

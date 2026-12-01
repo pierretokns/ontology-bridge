@@ -18,4 +18,4 @@ include = ["ontology_bridge*"]
 
 [tool.setuptools.data-files]
 "share/ontology-bridge/skills/unify-ontologies" = ["skills/unify-ontologies/SKILL.md"]
-"share/ontology-bridge/skills/unify-ontologies/references" = ["skills/unify-ontologies/references/integration.md", "skills/unify-ontologies/references/harvesting.md"]
+"share/ontology-bridge/skills/unify-ontologies/references" = ["skills/unify-ontologies/references/integration.md", "skills/unify-ontologies/references/harvesting.md", "skills/unify-ontologies/references/language.md"]

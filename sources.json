@@ -133,6 +133,33 @@
       "url": "https://www.postgresql.org/docs/current/app-psql.html",
       "revision": "reviewed 2026-11-29",
       "supports": "Named connection service and CLI query options"
+    },
+    {
+      "title": "P-stack technical writing",
+      "url": "https://github.com/cursor/plugins/blob/43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9/pstack/skills/technical-writing/SKILL.md",
+      "revision": "43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9",
+      "reviewed": "2026-12-01",
+      "supports": "Layered writing guidance and audience/task separation"
+    },
+    {
+      "title": "P-stack reflection",
+      "url": "https://github.com/cursor/plugins/blob/43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9/pstack/skills/reflect/SKILL.md",
+      "revision": "43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9",
+      "reviewed": "2026-12-01",
+      "supports": "Durable learning, transcript-as-data and reviewed skill updates"
+    },
+    {
+      "title": "Caveman current writing skill",
+      "url": "https://github.com/JuliusBrussee/caveman/blob/41d4d9afb04a62a4ced3285326998b44895493b1/skills/caveman/SKILL.md",
+      "revision": "41d4d9afb04a62a4ced3285326998b44895493b1",
+      "reviewed": "2026-12-01",
+      "supports": "Concise chat with preserved negation, exact payloads and clarity exceptions"
+    },
+    {
+      "title": "Official ASD-STE100 Issue 9",
+      "url": "https://www.asd-ste100.org/assets/files/ASD-STE100_ISSUE9.pdf",
+      "reviewed": "2026-12-01",
+      "supports": "Controlled terminology and scoped technical nouns and verbs; not certification of this project"
     }
   ]
 }

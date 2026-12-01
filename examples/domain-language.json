@@ -1,0 +1,12 @@
+{
+  "domain": "household",
+  "version": "0.1.0",
+  "ontology_revision": "synthetic-household-v1",
+  "audience": "A household administrator who knows basic networking",
+  "mode": "brief",
+  "terms": [
+    {"id":"urn:example:session","term":"session","meaning":"An authenticated interaction associated with an identified actor and device.","status":"accepted","source":"https://example.org/household/design#session","review":{"actor":"process:synthetic-example","reason":"Illustrative fixture only; no human verification is claimed."}},
+    {"id":"urn:example:grant","term":"grant","meaning":"An authorization scoped to the stated actor, session, resource and validity interval.","status":"accepted","source":"https://example.org/household/design#grant","review":{"actor":"process:synthetic-example","reason":"Illustrative fixture only; no human verification is claimed."}},
+    {"id":"urn:example:delegated-session","term":"delegated session","meaning":"A candidate distinction raised during exploration; its identity and scope require review.","status":"proposed","source":"https://example.org/household/design#exploration"}
+  ]
+}

@@ -1,5 +1,9 @@
 # Change log
 
+## 2026-12-01
+
+Added a source-cited comparison of P-stack, caveman and STE-inspired writing, plus a synthetic versioned domain-language skill compiler. New terms remain proposals until reviewed; output style does not authorize operational changes.
+
 ## 2026-11-29
 
 Created public original synthesis, canonical model reference and tested exporter notes. All concepts remain generated drafts.
