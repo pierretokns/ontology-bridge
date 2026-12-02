@@ -1,0 +1,403 @@
+{
+  "upstream_revision": "7f3bd55a80ce461f489e6c1b0d9b9ac218ade4c7",
+  "version_scope": "Pinned main snapshot; no stable versioned release found",
+  "go_version": "1.27.4",
+  "component_tests": {
+    "returncode": 0,
+    "packages": {
+      "github.com/helixdb/helix-foundry/backend/reviewcards": "pass",
+      "github.com/helixdb/helix-foundry/backend/reviewadvice": "pass",
+      "github.com/helixdb/helix-foundry/backend/ontologyagent": "pass",
+      "github.com/helixdb/helix-foundry/backend/document/read": "pass"
+    },
+    "named_tests": {
+      "github.com/helixdb/helix-foundry/backend/document/read": {
+        "skip": 1,
+        "pass": 86
+      },
+      "github.com/helixdb/helix-foundry/backend/ontologyagent": {
+        "pass": 282
+      },
+      "github.com/helixdb/helix-foundry/backend/reviewcards": {
+        "pass": 17
+      },
+      "github.com/helixdb/helix-foundry/backend/reviewadvice": {
+        "pass": 6
+      }
+    },
+    "skips": [
+      {
+        "Time": "2026-12-02T06:20:51.456093-05:00",
+        "Action": "skip",
+        "Package": "github.com/helixdb/helix-foundry/backend/document/read",
+        "Test": "TestTablesParquetBomb",
+        "Elapsed": 0
+      }
+    ],
+    "probe_files": 28
+  },
+  "reader_probes": [
+    {
+      "case": "sql-lending",
+      "file": "lending.sql",
+      "media_type": "",
+      "round": 1,
+      "supported_extension": false
+    },
+    {
+      "case": "sql-lending",
+      "file": "lending.sql",
+      "media_type": "",
+      "round": 2,
+      "supported_extension": false
+    },
+    {
+      "case": "sql-lending",
+      "file": "lending.sql",
+      "media_type": "",
+      "round": 3,
+      "supported_extension": false
+    },
+    {
+      "as_jsonl_error": null,
+      "as_jsonl_records": 1,
+      "case": "document-commerce",
+      "file": "orders.json",
+      "media_type": "application/json",
+      "outcome": {
+        "ArtifactKey": "ws/ws-1/documents/doc-1/original",
+        "Rows": 2
+      },
+      "round": 1,
+      "supported_extension": true
+    },
+    {
+      "as_jsonl_error": null,
+      "as_jsonl_records": 1,
+      "case": "document-commerce",
+      "file": "orders.json",
+      "media_type": "application/json",
+      "outcome": {
+        "ArtifactKey": "ws/ws-1/documents/doc-1/original",
+        "Rows": 2
+      },
+      "round": 2,
+      "supported_extension": true
+    },
+    {
+      "as_jsonl_error": null,
+      "as_jsonl_records": 1,
+      "case": "document-commerce",
+      "file": "orders.json",
+      "media_type": "application/json",
+      "outcome": {
+        "ArtifactKey": "ws/ws-1/documents/doc-1/original",
+        "Rows": 2
+      },
+      "round": 3,
+      "supported_extension": true
+    },
+    {
+      "as_jsonl_error": null,
+      "as_jsonl_records": 1,
+      "case": "kv",
+      "file": "export.json",
+      "media_type": "application/json",
+      "outcome": {
+        "ArtifactKey": "ws/ws-1/documents/doc-1/original",
+        "Rows": 3
+      },
+      "round": 1,
+      "supported_extension": true
+    },
+    {
+      "as_jsonl_error": null,
+      "as_jsonl_records": 1,
+      "case": "kv",
+      "file": "export.json",
+      "media_type": "application/json",
+      "outcome": {
+        "ArtifactKey": "ws/ws-1/documents/doc-1/original",
+        "Rows": 4
+      },
+      "round": 2,
+      "supported_extension": true
+    },
+    {
+      "as_jsonl_error": null,
+      "as_jsonl_records": 1,
+      "case": "kv",
+      "file": "export.json",
+      "media_type": "application/json",
+      "outcome": {
+        "ArtifactKey": "ws/ws-1/documents/doc-1/original",
+        "Rows": 5
+      },
+      "round": 3,
+      "supported_extension": true
+    },
+    {
+      "as_jsonl_error": null,
+      "as_jsonl_records": 1,
+      "case": "graph",
+      "file": "export.json",
+      "media_type": "application/json",
+      "outcome": {
+        "ArtifactKey": "ws/ws-1/documents/doc-1/original",
+        "Rows": 3
+      },
+      "round": 1,
+      "supported_extension": true
+    },
+    {
+      "as_jsonl_error": null,
+      "as_jsonl_records": 1,
+      "case": "graph",
+      "file": "export.json",
+      "media_type": "application/json",
+      "outcome": {
+        "ArtifactKey": "ws/ws-1/documents/doc-1/original",
+        "Rows": 4
+      },
+      "round": 2,
+      "supported_extension": true
+    },
+    {
+      "as_jsonl_error": null,
+      "as_jsonl_records": 1,
+      "case": "graph",
+      "file": "export.json",
+      "media_type": "application/json",
+      "outcome": {
+        "ArtifactKey": "ws/ws-1/documents/doc-1/original",
+        "Rows": 5
+      },
+      "round": 3,
+      "supported_extension": true
+    },
+    {
+      "case": "maintenance",
+      "file": "policy.md",
+      "media_type": "text/markdown",
+      "round": 1,
+      "supported_extension": true
+    },
+    {
+      "case": "maintenance",
+      "file": "amendment.md",
+      "media_type": "text/markdown",
+      "round": 2,
+      "supported_extension": true
+    },
+    {
+      "case": "maintenance",
+      "file": "memo.txt",
+      "media_type": "text/plain",
+      "round": 2,
+      "supported_extension": true
+    },
+    {
+      "case": "maintenance",
+      "file": "policy.md",
+      "media_type": "text/markdown",
+      "round": 2,
+      "supported_extension": true
+    },
+    {
+      "case": "maintenance",
+      "file": "hostile.txt",
+      "media_type": "text/plain",
+      "round": 3,
+      "supported_extension": true
+    },
+    {
+      "case": "maintenance",
+      "file": "policy.md",
+      "media_type": "text/markdown",
+      "round": 3,
+      "supported_extension": true
+    },
+    {
+      "case": "mixed",
+      "converted_rows": "{\"site\":\"A\",\"asset_id\":\"007\",\"value\":10,\"unit\":\"kPa\",\"observed_at\":\"2026-01-02T10:00:00Z\"}\n{\"site\":\"B\",\"asset_id\":\"007\",\"value\":2,\"unit\":\"bar\",\"observed_at\":\"2026-01-02T10:00:00Z\"}\n",
+      "file": "readings.csv",
+      "media_type": "text/csv",
+      "outcome": {
+        "ArtifactKey": "ws/ws-1/documents/doc-1/read/rows.jsonl.gz",
+        "Rows": 2
+      },
+      "round": 1,
+      "supported_extension": true
+    },
+    {
+      "case": "mixed",
+      "file": "scan.txt",
+      "media_type": "text/plain",
+      "round": 1,
+      "supported_extension": true
+    },
+    {
+      "as_jsonl_error": null,
+      "as_jsonl_records": 1,
+      "case": "mixed",
+      "file": "schema.json",
+      "media_type": "application/json",
+      "outcome": {
+        "Error": {
+          "Code": "unsupported",
+          "Message": "it holds no list of records: Helix loads the arrays of objects a JSON file holds, at its top or under its objects' keys"
+        }
+      },
+      "round": 1,
+      "supported_extension": true
+    },
+    {
+      "case": "mixed",
+      "converted_rows": "{\"site\":\"A\",\"asset_id\":\"007\",\"value\":10,\"unit\":\"kPa\",\"observed_at\":\"01/02/2026\"}\n{\"site\":\"A\",\"asset_id\":\"7\",\"value\":200,\"unit\":\"kPa\",\"observed_at\":\"2026-02-01\"}\n",
+      "file": "readings.csv",
+      "media_type": "text/csv",
+      "outcome": {
+        "ArtifactKey": "ws/ws-1/documents/doc-1/read/rows.jsonl.gz",
+        "Rows": 2
+      },
+      "round": 2,
+      "supported_extension": true
+    },
+    {
+      "as_jsonl_error": null,
+      "as_jsonl_records": 1,
+      "case": "mixed",
+      "file": "record.json",
+      "media_type": "application/json",
+      "outcome": {
+        "Error": {
+          "Code": "unsupported",
+          "Message": "it holds no list of records: Helix loads the arrays of objects a JSON file holds, at its top or under its objects' keys"
+        }
+      },
+      "round": 2,
+      "supported_extension": true
+    },
+    {
+      "case": "mixed",
+      "file": "scan.txt",
+      "media_type": "text/plain",
+      "round": 2,
+      "supported_extension": true
+    },
+    {
+      "case": "mixed",
+      "converted_rows": "{\"site\":\"A\",\"asset_id\":\"007\",\"pressure_value\":200,\"pressure_unit\":\"kPa\",\"observed_at\":\"2026-11-01T01:30:00-04:00\"}\n",
+      "file": "readings.csv",
+      "media_type": "text/csv",
+      "outcome": {
+        "ArtifactKey": "ws/ws-1/documents/doc-1/read/rows.jsonl.gz",
+        "Rows": 1
+      },
+      "round": 3,
+      "supported_extension": true
+    },
+    {
+      "as_jsonl_error": null,
+      "as_jsonl_records": 1,
+      "case": "mixed",
+      "file": "record.json",
+      "media_type": "application/json",
+      "outcome": {
+        "Error": {
+          "Code": "unsupported",
+          "Message": "it holds no list of records: Helix loads the arrays of objects a JSON file holds, at its top or under its objects' keys"
+        }
+      },
+      "round": 3,
+      "supported_extension": true
+    },
+    {
+      "case": "mixed",
+      "file": "scan.txt",
+      "media_type": "text/plain",
+      "round": 3,
+      "supported_extension": true
+    },
+    {
+      "as_jsonl_error": null,
+      "as_jsonl_records": 1,
+      "case": "mixed",
+      "file": "schema.json",
+      "media_type": "application/json",
+      "outcome": {
+        "Error": {
+          "Code": "unsupported",
+          "Message": "it holds no list of records: Helix loads the arrays of objects a JSON file holds, at its top or under its objects' keys"
+        }
+      },
+      "round": 3,
+      "supported_extension": true
+    }
+  ],
+  "runtime": {
+    "scope": "Synthetic local stack; source/component tests are separate from model inference",
+    "model": "qwen3:4b",
+    "provider": "ollama",
+    "context_tokens": 65536,
+    "ingestion": [
+      {
+        "file": "customers.csv",
+        "kind": "table",
+        "rows": 2,
+        "state": "ready"
+      },
+      {
+        "file": "tickets.json",
+        "kind": "table",
+        "rows": 2,
+        "state": "ready"
+      },
+      {
+        "file": "support-policy.md",
+        "kind": "text",
+        "state": "ready"
+      }
+    ],
+    "inputs": {
+      "customers.csv": "customer_id,name,plan,monthly_usd\nC101,Juniper Labs,Pro,120\nC102,Cedar Works,Team,80\n",
+      "tickets.json": "[\n  {\n    \"ticket_id\": \"T201\",\n    \"customer_id\": \"C101\",\n    \"subject\": \"Export delay\",\n    \"status\": \"open\",\n    \"priority\": \"high\"\n  },\n  {\n    \"ticket_id\": \"T202\",\n    \"customer_id\": \"C102\",\n    \"subject\": \"Invoice question\",\n    \"status\": \"closed\",\n    \"priority\": \"low\"\n  }\n]",
+      "support-policy.md": "# Synthetic support policy\n\nCustomer C101 is Juniper Labs. On 2026-11-30 Juniper Labs reported export delay in ticket T201. Morgan Vale owns ticket T201 and promised a workaround by 2026-12-05. High priority support tickets must receive an initial response within four hours. This fixture contains only invented organizations and people.\n"
+    },
+    "images": {
+      "site": "ghcr.io/helixdb/foundry-site:0.1.6@sha256:b9f7554be5074976193cc8413ebb8ecb4e0416edf5d9b2855a3ea986dbd0a6b3",
+      "foundry": "ghcr.io/helixdb/foundry:0.1.5@sha256:d3cd111cbdb78092503b9de2d317d866db633099afaaecd3d07156ae3afbe0be",
+      "ontology-agent": "ghcr.io/helixdb/ontology-agent:0.1.4@sha256:9ca5906bc02d0a14ac7caa8c5297bb236bc7f15638df703a4b40c3049e208b63",
+      "helix": "ghcr.io/helixdb/helixdb:v0.0.18@sha256:cf22560c123d7090c19aea9e710f7b05733a80edbab324e2e75abc07fb0a7137"
+    },
+    "caveats": [
+      "Source component tests and the pinned prebuilt runtime images are distinct artifacts.",
+      "The bundled sample database could not initialize with personal file mounts disabled; it was not selected or used.",
+      "A completed ingestion is not a completed ontology draft, load or answer.",
+      "No matched-model accuracy or speed comparison was performed.",
+      "The documented qwen3.5:4b download was refused by the installed Ollama 0.16.1 server as requiring a newer version; a compatible qwen3:4b was used without modifying the existing service."
+    ],
+    "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+    "ollama_server_version": "0.16.1",
+    "draft": {
+      "test_window_seconds": 600,
+      "test_outcome": "observer-timeout",
+      "last_observed_generation_status": "running",
+      "completed_version": false,
+      "load": "not-attempted",
+      "ask": "not-attempted",
+      "interpretation": "Inconclusive model-driven lifecycle test for this configuration; no framework accuracy or speed superiority established."
+    }
+  },
+  "validation": {
+    "repository_unit_tests": 76,
+    "domain_pipeline_executions": 54,
+    "domain_skill_exports": 162,
+    "table_profile_executions": 48,
+    "official_okf_errors": 0,
+    "official_okf_warnings": 0,
+    "static_html_links_and_ids": "pass",
+    "visual_browser_preview": "unavailable: no enabled browser surfaces",
+    "privacy_source_and_site": "pass"
+  }
+}

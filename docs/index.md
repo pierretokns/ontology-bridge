@@ -28,3 +28,7 @@ Explore the [Household sandbox worked example](household.md), [best-of-breed cap
 ## Run the combined tool
 
 [Harvest sessions, code, schemas and model presence](tool.md) into a local evidence graph, then use the unified skill to resolve meanings and generate a visual OKF wiki. Try the [synthetic interactive demo](https://pierretokns.github.io/ontology-bridge/harvest-demo.html).
+
+## Tested Helix ideas
+
+The [Helix evaluation](helix.md) compares source-reader behavior across the six synthetic domains and explains the integrated local structural profiler. Follow the visual example from nested JSON to observed type mismatches and reviewable meaning.

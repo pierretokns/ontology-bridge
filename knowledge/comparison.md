@@ -82,6 +82,8 @@ The project provides an RDF/OWL-oriented runtime with plan/apply workflows. Its 
 
 ## Where they meet
 
+Helix Foundry adds a source-to-graph execution workflow with generated mappings, review and cited queries. We tested its table reader and a local mixed-format ingestion path, then adopted structural views with row lineage in our CLI. Review the [measured Helix evaluation](helix.md) for supported formats, observed failures and the separate model-inference boundary.
+
 Glossary terms become proposed classes and relationships. Database mappings attach evidence to those definitions. A reviewed projection can feed a formal runtime. Question tests check useful behavior; proof checking checks a narrower logical claim. Runtime authorization remains a separate policy decision.
 
 No live Ossie YAML, AWS ontology or Open Ontologies import adapter has been tested in this repository. Our neutral Turtle export is the first small handoff artifact.

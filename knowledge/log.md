@@ -1,5 +1,9 @@
 # Change log
 
+## 2026-12-02
+
+Evaluated pinned Helix Foundry readers/contracts and a synthetic local deployment. Integrated an original local structural profiler with exact row lineage, nested views, type/presence/null observations and explicit bounds. Added repeatable synthetic results and a visual comparison. No private harvest enters the public example or optional execution backend.
+
 ## 2026-12-01
 
 Added six-domain synthetic stress fixtures, repeated pipeline checks, independent reader observations and regression fixes. Automatic semantic inference remains explicitly unsupported.

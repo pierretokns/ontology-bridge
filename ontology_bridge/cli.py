@@ -126,6 +126,9 @@ def main(argv=None):
     p.add_argument('--output',required=True)
     p=sub.add_parser('language-skill',help='Compile an explicit domain-language profile into a fresh private skill directory')
     p.add_argument('--profile',required=True);p.add_argument('--output',required=True)
+    p=sub.add_parser('table-profile',help='Profile local JSON/JSONL/CSV/TSV structure and row provenance without inferring domain meaning')
+    p.add_argument('source');p.add_argument('--output',required=True)
+    p.add_argument('--max-bytes',type=int,default=2_000_000);p.add_argument('--max-rows',type=int,default=10_000)
     p=sub.add_parser('harvest',help='Generate a fresh private graph and visual OKF bundle')
     p.add_argument('--config',required=True);p.add_argument('--output',required=True);p.add_argument('--network',action='store_true');p.add_argument('--project',help='Filter session cwd or text by this literal substring')
     p=sub.add_parser('full-harvest',help='Stream complete configured source snapshots into a resumable private SQLite index')
@@ -162,6 +165,11 @@ def main(argv=None):
         if args.command=='language-skill':
             from .language import generate
             print(json.dumps(generate(json.loads(Path(args.profile).expanduser().read_text()),args.output),indent=2));return 0
+        if args.command=='table-profile':
+            from .table_profile import profile
+            result=profile(args.source,max_bytes=args.max_bytes,max_rows=args.max_rows)
+            dump(args.output,result)
+            print(json.dumps({'output':str(Path(args.output).expanduser().resolve()),'coverage':result['coverage']},indent=2));return 0
         if args.command=='harvest':return run_harvest(args)
         if args.command=='full-harvest':
             from .full_harvest import run

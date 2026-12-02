@@ -51,10 +51,20 @@ def sources():
     return '<h2>Keep claims connected to their evidence</h2><div class="role-grid"><div class="role-card"><b>Upstream capability</b><span>Pinned primary source</span><p>What the vendor says or implements.</p><span class="output">Source review ≠ local execution</span></div><div class="role-card"><b>Our composition</b><span>Explicit design judgment</span><p>How we propose joining the tool roles.</p><span class="output">Proposal ≠ proven compatibility</span></div><div class="role-card"><b>Local behavior</b><span>Tests + parsed output</span><p>What this repository actually ran.</p><span class="output">Local export ≠ vendor round trip</span></div><div class="role-card"><b>Formal evidence</b><span>Supported derivation scope</span><p>What follows from supplied assertions.</p><span class="output">Valid derivation ≠ true input</span></div></div>'
 
 
+def helix():
+    c=node(15,35,215,'Source JSON','Two orders; nested lines')+node(280,35,215,'Structural profile','Pointers • nulls • types')+node(545,35,200,'Proposed meaning','Review before adoption','proposed')
+    c+=arrow('M230 67 H278')+arrow('M495 67 H543',True)
+    return '<h2>Make a buried mismatch visible</h2>'+svg('JSON source becomes a tested structural profile. Domain meaning remains a proposal requiring review.',c,130)+steps([
+        ('Source','The same field arrives in different forms','One line has qty: 3, another qty: "3". An optional field is null on one row and absent on the other.'),
+        ('Observe','Give the reader specific evidence','The profile reports integer: 1, string: 1; null: 1, missing: 1. Each row has an exact JSON Pointer and each child table retains its source parent.'),
+        ('Use','Ask the right follow-up before aggregating','A reader can spot the type mismatch and request an explicit normalization rule before adding quantities. The profiler performs no coercion, join or entity merge.'),
+        ('Limit','Structure still cannot define the business','Neither a payment field nor a refund request proves that a refund completed. Domain rules and cited evidence are still required. No LLM accuracy uplift is claimed.')])+ '<p class="caption">Tested adoption: local JSON/JSONL/CSV/TSV profiling. Helix remains an optional experimental execution backend; arbitrary TOML is not a supported load contract.</p>'
+
+
 def visual(slug):
     if slug in ('index','tool','comparison','household','best-of-breed','show-me','language','exercises'):
         from applied_visuals import render_applied
         body=render_applied(slug)
     else:
-        body={'workflow':workflow,'model':model,'validation':validation,'skill':skill,'sources':sources}[slug]()
+        body={'workflow':workflow,'model':model,'validation':validation,'skill':skill,'sources':sources,'helix':helix}[slug]()
     return f'<section class="visual" aria-label="Visual explanation">{body}</section>'

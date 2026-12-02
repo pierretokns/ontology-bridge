@@ -25,3 +25,5 @@ Generated drafts; no human verification is implied.
 - [Domain-language profiles](language.md) - Compose domain meaning with controlled terminology and an explicitly evolving writing skill.
 
 - [Six-domain failure exercises](exercises.md) - Distinguish tested retention and compilation from unsupported automatic semantics across six synthetic domains.
+
+- [Helix evaluation](helix.md) - Adopt measured structural profiling and separate component tests from model inference.

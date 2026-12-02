@@ -36,13 +36,15 @@ Adapters report skipped/oversized sources and bounds. They do not guarantee comp
 
 ## What “unified” means
 
+For source-file structure, run `ontology-bridge table-profile SOURCE --output FRESH_FILE`. JSON/JSONL/CSV/TSV profiles expose nested row views, mixed field types, missing/null distinctions and exact source locations. The report omits cell values. It does not infer identity, units, business rules or permissions. See the [Helix evaluation](helix.md) for the tested adoption and comparison.
+
 The graph preserves source-scoped identities and links candidates through evidence. It does not equate a code class, a database table and a phrase from an old chat because their labels match. The skill reviews that proposed mapping, records conflicts and explains the meaning visually. “The assistant said X” remains an attributed assertion, not a verified fact.
 
 One generated snapshot contains six draft OKF concepts, graph/evidence assets, a manifest and a visual wiki. Later generations use a new directory, preserving prior human edits. Explicit review decisions live in separate overlays. They do not silently promote generated content to human-verified trust.
 
 ## Measured development coverage
 
-A bounded private pilot read six actual local session files across Codex/Claude/Gemini and one local codebase, producing 412 records and 408 relationships. It reported one source-file cap. The official OKF validator returned zero errors and warnings; those private records stay outside this repo. This is a pilot, not a complete harvest of that user's history.
+The public [six-domain exercises](exercises.md) test synthetic source retention, schema extraction, language profiles and explicit limits. The [Helix evaluation](helix.md) adds reader comparisons, structural profiles and a separate local-runtime check. Private harvest inventories and receipts remain outside publication.
 
 The installed CLI also read a public GitHub source and public HF catalog metadata. SQLite schema-only behavior, message-role exclusion, identity separation, escaping, output preservation and review boundaries have automated tests. The live PostgreSQL adapter and GitLab account discovery remain unvalidated. No vendor inference or proof certificate execution is implied.
 
